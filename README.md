@@ -1,12 +1,19 @@
 # FocusApp
 
+# Popisek
 
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+
+# UML diagramy
+
+Use case diagram
+
+
+ ![Use case diagram]()
+
+https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=sharing
 
 ## Add your files
 
