@@ -18,7 +18,7 @@ https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=shari
 
 ## Koncept class diagramu
 
-![Use case diagram](/)
+![Use case diagram](/Class_diagram/concept_class_diagram_img.png)
 
 ## Add your files
 
