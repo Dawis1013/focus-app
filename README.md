@@ -8,7 +8,7 @@
 
 # UML diagramy
 
-Use case diagram
+<h2>Use case diagram</h2>
 
 
  ![Use case diagram](/use_case_diagram.png)
