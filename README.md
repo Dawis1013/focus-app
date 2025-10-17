@@ -2,7 +2,7 @@
 
 # Popisek
 
-
+Aplikace pro zvýšení produktivity postavená na technice Pomodoro. Umožňuje uživatelům vytvářet si vlastní režimy soustředění, spravovat úkoly a sledovat svůj pokrok prostřednictvím statistik.
 
 
 
