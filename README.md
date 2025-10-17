@@ -24,9 +24,9 @@ https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=shari
 
 ![Design class diagram](Diagram/DesignClassDiagram/Design_class_diagramm.pdf)
 
-<object data="Diagram/DesignClassDiagram/Design_class_diagramm.pdf" type="application/pdf" width="700px" height="700px">
-    <embed src="http://yoursite.com/the.pdf">
-        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="Diagram/DesignClassDiagram/Design_class_diagramm.pdf">Download PDF</a>.</p>
+<object data="https://gitlab.com/FIS-VSE/4IT115/2025ZS/ut1800/duon02/focusapp/-/blob/main/Diagram/DesignClassDiagram/Design_class_diagramm.pdf" type="application/pdf" width="700px" height="700px">
+    <embed src="https://gitlab.com/FIS-VSE/4IT115/2025ZS/ut1800/duon02/focusapp/-/blob/main/Diagram/DesignClassDiagram/Design_class_diagramm.pdf">
+        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="https://gitlab.com/FIS-VSE/4IT115/2025ZS/ut1800/duon02/focusapp/-/blob/main/Diagram/DesignClassDiagram/Design_class_diagramm.pdf">Download PDF</a>.</p>
     </embed>
 </object>
 
