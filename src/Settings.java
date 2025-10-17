@@ -1,4 +1,6 @@
-package DesignClassDiagram;
+package FocusApp.src;
+
+import FocusApp.src.EnumLanguage;
 
 public class Settings {
 

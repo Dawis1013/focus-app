@@ -1,4 +1,4 @@
-package DesignClassDiagram;
+package FocusApp.src;
 
 public class Timer {
 
