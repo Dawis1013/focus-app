@@ -11,7 +11,7 @@
 ## Use case diagram
 
 
- ![Use case diagram](/Diagram/UseCaseDiagramm/Use_case_diagram.png)
+ ![Use case diagram](/Diagram/UseCaseDiagram/Use_case_diagram.png)
 
 https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=sharing
 
