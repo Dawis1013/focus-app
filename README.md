@@ -11,14 +11,20 @@
 ## Use case diagram
 
 
- ![Use case diagram](/Use_case_diagram.png)
+ ![Use case diagram](/Diagram/UseCaseDiagramm/Use_case_diagram.png)
 
 https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=sharing
 
 
-## Koncept class diagramu
+## Koncept class diagram
 
-![Use case diagram](/Class_diagram/concept_class_diagram_img.png)
+![Concept class diagram](/Class_diagram/concept_class_diagram_img.png)
+
+## Design class diagram
+
+![Design class diagram](/Class_diagram/concept_class_diagram_img.png)
+
+
 
 ## Add your files
 
