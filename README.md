@@ -18,7 +18,7 @@ https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=shari
 
 ## Koncept class diagram
 
-![Concept class diagram](Diagram/ConceptClassDiagram/Concept_class_diagramm.png)
+![Concept class diagram](Diagram/ConceptClassDiagram/Concept_class_diagram.png)
 
 ## Design class diagram
 
