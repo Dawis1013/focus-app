@@ -18,11 +18,11 @@ https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=shari
 
 ## Koncept class diagram
 
-![Concept class diagram](Diagram/ConceptClassDiagram/Concept_class_diagramm.pdf)
+![Concept class diagram](Diagram/ConceptClassDiagram/Concept_class_diagramm.png)
 
 ## Design class diagram
 
-![Design class diagram](Diagram/DesignClassDiagram/Design_class_diagramm.pdf)
+![Design class diagram](Diagram/DesignClassDiagram/Design_class_diagram.png)
 
 
 ## Add your files
