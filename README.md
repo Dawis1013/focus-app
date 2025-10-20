@@ -2,7 +2,7 @@
 
 # Popisek
 
-
+Aplikace pro zvýšení produktivity postavená na technice Pomodoro. Umožňuje uživatelům vytvářet si vlastní režimy soustředění, spravovat úkoly a sledovat svůj pokrok prostřednictvím statistik.
 
 
 
@@ -11,14 +11,19 @@
 ## Use case diagram
 
 
- ![Use case diagram](/Use_case_diagram.png)
+ ![Use case diagram](/Diagram/UseCaseDiagram/Use_case_diagram.png)
 
 https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=sharing
 
 
-## Koncept class diagramu
+## Koncept class diagram
 
-![Use case diagram](/Class_diagram/concept_class_diagram_img.png)
+![Concept class diagram](Diagram/ConceptClassDiagram/Concept_class_diagramm.pdf)
+
+## Design class diagram
+
+![Design class diagram](Diagram/DesignClassDiagram/Design_class_diagramm.pdf)
+
 
 ## Add your files
 
