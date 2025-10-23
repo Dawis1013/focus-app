@@ -11,7 +11,7 @@ Aplikace pro zvýšení produktivity postavená na technice Pomodoro. Umožňuje
 ## Use case diagram
 
 
- ![Use case diagram](/Diagram/Use-CaseDiagram/Use_case_diagram.png)
+ ![Use case diagram](/Diagram/Use-caseDiagram/Use_case_diagram.png)
 
 https://drive.google.com/file/d/1qn7vhrYxkIU3KQlStbF2TWzR8TY_AZeA/view?usp=sharing
 
