@@ -4,7 +4,7 @@ public class Timer {
 
 	private int durationInSeconds;
 
-	private String mode;
+	private EnumTimerMode mode;
 
 	public void start() {
 
