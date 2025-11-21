@@ -1,4 +1,4 @@
-package FocusApp.src;
+package FocusApp.src.Logika;
 
 public enum EnumLanguage {
 

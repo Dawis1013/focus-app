@@ -1,6 +1,4 @@
-package FocusApp.src;
-
-import FocusApp.src.EnumLanguage;
+package FocusApp.src.Logika;
 
 public class Settings {
 
