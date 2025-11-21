@@ -1,0 +1,427 @@
+/* Root Styles */
+.root {
+  -fx-background-color: #ffffff;
+  -fx-font-family: "Inter", "System", sans-serif;
+}
+
+.container {
+  -fx-max-width: 440px;
+  -fx-max-height: 956px;
+}
+
+/* Header Styles */
+.header {
+  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
+  -fx-background-radius: 10px;
+  -fx-min-height: 60px;
+  -fx-max-height: 60px;
+}
+
+.header-logo {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 50%;
+  -fx-min-width: 40px;
+  -fx-min-height: 40px;
+  -fx-max-width: 40px;
+  -fx-max-height: 40px;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+}
+
+.header-logo-text {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #7a73d1;
+}
+
+.header-title {
+  -fx-font-size: 24px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #ffffff;
+}
+
+.header-icon {
+  -fx-min-width: 40px;
+  -fx-min-height: 40px;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+  -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
+  -fx-background-radius: 10px 10px 0px 0px;
+  -fx-min-height: 80px;
+  -fx-max-height: 80px;
+}
+
+.nav-icon-container {
+  -fx-background-color: rgba(255, 255, 255, 0.2);
+  -fx-background-radius: 10px;
+  -fx-min-width: 48px;
+  -fx-min-height: 48px;
+  -fx-cursor: hand;
+}
+
+.nav-icon {
+  -fx-min-width: 48px;
+  -fx-min-height: 48px;
+  -fx-cursor: hand;
+}
+
+.nav-icon-coffee,
+.nav-icon-home,
+.nav-icon-stats,
+.nav-icon-settings {
+  -fx-min-width: 32px;
+  -fx-min-height: 32px;
+  -fx-background-color: transparent;
+  -fx-border-color: #ffffff;
+  -fx-border-width: 3px;
+  -fx-border-radius: 5px;
+}
+
+.nav-indicator {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10px;
+  -fx-min-width: 48px;
+  -fx-min-height: 10px;
+  -fx-max-height: 10px;
+}
+
+.nav-indicator-hidden {
+  -fx-opacity: 0;
+  -fx-min-width: 48px;
+  -fx-min-height: 10px;
+}
+
+/* Content Area */
+.content-area {
+  -fx-background-color: #ffffff;
+}
+
+/* Login Form Styles */
+.logo-container {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #7a73d1;
+  -fx-border-width: 5px;
+  -fx-border-radius: 50%;
+  -fx-background-radius: 50%;
+  -fx-min-width: 120px;
+  -fx-min-height: 120px;
+  -fx-max-width: 120px;
+  -fx-max-height: 120px;
+}
+
+.logo-text {
+  -fx-font-size: 60px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #7a73d1;
+}
+
+.login-form {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #d9d9d9;
+  -fx-border-width: 1px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+  -fx-padding: 24px;
+  -fx-max-width: 430px;
+}
+
+.input-label {
+  -fx-font-size: 24px;
+  -fx-text-fill: #1e1e1e;
+}
+
+.input-field {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #d9d9d9;
+  -fx-border-width: 1px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+  -fx-padding: 12px 16px;
+  -fx-font-size: 20px;
+  -fx-min-height: 52px;
+}
+
+.input-field:focused {
+  -fx-border-color: #7a73d1;
+  -fx-border-width: 2px;
+}
+
+.text-link {
+  -fx-font-size: 16px;
+  -fx-text-fill: #1e1e1e;
+  -fx-underline: true;
+}
+
+.primary-button {
+  -fx-background-color: #4d55cc;
+  -fx-text-fill: #f5f5f5;
+  -fx-font-size: 24px;
+  -fx-font-weight: 400;
+  -fx-border-color: #2c2c2c;
+  -fx-border-width: 1px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+  -fx-padding: 12px;
+  -fx-min-height: 48px;
+  -fx-cursor: hand;
+}
+
+.primary-button:hover {
+  -fx-background-color: #3e47b8;
+}
+
+.secondary-button {
+  -fx-background-color: transparent;
+  -fx-text-fill: #4d55cc;
+  -fx-font-size: 20px;
+  -fx-border-color: #4d55cc;
+  -fx-border-width: 1px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+  -fx-padding: 12px;
+  -fx-cursor: hand;
+}
+
+.tertiary-button {
+  -fx-background-color: transparent;
+  -fx-text-fill: #757575;
+  -fx-font-size: 16px;
+  -fx-border-color: transparent;
+  -fx-cursor: hand;
+}
+
+.separator-text {
+  -fx-font-size: 14px;
+  -fx-text-fill: #757575;
+}
+
+.checkbox-field {
+  -fx-font-size: 16px;
+  -fx-text-fill: #1e1e1e;
+}
+
+/* Timer Styles */
+.timer-container {
+  -fx-background-color: transparent;
+}
+
+.timer-display {
+  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
+  -fx-background-radius: 10px;
+  -fx-padding: 40px 20px;
+}
+
+.session-type-button {
+  -fx-background-color: rgba(255, 255, 255, 0.3);
+  -fx-text-fill: #ffffff;
+  -fx-font-size: 14px;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
+  -fx-padding: 8px 16px;
+  -fx-cursor: hand;
+}
+
+.session-type-button-active {
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #7a73d1;
+  -fx-font-size: 14px;
+  -fx-font-weight: 600;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
+  -fx-padding: 8px 16px;
+  -fx-cursor: hand;
+}
+
+.timer-label {
+  -fx-font-size: 72px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #ffffff;
+}
+
+.play-button {
+  -fx-background-color: rgba(255, 255, 255, 0.3);
+  -fx-background-radius: 50%;
+  -fx-min-width: 60px;
+  -fx-min-height: 60px;
+  -fx-max-width: 60px;
+  -fx-max-height: 60px;
+  -fx-cursor: hand;
+}
+
+.play-icon {
+  -fx-background-color: #ffffff;
+  -fx-shape: "M 10 5 L 10 35 L 30 20 Z";
+}
+
+.tasks-button {
+  -fx-background-color: #7a73d1;
+  -fx-text-fill: #ffffff;
+  -fx-font-size: 16px;
+  -fx-font-weight: 600;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
+  -fx-padding: 12px;
+  -fx-cursor: hand;
+}
+
+.task-list {
+  -fx-background-color: transparent;
+}
+
+.task-item {
+  -fx-background-color: #f5f5f5;
+  -fx-background-radius: 5px;
+  -fx-padding: 12px;
+}
+
+.task-text {
+  -fx-font-size: 16px;
+  -fx-text-fill: #1e1e1e;
+}
+
+.task-checkbox {
+  -fx-min-width: 24px;
+  -fx-min-height: 24px;
+}
+
+.add-task-combo {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #d9d9d9;
+  -fx-border-width: 1px;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
+  -fx-font-size: 14px;
+}
+
+/* Settings Styles */
+.settings-container {
+  -fx-background-color: transparent;
+}
+
+.settings-section-expanded {
+  -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
+  -fx-border-color: #303030;
+  -fx-border-width: 1px;
+  -fx-border-radius: 8px;
+  -fx-background-radius: 8px;
+}
+
+.settings-section-collapsed {
+  -fx-background-color: linear-gradient(to right, #7a73d1 14.29%, #3e3b6b 85.71%);
+  -fx-border-color: #1e1e1e;
+  -fx-border-width: 1px;
+  -fx-border-radius: 8px;
+  -fx-background-radius: 8px;
+}
+
+.section-title {
+  -fx-font-size: 24px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #1e1e1e;
+}
+
+.section-title-dark {
+  -fx-font-size: 24px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #ffffff;
+}
+
+.chevron {
+  -fx-font-size: 20px;
+  -fx-text-fill: #1e1e1e;
+}
+
+.chevron-white {
+  -fx-font-size: 20px;
+  -fx-text-fill: #ffffff;
+}
+
+.setting-label {
+  -fx-font-size: 20px;
+  -fx-text-fill: #1e1e1e;
+}
+
+.switch {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #757575;
+  -fx-border-width: 1px;
+  -fx-border-radius: 12px;
+  -fx-background-radius: 12px;
+  -fx-min-width: 40px;
+  -fx-min-height: 24px;
+}
+
+.switch-active {
+  -fx-background-color: #2c2c2c;
+  -fx-border-color: #2c2c2c;
+  -fx-border-width: 1px;
+  -fx-border-radius: 12px;
+  -fx-background-radius: 12px;
+  -fx-min-width: 40px;
+  -fx-min-height: 24px;
+}
+
+.danger-button {
+  -fx-background-color: #ec221f;
+  -fx-text-fill: #fee9e7;
+  -fx-font-size: 20px;
+  -fx-border-color: #c00f0c;
+  -fx-border-width: 1px;
+  -fx-border-radius: 8px;
+  -fx-background-radius: 8px;
+  -fx-padding: 12px;
+  -fx-cursor: hand;
+  -fx-min-width: 130px;
+}
+
+.danger-button:hover {
+  -fx-background-color: #d01e1c;
+}
+
+/* Statistics Styles */
+.stats-container {
+  -fx-background-color: transparent;
+}
+
+.stats-period-label {
+  -fx-font-size: 20px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #1e1e1e;
+}
+
+.nav-arrow-button {
+  -fx-background-color: transparent;
+  -fx-text-fill: #7a73d1;
+  -fx-font-size: 20px;
+  -fx-cursor: hand;
+}
+
+.chart-container {
+  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
+  -fx-background-radius: 10px;
+  -fx-padding: 20px;
+}
+
+.stats-chart {
+  -fx-background-color: transparent;
+}
+
+.total-time-container {
+  -fx-background-color: #7a73d1;
+  -fx-background-radius: 10px;
+  -fx-padding: 16px;
+}
+
+.total-time-label {
+  -fx-font-size: 24px;
+  -fx-font-weight: 600;
+  -fx-text-fill: #ffffff;
+}
+
+.settings-icon-button {
+  -fx-background-color: transparent;
+  -fx-text-fill: #7a73d1;
+  -fx-font-size: 24px;
+  -fx-cursor: hand;
+}

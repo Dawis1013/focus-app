@@ -1,4 +1,6 @@
-package FocusApp.src.Logika;
+package logic;
+
+import logic.enums.EnumTimerMode;
 
 public class Timer {
 

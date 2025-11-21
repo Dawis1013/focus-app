@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.controller.StatisticsController"
+      spacing="20" styleClass="stats-container">
+    
+    <VBox.margin>
+        <Insets top="20"/>
+    </VBox.margin>
+    
+    <!-- Stats Header -->
+    <HBox alignment="CENTER" spacing="16">
+        <Button text="◀" styleClass="nav-arrow-button" onAction="#handlePrevious"/>
+        <Label text="Tento týden" styleClass="stats-period-label"/>
+        <Button text="▶" styleClass="nav-arrow-button" onAction="#handleNext"/>
+    </HBox>
+    
+    <!-- Bar Chart -->
+    <StackPane styleClass="chart-container">
+        <BarChart fx:id="statsChart" styleClass="stats-chart">
+            <xAxis>
+                <CategoryAxis side="BOTTOM"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis side="LEFT"/>
+            </yAxis>
+        </BarChart>
+    </StackPane>
+    
+    <!-- Total Time -->
+    <VBox alignment="CENTER" spacing="8" styleClass="total-time-container">
+        <Label text="3d 7h 34m 51s" styleClass="total-time-label"/>
+    </VBox>
+    
+    <!-- Settings Icon -->
+    <HBox alignment="CENTER">
+        <Button text="⚙" styleClass="settings-icon-button" onAction="#handleSettings"/>
+    </HBox>
+</VBox>

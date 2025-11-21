@@ -1,4 +1,8 @@
-package FocusApp.src.Logika;
+package logic;
+
+import logic.enums.EnumLanguage;
+import logic.enums.EnumSoundTheme;
+import logic.enums.EnumVisualTheme;
 
 public class Settings {
 
