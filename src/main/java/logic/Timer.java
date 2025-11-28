@@ -19,5 +19,4 @@ public class Timer {
 	public void pause() {
 
 	}
-
 }

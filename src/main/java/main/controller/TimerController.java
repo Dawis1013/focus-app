@@ -6,15 +6,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.util.Duration;
 
 public class TimerController {
-    
+
     @FXML
-    private Label timerLabel;
+    private TextField minutesField;
+
+    @FXML
+    private TextField secondsField;
     
     @FXML
     private Button playPauseButton;
+
+    @FXML
+    private Button stopButton;
     
     @FXML
     private ComboBox<String> priorityCombo;
@@ -80,6 +87,7 @@ public class TimerController {
     private void updateTimerDisplay() {
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
-        timerLabel.setText(String.format("%02d:%02d", minutes, seconds));
+        minutesField.setText(String.format("%02d", minutes));
+        secondsField.setText(String.format("%02d", seconds));
     }
 }

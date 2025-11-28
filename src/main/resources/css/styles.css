@@ -236,7 +236,7 @@
 .timer-label {
   -fx-font-size: 72px;
   -fx-font-weight: 600;
-  -fx-text-fill: #ffffff;
+  -fx-text-fill: #000000;
 }
 
 .play-button {
