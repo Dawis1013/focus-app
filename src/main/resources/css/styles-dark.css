@@ -1,4 +1,4 @@
-/* Dark theme overridy */
+/* Přepis pro tmavé téma */
 .root {
   -fx-background-color: #121212;
 }
@@ -20,4 +20,3 @@
 .switch-active {
   -fx-background-color: #4a4a4a;
 }
-

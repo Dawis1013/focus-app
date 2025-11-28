@@ -1,4 +1,4 @@
-/* Root Styles */
+/* Hlavní (root) styly */
 .root {
   -fx-background-color: #ffffff;
   -fx-font-family: "Inter", "System", sans-serif;
@@ -9,7 +9,7 @@
   -fx-max-height: 956px;
 }
 
-/* Header Styles */
+/* Header styly */
 .header {
   -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
   -fx-background-radius: 10px;
@@ -44,7 +44,7 @@
   -fx-min-height: 40px;
 }
 
-/* Navigation Bar Styles */
+/* Styly navu */
 .navbar {
   -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
   -fx-background-radius: 10px 10px 0px 0px;
@@ -92,12 +92,12 @@
   -fx-min-height: 10px;
 }
 
-/* Content Area */
+/* Oblast obsahu */
 .content-area {
   -fx-background-color: #ffffff;
 }
 
-/* Login Form Styles */
+/* Styly přihlašovacího formuláře */
 .logo-container {
   -fx-background-color: #ffffff;
   -fx-border-color: #7a73d1;
@@ -201,7 +201,7 @@
   -fx-text-fill: #1e1e1e;
 }
 
-/* Timer Styles */
+/* Styly časovače */
 .timer-container {
   -fx-background-color: transparent;
 }
@@ -294,7 +294,7 @@
   -fx-font-size: 14px;
 }
 
-/* Settings Styles */
+/* Styly nastavení */
 .settings-container {
   -fx-background-color: transparent;
 }
@@ -379,7 +379,7 @@
   -fx-background-color: #d01e1c;
 }
 
-/* Statistics Styles */
+/* Styly statistik */
 .stats-container {
   -fx-background-color: transparent;
 }
@@ -424,4 +424,124 @@
   -fx-text-fill: #7a73d1;
   -fx-font-size: 24px;
   -fx-cursor: hand;
+}
+
+/* Dark-mode (fallback) */
+.root.dark-mode {
+  -fx-background-color: #121212;
+}
+
+/* Header */
+.root.dark-mode .header {
+  -fx-background-color: linear-gradient(to bottom right, #2b2b33 0%, #1f1f24 100%);
+}
+.root.dark-mode .header-title {
+  -fx-text-fill: #ffffff;
+}
+
+/* Labels and titles */
+.root.dark-mode .section-title,
+.root.dark-mode .section-title-dark,
+.root.dark-mode .setting-label,
+.root.dark-mode .input-label,
+.root.dark-mode .separator-text,
+.root.dark-mode .timer-label,
+.root.dark-mode .stats-period-label {
+  -fx-text-fill: #f5f5f5;
+}
+
+/* Settings sections */
+.root.dark-mode .settings-section-expanded {
+  -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
+  -fx-border-color: rgba(255,255,255,0.06);
+}
+
+.root.dark-mode .settings-section-collapsed {
+  -fx-background-color: linear-gradient(to right, #3a3550 14.29%, #222127 85.71%);
+  -fx-border-color: rgba(255,255,255,0.06);
+}
+
+/* Content area */
+.root.dark-mode .content-area {
+  -fx-background-color: transparent;
+}
+
+/* Buttons and controls */
+.root.dark-mode .primary-button {
+  -fx-background-color: #6d72d6;
+  -fx-text-fill: #ffffff;
+}
+.root.dark-mode .secondary-button {
+  -fx-text-fill: #cfc7ff;
+  -fx-border-color: #8f86d5;
+}
+.root.dark-mode .danger-button {
+  -fx-background-color: #b93b3b;
+  -fx-text-fill: #fff0f0;
+}
+
+/* Silnější přepisy pro tmavý režim (ovládací prvky a pop-upy) */
+.root.dark-mode .label, .root.dark-mode .text, .root.dark-mode .text-flow, .root.dark-mode .button {
+  -fx-text-fill: #e9e9ee;
+}
+
+.root.dark-mode .button, .root.dark-mode .primary-button, .root.dark-mode .secondary-button, .root.dark-mode .tertiary-button {
+  -fx-background-radius: 8px;
+  -fx-border-radius: 8px;
+}
+
+/* Specifické styly pro ChoiceBox / ComboBox */
+.root.dark-mode .choice-box, .root.dark-mode .combo-box, .root.dark-mode .combo-box-base {
+  -fx-background-color: #1e1e22;
+  -fx-border-color: #333;
+  -fx-border-radius: 6px;
+  -fx-background-radius: 6px;
+  -fx-text-fill: #ffffff;
+}
+.root.dark-mode .choice-box .arrow-button, .root.dark-mode .combo-box .arrow-button, .root.dark-mode .combo-box-base .arrow-button {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+}
+.root.dark-mode .combo-box-popup .list-view, .root.dark-mode .choice-box .list-view, .root.dark-mode .combo-box .list-view {
+  -fx-background-color: #1b1b1f;
+  -fx-control-inner-background: #1b1b1f;
+}
+.root.dark-mode .list-cell {
+  -fx-text-fill: #ffffff;
+  -fx-background-color: transparent;
+}
+.root.dark-mode .combo-box-popup .list-view .list-cell:filled:selected,
+.root.dark-mode .choice-box .list-view .list-cell:filled:selected {
+  -fx-background-color: linear-gradient(to right, #4b3e92, #2f2456);
+}
+
+/* Vzhled ToggleButton / Switch */
+.root.dark-mode .switch, .root.dark-mode .switch-active, .root.dark-mode .toggle-button {
+  -fx-background-color: linear-gradient(to bottom right, #3b3b3b, #272727);
+  -fx-text-fill: #eaeaea;
+}
+
+/* Temný vzhled kontejneru ikon navigace */
+.root.dark-mode .nav-icon-container {
+  -fx-background-color: rgba(255,255,255,0.06);
+}
+.root.dark-mode .nav-icon {
+  -fx-border-color: rgba(255,255,255,0.5);
+}
+
+/* Kontrast textu v logu hlavičky */
+.root.dark-mode .header-logo-text {
+  -fx-text-fill: #dcd6ff;
+}
+
+/* Zajistit, aby kontextová menu a pop-upy měly tmavé pozadí */
+.root.dark-mode .popup, .root.dark-mode .popup-content, .root.dark-mode .context-menu, .root.dark-mode .menu {
+  -fx-background-color: #1b1b1f;
+  -fx-text-fill: #ffffff;
+}
+
+/* Poslední možnost: zajistit silné pozadí rootu scény a jednotnou barvu textu */
+.root.dark-mode {
+  -fx-base: #1b1b1f;
+  -fx-text-base-color: #eaeaea;
 }

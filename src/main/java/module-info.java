@@ -9,6 +9,8 @@ module cz.vse.focusapp {
 
     exports main;
     exports main.controller;
+    exports logic;
+    exports logic.enums;
 
     opens logic to javafx.fxml;
     opens main to javafx.fxml;
