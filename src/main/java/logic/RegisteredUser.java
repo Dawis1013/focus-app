@@ -1,4 +1,4 @@
-package FocusApp.src.Logika;
+package logic;
 
 public class RegisteredUser extends User {
 

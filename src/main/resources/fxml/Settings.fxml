@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.controller.SettingsController"
+      spacing="20" styleClass="settings-container">
+    
+    <VBox.margin>
+        <Insets top="20"/>
+    </VBox.margin>
+    
+    <!-- Vzhled (Appearance) Section -->
+    <VBox styleClass="settings-section-expanded">
+        <padding>
+            <Insets top="16" bottom="16" left="16" right="16"/>
+        </padding>
+        
+        <!-- Section Header -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Vzhled" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+            <Label text="˄" styleClass="chevron"/>
+        </HBox>
+        
+        <!-- Dark Mode Toggle -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+            <Label text="Tmavý režim" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+            <ToggleButton fx:id="darkModeToggle" styleClass="switch" onAction="#handleDarkMode"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Zvuk (Sound) Section -->
+    <VBox styleClass="settings-section-collapsed">
+        <padding>
+            <Insets top="16" bottom="16" left="16" right="16"/>
+        </padding>
+        
+        <HBox alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleExpandSound">
+            <Label text="Zvuk" styleClass="section-title-dark" HBox.hgrow="ALWAYS"/>
+            <Label text="˅" styleClass="chevron-white"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Účet (Account) Section -->
+    <VBox styleClass="settings-section-expanded">
+        <padding>
+            <Insets top="16" bottom="16" left="16" right="16"/>
+        </padding>
+        
+        <!-- Section Header -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Účet" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+            <Label text="˄" styleClass="chevron"/>
+        </HBox>
+        
+        <!-- Delete Account Button -->
+        <Button text="Odstranit účet" styleClass="danger-button">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+        </Button>
+        
+        <!-- Sync Toggle -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+            <Label text="Synchronizovat data" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+            <ToggleButton fx:id="syncToggle" selected="true" styleClass="switch-active" onAction="#handleSync"/>
+        </HBox>
+    </VBox>
+</VBox>

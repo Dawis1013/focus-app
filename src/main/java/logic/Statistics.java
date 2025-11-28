@@ -1,4 +1,4 @@
-package FocusApp.src.Logika;
+package logic;
 
 import java.util.Map;
 import java.util.Date;

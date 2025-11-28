@@ -1,0 +1,16 @@
+module cz.vse.focusapp {
+    requires javafx.controls;
+    requires javafx.fxml;
+    requires javafx.base;
+    requires javafx.graphics;
+    requires javafx.web;
+    requires java.desktop;
+
+    exports main;
+    exports main.controller;
+
+    opens logic to javafx.fxml;
+    opens main to javafx.fxml;
+    opens logic.enums to javafx.fxml;
+    opens main.controller to javafx.fxml;
+}
