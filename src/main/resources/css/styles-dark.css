@@ -1,0 +1,23 @@
+/* Dark theme overridy */
+.root {
+  -fx-background-color: #121212;
+}
+
+.header-title, .section-title, .setting-label, .input-label, .separator-text {
+  -fx-text-fill: #ffffff;
+}
+
+.settings-section-expanded, .settings-section-collapsed {
+  -fx-background-color: linear-gradient(to bottom right, #2b2b3a 0%, #20202a 100%);
+  -fx-border-color: #444;
+}
+
+.switch {
+  -fx-background-color: #333;
+  -fx-border-color: #666;
+}
+
+.switch-active {
+  -fx-background-color: #4a4a4a;
+}
+

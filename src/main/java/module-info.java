@@ -5,6 +5,7 @@ module cz.vse.focusapp {
     requires javafx.graphics;
     requires javafx.web;
     requires java.desktop;
+    requires java.prefs;
 
     exports main;
     exports main.controller;

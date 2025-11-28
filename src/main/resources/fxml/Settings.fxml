@@ -19,59 +19,83 @@
         </padding>
         
         <!-- Section Header -->
-        <HBox alignment="CENTER_LEFT" spacing="8">
+        <HBox fx:id="appearanceHeader" alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleToggleAppearance">
             <Label text="Vzhled" styleClass="section-title" HBox.hgrow="ALWAYS"/>
-            <Label text="˄" styleClass="chevron"/>
+            <Label fx:id="appearanceChevron" text="˄" styleClass="chevron"/>
         </HBox>
         
-        <!-- Dark Mode Toggle -->
-        <HBox alignment="CENTER_LEFT" spacing="12">
-            <VBox.margin>
-                <Insets top="8"/>
-            </VBox.margin>
-            <Label text="Tmavý režim" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
-            <ToggleButton fx:id="darkModeToggle" styleClass="switch" onAction="#handleDarkMode"/>
-        </HBox>
+        <!-- Appearance Content (collapsible) -->
+        <VBox fx:id="appearanceContent" spacing="8">
+            <!-- Visual Theme Choice -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+                <Label text="Motiv" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+                <ChoiceBox fx:id="themeChoice"/>
+            </HBox>
+        </VBox>
     </VBox>
     
-    <!-- Zvuk (Sound) Section -->
-    <VBox styleClass="settings-section-collapsed">
+    <!-- Zvuk Sekce -->
+    <VBox fx:id="soundSection" styleClass="settings-section-collapsed">
         <padding>
             <Insets top="16" bottom="16" left="16" right="16"/>
         </padding>
         
         <HBox alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleExpandSound">
-            <Label text="Zvuk" styleClass="section-title-dark" HBox.hgrow="ALWAYS"/>
-            <Label text="˅" styleClass="chevron-white"/>
+            <Label fx:id="soundLabel" text="Zvuk" styleClass="section-title-dark" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="soundChevron" text="˅" styleClass="chevron-white"/>
+        </HBox>
+
+        <!-- Zvuk -->
+        <HBox fx:id="soundContent" visible="false" managed="false" alignment="CENTER_LEFT" spacing="12">
+            <VBox.margin>
+                <Insets top="8"/>
+            </VBox.margin>
+            <Label text="Zvuková scéna" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+            <ChoiceBox fx:id="soundChoice"/>
         </HBox>
     </VBox>
     
-    <!-- Účet (Account) Section -->
+    <!-- Účet Sekce -->
     <VBox styleClass="settings-section-expanded">
         <padding>
             <Insets top="16" bottom="16" left="16" right="16"/>
         </padding>
         
         <!-- Section Header -->
-        <HBox alignment="CENTER_LEFT" spacing="8">
+        <HBox fx:id="accountHeader" alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleToggleAccount">
             <Label text="Účet" styleClass="section-title" HBox.hgrow="ALWAYS"/>
-            <Label text="˄" styleClass="chevron"/>
+            <Label fx:id="accountChevron" text="˄" styleClass="chevron"/>
         </HBox>
         
-        <!-- Delete Account Button -->
-        <Button text="Odstranit účet" styleClass="danger-button">
-            <VBox.margin>
-                <Insets top="8"/>
-            </VBox.margin>
-        </Button>
-        
-        <!-- Sync Toggle -->
-        <HBox alignment="CENTER_LEFT" spacing="12">
-            <VBox.margin>
-                <Insets top="8"/>
-            </VBox.margin>
-            <Label text="Synchronizovat data" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
-            <ToggleButton fx:id="syncToggle" selected="true" styleClass="switch-active" onAction="#handleSync"/>
-        </HBox>
+        <!-- Účet Content -->
+        <VBox fx:id="accountContent" spacing="8">
+            <!-- Odhlaseni uctu -->
+            <Button text="Odhlásit se" styleClass="danger-button">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Button>
+
+            <!-- Sync Toggle -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+                <Label text="Synchronizovat data" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="syncToggle" selected="true" styleClass="switch-active" onAction="#handleSync"/>
+            </HBox>
+
+            <!-- Language Choice -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+                <Label text="Jazyk" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+                <ChoiceBox fx:id="languageChoice"/>
+            </HBox>
+        </VBox>
     </VBox>
 </VBox>
