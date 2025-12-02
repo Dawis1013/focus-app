@@ -1,10 +1,15 @@
 package logic;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class User {
 
-	private Statistics statistics;
+    private Settings settings;
 
-	private Timer timer;
+    public User() {
+        this.settings = new Settings();
+    }
 
 	public void useTimer() {
 
@@ -22,4 +27,7 @@ public class User {
 
 	}
 
+    public Settings getSettings() {
+        return settings;
+    }
 }

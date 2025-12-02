@@ -44,7 +44,7 @@ public class TimerController implements Subject {
     private int totalSeconds = 0;
     private boolean isRunning = false;
     private boolean isFocusTime = true;
-    private static final int FOCUS_DURATION = 25 * 60; // 25 minut
+    private static final int FOCUS_DURATION = 60 * 60; // 1 hodina
 
     @FXML
     public void initialize() {
@@ -61,7 +61,7 @@ public class TimerController implements Subject {
                     if (totalSeconds > 0) {
                         totalSeconds--;
                         updateTimerDisplay();
-                        updateTrayTooltip();
+                        updateTrayTooltip(false);
                     } else {
                         timeline.stop();
                         setRunning(false);
@@ -160,7 +160,7 @@ public class TimerController implements Subject {
         totalSeconds = duration;
         updateTimerDisplay();
         updatePlayPauseIcon(false);
-        updateTrayTooltip();
+        updateTrayTooltip(false);
     }
 
     private void updatePlayPauseIcon(boolean playing) {
@@ -176,10 +176,6 @@ public class TimerController implements Subject {
     }
 
     // --- System Tray Logika ---
-
-    private void updateTrayTooltip() {
-        updateTrayTooltip(false);
-    }
 
     private void updateTrayTooltip(boolean paused) {
         String status = paused ? " (PAUZA)" : "";

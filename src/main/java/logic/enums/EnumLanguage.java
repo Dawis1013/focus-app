@@ -4,6 +4,8 @@ public enum EnumLanguage {
 
 	CZ,
 
-    EN
+    EN,
+
+    SYSTEM
 
 }

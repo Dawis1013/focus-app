@@ -3,6 +3,7 @@ package main.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import logic.User;
 import main.Start;
 
 public class LoginController {
@@ -26,7 +27,12 @@ public class LoginController {
         
         try {
             // Navigate to main screen
-            Start.showMainScreen();
+            User user = new User();
+            if (userExists(user)) {
+                Start.showMainScreen();
+            } else {
+                //show error
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -49,5 +55,13 @@ public class LoginController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    //TODO pripojit SQL
+    private boolean userExists(User user) {
+        //if user in database
+            return true;
+        //else
+            //return false;
     }
 }
