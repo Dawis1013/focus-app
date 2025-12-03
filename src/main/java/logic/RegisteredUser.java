@@ -1,21 +1,28 @@
 package logic;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "users")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
+
+@DiscriminatorValue("FREE")
 public class RegisteredUser extends User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-	private long id;
+	protected Long id;
 
-	private String username;
-	private String email;
-	private String passwdHash;
-    private Statistics stats;
+    @Column(name = "username")
+	protected String username;
+
+    @Column(name = "email")
+	protected String email;
+
+    @Column(name = "pwd_hash")
+	protected String passwdHash;
+    protected Statistics stats;
 
 	public void manageTasks() {
 
@@ -29,4 +36,7 @@ public class RegisteredUser extends User {
 
 	}
 
+    public String getPasswdHash() {
+        return passwdHash;
+    }
 }

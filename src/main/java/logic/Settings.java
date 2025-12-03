@@ -55,6 +55,10 @@ public class Settings {
         return adsEnabled;
     }
 
+    public void setAdsEnabled(boolean adsEnabled) {
+        this.adsEnabled = adsEnabled;
+    }
+
     public EnumLanguage getLanguage() {
         return language;
     }

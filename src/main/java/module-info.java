@@ -7,6 +7,8 @@ module cz.vse.focusapp {
     requires java.desktop;
     requires java.prefs;
     requires jakarta.persistence;
+    requires org.hibernate.orm.core;
+    requires spring.security.crypto;
 
     exports main;
     exports main.controller;

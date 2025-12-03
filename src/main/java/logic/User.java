@@ -1,11 +1,8 @@
 package logic;
 
-import jakarta.persistence.Entity;
-
-@Entity
 public class User {
 
-    private Settings settings;
+    protected Settings settings;
 
     public User() {
         this.settings = new Settings();
