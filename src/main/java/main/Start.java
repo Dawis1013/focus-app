@@ -14,6 +14,8 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.io.InputStream;
 import java.util.prefs.Preferences;
+
+import javafx.stage.StageStyle;
 import logic.enums.EnumVisualTheme;
 
 public class Start extends Application {
@@ -25,8 +27,10 @@ public class Start extends Application {
 
     // Standardní rozměry, které se budou škálovat
     private static final double DESIGN_WIDTH = 540; // Optimalizovaná šířka
-    private static final double DESIGN_HEIGHT = 1000; // Optimalizovaná výška
+    private static final double DESIGN_HEIGHT = 1150; // Optimalizovaná výška
     private static final double STANDARD_DPI = 96.0;
+
+    //TODO: opravit škálování
 
     private static Stage primaryStage;
     private static TrayIcon trayIcon;
@@ -49,7 +53,8 @@ public class Start extends Application {
 
         // Vypočítá faktor pro konzistentní fyzickou velikost UI
         double currentDpi = Screen.getPrimary().getDpi();
-        currentScaleFactor = currentDpi / STANDARD_DPI;
+        System.out.println("DPI: " + currentDpi);
+        currentScaleFactor = STANDARD_DPI / currentDpi;
 
         // Vypočteme skutečné (škálované) rozměry okna
         final double SCALED_WIDTH = DESIGN_WIDTH * currentScaleFactor;
@@ -60,7 +65,10 @@ public class Start extends Application {
         showLoginScreen(SCALED_WIDTH, SCALED_HEIGHT);
 
         primaryStage.setTitle("Focus App");
-        primaryStage.setResizable(false);
+        primaryStage.setResizable(true);
+        stage.initStyle(StageStyle.DECORATED);
+        stage.initStyle(StageStyle.UNIFIED);
+
 
         // --- 3. UMÍSTĚNÍ OKNA PŘESNĚ NAD LIŠTOU (PRAVÝ DOLNÍ ROH) ---
 
@@ -153,7 +161,6 @@ public class Start extends Application {
         // Používáme škálované rozměry
         Scene scene = new Scene(root, width, height);
 
-        // Apply stored visual theme (dark) for login screen as well
         try {
             Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
             String themeName = prefs.get("visual.theme", logic.enums.EnumVisualTheme.SYSTEM.name());
@@ -164,7 +171,7 @@ public class Start extends Application {
                 root.getStyleClass().removeAll("dark-mode");
             }
         } catch (Exception e) {
-            System.out.println("[Start] Could not apply saved theme on login: " + e.getMessage());
+            System.out.println("[Start] Nebylo možné nastavit uložený vzhled při loginu: " + e.getMessage());
         }
 
         primaryStage.setScene(scene);
@@ -180,7 +187,6 @@ public class Start extends Application {
 
         Scene scene = new Scene(root, width, height);
 
-        // Apply stored visual theme (dark/light) from Preferences
         try {
             Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
             String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
@@ -191,7 +197,7 @@ public class Start extends Application {
                 root.getStyleClass().removeAll("dark-mode");
             }
          } catch (Exception e) {
-             System.out.println("[Start] Could not apply saved theme: " + e.getMessage());
+             System.out.println("[Start] Nebylo možné aplikovat uložený vzhled: " + e.getMessage());
          }
 
          primaryStage.setScene(scene);
