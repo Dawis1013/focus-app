@@ -13,6 +13,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+/**
+ * Opens session for interacting with database
+ */
 public class DatabaseSession {
     private static final SessionFactory sessionFactory = buildSessionFactory();
 

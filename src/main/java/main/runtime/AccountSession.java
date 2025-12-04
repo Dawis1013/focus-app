@@ -2,6 +2,9 @@ package main.runtime;
 
 import logic.RegisteredUser;
 
+/**
+ * Singleton for getting the loggend on user during runtime
+ */
 public class AccountSession {
     private static RegisteredUser currentUser = null;
 
