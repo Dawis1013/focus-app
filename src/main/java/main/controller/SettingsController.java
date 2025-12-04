@@ -15,44 +15,19 @@ import java.util.prefs.Preferences;
 
 public class SettingsController {
 
-    @FXML
-    private ToggleButton syncToggle;
-
-    @FXML
-    private ChoiceBox<EnumSoundTheme> soundChoice;
-
-    @FXML
-    private ChoiceBox<EnumVisualTheme> themeChoice;
-
-    @FXML
-    private ChoiceBox<EnumLanguage> languageChoice;
-
-    @FXML
-    private VBox soundSection;
-
-    @FXML
-    private HBox soundContent;
-
-    @FXML
-    private Label soundChevron;
-
-    @FXML
-    private HBox appearanceHeader;
-
-    @FXML
-    private VBox appearanceContent;
-
-    @FXML
-    private Label appearanceChevron;
-
-    @FXML
-    private HBox accountHeader;
-
-    @FXML
-    private VBox accountContent;
-
-    @FXML
-    private Label accountChevron;
+    @FXML private ToggleButton syncToggle;
+    @FXML private ChoiceBox<EnumSoundTheme> soundChoice;
+    @FXML private ChoiceBox<EnumVisualTheme> themeChoice;
+    @FXML private ChoiceBox<EnumLanguage> languageChoice;
+    @FXML private VBox soundSection;
+    @FXML private HBox soundContent;
+    @FXML private Label soundChevron;
+    @FXML private HBox appearanceHeader;
+    @FXML private VBox appearanceContent;
+    @FXML private Label appearanceChevron;
+    @FXML private HBox accountHeader;
+    @FXML private VBox accountContent;
+    @FXML private Label accountChevron;
 
     private final Preferences prefs = Preferences.userNodeForPackage(SettingsController.class);
 

@@ -10,20 +10,18 @@ import javafx.stage.Screen;
 import javafx.geometry.Rectangle2D;
 
 import java.awt.*;
-import java.io.IOException;
-import javax.imageio.ImageIO;
-import java.io.InputStream;
 import java.util.prefs.Preferences;
 
 import javafx.stage.StageStyle;
 import logic.enums.EnumVisualTheme;
+import main.runtime.SysTrayHandler;
 
 public class Start extends Application {
 
     // Konfigurace cest a standardních rozměrů (pro design na 96 DPI)
     private static final String LOGIN_FXML = "/fxml/Login.fxml";
     private static final String MAIN_LAYOUT_FXML = "/fxml/MainLayout.fxml";
-    private static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
+    public static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
 
     // Standardní rozměry, které se budou škálovat
     private static final double DESIGN_WIDTH = 540; // Optimalizovaná šířka
@@ -33,7 +31,6 @@ public class Start extends Application {
     //TODO: opravit škálování
 
     private static Stage primaryStage;
-    private static TrayIcon trayIcon;
 
     // Globální proměnná pro škálovací faktor
     private static double currentScaleFactor = 1.0;
@@ -88,68 +85,15 @@ public class Start extends Application {
             e.consume(); // Zabrání výchozímu ukončení
             primaryStage.hide();
 
-            if (trayIcon != null) {
-                trayIcon.displayMessage(
-                        "Focus App běží na pozadí",
-                        "Pro obnovení klikněte na ikonu v liště.",
-                        TrayIcon.MessageType.INFO
-                );
-            }
+            SysTrayHandler.minimiseToTray();
         });
 
         // 5. Inicializace System Tray
         if (SystemTray.isSupported()) {
-            createTrayIcon(stage);
+            SysTrayHandler.createTrayIcon(stage);
         }
 
         primaryStage.show();
-    }
-
-    /** Vytvoří ikonu a menu v systémové liště (System Tray). */
-    private void createTrayIcon(final Stage stage) {
-        try {
-            InputStream iconStream = Start.class.getResourceAsStream(TRAY_ICON_PATH);
-
-            if (iconStream == null) {
-                System.err.println("Chyba: Ikona pro System Tray nebyla nalezena na cestě: " + TRAY_ICON_PATH);
-                return;
-            }
-
-            java.awt.Image image = ImageIO.read(iconStream);
-
-            PopupMenu popup = new PopupMenu();
-
-            MenuItem openItem = new MenuItem("Otevřít Focus App");
-            openItem.addActionListener(e -> Platform.runLater(stage::show));
-            popup.add(openItem);
-
-            MenuItem exitItem = new MenuItem("Ukončit");
-            exitItem.addActionListener(e -> {
-                SystemTray.getSystemTray().remove(trayIcon);
-                Platform.exit();
-                System.exit(0);
-            });
-            popup.add(exitItem);
-
-            trayIcon = new TrayIcon(image, "FocusApp Pomodoro (spuštěno)", popup);
-            trayIcon.setImageAutoSize(true);
-            trayIcon.addActionListener(e -> Platform.runLater(stage::show));
-
-            SystemTray.getSystemTray().add(trayIcon);
-
-        } catch (AWTException | IOException e) {
-            System.err.println("Chyba při inicializaci System Tray: " + e.getMessage());
-        }
-    }
-
-    /** Statická metoda pro bezpečnou aktualizaci popisku TrayIconu. */
-    public static void updateTrayTooltip(String timeRemaining) {
-        if (trayIcon != null) {
-            // Aktualizace AWT komponent musí proběhnout v AWT vlákně
-            java.awt.EventQueue.invokeLater(() -> {
-                trayIcon.setToolTip("FocusApp – Zbývá: " + timeRemaining);
-            });
-        }
     }
 
     // --- Metody pro přepínání scén ---
@@ -201,10 +145,5 @@ public class Start extends Application {
          }
 
          primaryStage.setScene(scene);
-    }
-
-    // --- Statický Getter ---
-    public static TrayIcon getTrayIcon() {
-        return trayIcon;
     }
 }

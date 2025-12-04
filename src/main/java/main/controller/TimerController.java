@@ -19,6 +19,8 @@ import java.awt.TrayIcon;
 import logic.Observer;
 import logic.Subject;
 import logic.enums.StateChange;
+import main.runtime.SysTrayHandler;
+
 import java.util.HashMap;
 import java.util.HashSet; // Důležité pro inicializaci Setu!
 import java.util.Map;
@@ -182,7 +184,7 @@ public class TimerController implements Subject {
         String formattedTime = String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
 
         Platform.runLater(() -> {
-            Start.updateTrayTooltip(formattedTime + status);
+            SysTrayHandler.updateTrayTooltip(formattedTime + status);
         });
     }
 
@@ -191,8 +193,8 @@ public class TimerController implements Subject {
     }
 
     private void sendNotification(String title, String message, TrayIcon.MessageType type) {
-        if (Start.getTrayIcon() != null) {
-            Start.getTrayIcon().displayMessage(title, message, type);
+        if (SysTrayHandler.getTrayIcon() != null) {
+            SysTrayHandler.getTrayIcon().displayMessage(title, message, type);
         }
     }
 

@@ -12,17 +12,21 @@ public class RegisteredUser extends User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-	protected Long id;
+    @Column(name = "user_id")
+	private Long id;
 
     @Column(name = "username")
-	protected String username;
+	private String username;
 
     @Column(name = "email")
-	protected String email;
+	private String email;
 
     @Column(name = "pwd_hash")
-	protected String passwdHash;
-    protected Statistics stats;
+	private String pwdHash;
+
+    @OneToOne
+    @JoinColumn(name = "stat_id", referencedColumnName = "stat_id")
+    private Statistics stats;
 
 	public void manageTasks() {
 
@@ -36,7 +40,27 @@ public class RegisteredUser extends User {
 
 	}
 
-    public String getPasswdHash() {
-        return passwdHash;
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPwdHash(String pwdHash) {
+        this.pwdHash = pwdHash;
+    }
+
+    public String getPwdHash() {
+        return pwdHash;
     }
 }

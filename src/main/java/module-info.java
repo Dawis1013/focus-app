@@ -9,6 +9,7 @@ module cz.vse.focusapp {
     requires jakarta.persistence;
     requires org.hibernate.orm.core;
     requires spring.security.crypto;
+    requires java.naming;
 
     exports main;
     exports main.controller;
@@ -19,4 +20,6 @@ module cz.vse.focusapp {
     opens main to javafx.fxml;
     opens logic.enums to javafx.fxml;
     opens main.controller to javafx.fxml;
+    exports main.runtime;
+    opens main.runtime to javafx.fxml;
 }

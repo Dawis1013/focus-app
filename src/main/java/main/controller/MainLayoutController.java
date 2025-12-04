@@ -9,29 +9,14 @@ import javafx.scene.layout.VBox;
 
 public class MainLayoutController {
     
-    @FXML
-    private Label headerTitle;
-    
-    @FXML
-    private StackPane contentPane;
-    
-    @FXML
-    private VBox homeButton;
-    
-    @FXML
-    private VBox statsButton;
-    
-    @FXML
-    private VBox settingsButton;
-    
-    @FXML
-    private StackPane homeIndicator;
-    
-    @FXML
-    private StackPane statsIndicator;
-    
-    @FXML
-    private StackPane settingsIndicator;
+    @FXML private Label headerTitle;
+    @FXML private StackPane contentPane;
+    @FXML private VBox homeButton;
+    @FXML private VBox statsButton;
+    @FXML private VBox settingsButton;
+    @FXML private StackPane homeIndicator;
+    @FXML private StackPane statsIndicator;
+    @FXML private StackPane settingsIndicator;
     
     @FXML
     public void initialize() {

@@ -2,7 +2,7 @@ package logic;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-public class PasswordService {
+public class PasswordUtil {
 
     // BCryptPasswordEncoder handles generating a unique salt and combining
     // it with the cost factor and the hash in the final output string.
