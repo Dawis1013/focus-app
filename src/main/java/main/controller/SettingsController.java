@@ -40,45 +40,11 @@ public class SettingsController {
 
     @FXML
     private void initialize() {
-        // Naplnit ChoiceBoxy hodnotami z enumů
         soundChoice.getItems().addAll(EnumSoundTheme.values());
         themeChoice.getItems().addAll(EnumVisualTheme.values());
         languageChoice.getItems().addAll(EnumLanguage.values());
 
-        languageChoice.setValue(AccountSession.getCurrentUser().getSettings().getLanguage());
-        themeChoice.setValue(AccountSession.getCurrentUser().getSettings().getVisualTheme());
-        soundChoice.setValue(AccountSession.getCurrentUser().getSettings().getSoundTheme());
-
-
-        // Načíst synchronizaci z Preferences
-        boolean sync = prefs.getBoolean(KEY_SYNC, true);
-        syncToggle.setSelected(sync);
-
-        // Načíst zvukový motiv
-        String soundName = prefs.get(KEY_SOUND, EnumSoundTheme.FOREST.name());
-        try {
-            soundChoice.setValue(EnumSoundTheme.valueOf(soundName));
-        } catch (Exception e) {
-            soundChoice.setValue(EnumSoundTheme.FOREST);
-        }
-
-        // Načíst vizuální motiv
-        String themeName = prefs.get(KEY_THEME, EnumVisualTheme.SYSTEM.name());
-        try {
-            themeChoice.setValue(EnumVisualTheme.valueOf(themeName));
-        } catch (Exception e) {
-            themeChoice.setValue(EnumVisualTheme.SYSTEM);
-        }
-
-        // Načíst jazyk
-        String langName = prefs.get(KEY_LANG, EnumLanguage.CZ.name());
-        try {
-            languageChoice.setValue(EnumLanguage.valueOf(langName));
-        } catch (Exception e) {
-            languageChoice.setValue(EnumLanguage.CZ);
-        }
-
-
+        loadUserSettings();
 
         // Nastavit výchozí viditelnost rozbalovacích sekcí
         if (appearanceContent != null) {
@@ -96,27 +62,6 @@ public class SettingsController {
             accountContent.setManaged(false);
             accountChevron.setText("˅");
         }
-
-
-        // Nastavit posluchače pro uložení změn do Preferences
-        syncToggle.selectedProperty().addListener((obs, oldV, newV) -> prefs.putBoolean(KEY_SYNC, newV));
-
-        soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null) prefs.put(KEY_SOUND, newV.name());
-        });
-
-        themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null) {
-                prefs.put(KEY_THEME, newV.name());
-                // Aplikovat téma - Scene bude dostupná po načtení do MainLayout
-                Platform.runLater(() -> applyThemeFromChoice(newV));
-            }
-        });
-
-        languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null) prefs.put(KEY_LANG, newV.name());
-        });
-
     }
 
     @FXML
@@ -245,5 +190,63 @@ public class SettingsController {
         }
 
         System.out.println("[SettingsController] applyThemeInternal dokončeno, root styly po=" + scene.getRoot().getStyleClass());
+    }
+
+    private void loadUserSettings() {
+        soundChoice.getItems().addAll(EnumSoundTheme.values());
+        themeChoice.getItems().addAll(EnumVisualTheme.values());
+        languageChoice.getItems().addAll(EnumLanguage.values());
+
+        languageChoice.setValue(AccountSession.getCurrentUser().getSettings().getLanguage());
+        themeChoice.setValue(AccountSession.getCurrentUser().getSettings().getVisualTheme());
+        soundChoice.setValue(AccountSession.getCurrentUser().getSettings().getSoundTheme());
+
+
+        // Načíst synchronizaci z Preferences
+        boolean sync = prefs.getBoolean(KEY_SYNC, true);
+        syncToggle.setSelected(sync);
+
+        // Načíst zvukový motiv
+        String soundName = prefs.get(KEY_SOUND, EnumSoundTheme.FOREST.name());
+        try {
+            soundChoice.setValue(EnumSoundTheme.valueOf(soundName));
+        } catch (Exception e) {
+            soundChoice.setValue(EnumSoundTheme.FOREST);
+        }
+
+        // Načíst vizuální motiv
+        String themeName = prefs.get(KEY_THEME, EnumVisualTheme.SYSTEM.name());
+        try {
+            themeChoice.setValue(EnumVisualTheme.valueOf(themeName));
+        } catch (Exception e) {
+            themeChoice.setValue(EnumVisualTheme.SYSTEM);
+        }
+
+        // Načíst jazyk
+        String langName = prefs.get(KEY_LANG, EnumLanguage.CZ.name());
+        try {
+            languageChoice.setValue(EnumLanguage.valueOf(langName));
+        } catch (Exception e) {
+            languageChoice.setValue(EnumLanguage.CZ);
+        }
+
+        // Nastavit posluchače pro uložení změn do Preferences
+        syncToggle.selectedProperty().addListener((obs, oldV, newV) -> prefs.putBoolean(KEY_SYNC, newV));
+
+        soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null) prefs.put(KEY_SOUND, newV.name());
+        });
+
+        themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null) {
+                prefs.put(KEY_THEME, newV.name());
+                // Aplikovat téma - Scene bude dostupná po načtení do MainLayout
+                Platform.runLater(() -> applyThemeFromChoice(newV));
+            }
+        });
+
+        languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null) prefs.put(KEY_LANG, newV.name());
+        });
     }
 }
