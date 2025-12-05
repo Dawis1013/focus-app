@@ -16,10 +16,14 @@ module cz.vse.focusapp {
     exports logic;
     exports logic.enums;
 
-    opens logic to javafx.fxml;
+    // Opens pro JavaFX
     opens main to javafx.fxml;
-    opens logic.enums to javafx.fxml;
     opens main.controller to javafx.fxml;
+    opens logic.enums to javafx.fxml;
+
+    // Opens pro Hibernate
+    opens logic to org.hibernate.orm.core, javafx.fxml;
+
     exports main.runtime;
-    opens main.runtime to javafx.fxml;
+    opens main.runtime to javafx.fxml, org.hibernate.orm.core;
 }

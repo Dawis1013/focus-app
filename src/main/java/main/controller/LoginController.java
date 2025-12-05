@@ -5,6 +5,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import logic.User;
 import main.Start;
+import main.runtime.AccountSession;
 
 public class LoginController {
     
@@ -16,49 +17,62 @@ public class LoginController {
     
     @FXML
     private void handleLogin() {
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
         String password = passwordField.getText();
         
-        // Simple validation
+        // Jednoduchá validace - ověřit, že pole nejsou prázdná
         if (email.isEmpty() || password.isEmpty()) {
-            System.out.println("Please fill in all fields");
+            System.out.println("Vyplňte prosím všechna pole");
             return;
         }
 
-        //email regex check
+        // Ověřit formát E-mailu pomocí regulárního výrazu
         if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$")) {
-            System.out.println("Incorrect email format");
+            System.out.println("Nesprávný formát E-mailu");
             return;
         }
 
         User user = new User();
         
         try {
-            // Navigate to main screen
             if (user.login(email, password) != null) {
                 Start.showMainScreen();
+            } else {
+                System.out.println("Nesprávný email nebo heslo");
             }
+        } catch (ExceptionInInitializerError e) {
+            System.err.println("Chyba při připojení k databázi: " + e.getMessage());
+            e.printStackTrace();
+            System.out.println("VAROVÁNÍ: Nelze se připojit k databázi. Zkontrolujte připojení.");
         } catch (Exception e) {
+            System.out.println("Chyba při přihlášení: " + e.getMessage());
             e.printStackTrace();
         }
     }
     
     @FXML
     private void handleForgotPassword() {
-        System.out.println("Forgot password clicked");
+        // Zpracování zapomenutého hesla
+        System.out.println("Kliknut na 'Zapomněl jsi heslo?'");
     }
     
     @FXML
     private void handleRegister() {
-        System.out.println("Register clicked");
+        try {
+            Start.showRegisterScreen();
+        } catch (Exception e) {
+            System.out.println("Chyba při přechodu na registraci: " + e.getMessage());
+        }
     }
     
     @FXML
     private void handleSkipLogin() {
         try {
             Start.showMainScreen();
+            User user = new User();
+            AccountSession.setCurrentUser(user);
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
         }
     }
 }

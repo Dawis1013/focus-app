@@ -20,6 +20,7 @@ public class Start extends Application {
 
     // Konfigurace cest a standardních rozměrů (pro design na 96 DPI)
     private static final String LOGIN_FXML = "/fxml/Login.fxml";
+    private static final String REGISTER_FXML = "/fxml/Register.fxml";
     private static final String MAIN_LAYOUT_FXML = "/fxml/MainLayout.fxml";
     public static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
 
@@ -116,6 +117,43 @@ public class Start extends Application {
             }
         } catch (Exception e) {
             System.out.println("[Start] Nebylo možné nastavit uložený vzhled při loginu: " + e.getMessage());
+        }
+
+        primaryStage.setScene(scene);
+    }
+
+    /**
+     * Zobrazení přihlašovací obrazovky (bez parametrů - používá aktuální velikost)
+     */
+    public static void showLoginScreen() throws Exception {
+        double width = DESIGN_WIDTH * currentScaleFactor;
+        double height = DESIGN_HEIGHT * currentScaleFactor;
+        showLoginScreen(width, height);
+    }
+
+    /**
+     * Zobrazení registrační obrazovky
+     */
+    public static void showRegisterScreen() throws Exception {
+        Parent root = FXMLLoader.load(
+                Start.class.getResource(REGISTER_FXML)
+        );
+        double width = DESIGN_WIDTH * currentScaleFactor;
+        double height = DESIGN_HEIGHT * currentScaleFactor;
+
+        Scene scene = new Scene(root, width, height);
+
+        try {
+            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
+            String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
+            EnumVisualTheme theme = EnumVisualTheme.valueOf(themeName);
+            if (theme == EnumVisualTheme.DARK) {
+                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
+            } else {
+                root.getStyleClass().removeAll("dark-mode");
+            }
+        } catch (Exception e) {
+            System.out.println("[Start] Nebylo možné aplikovat uložený vzhled na registraci: " + e.getMessage());
         }
 
         primaryStage.setScene(scene);

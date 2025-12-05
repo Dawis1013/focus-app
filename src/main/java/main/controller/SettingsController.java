@@ -10,6 +10,7 @@ import javafx.scene.layout.VBox;
 import logic.enums.EnumLanguage;
 import logic.enums.EnumSoundTheme;
 import logic.enums.EnumVisualTheme;
+import main.runtime.AccountSession;
 
 import java.util.prefs.Preferences;
 
@@ -22,6 +23,7 @@ public class SettingsController {
     @FXML private VBox soundSection;
     @FXML private HBox soundContent;
     @FXML private Label soundChevron;
+    @FXML private Label soundLabel;
     @FXML private HBox appearanceHeader;
     @FXML private VBox appearanceContent;
     @FXML private Label appearanceChevron;
@@ -38,14 +40,21 @@ public class SettingsController {
 
     @FXML
     private void initialize() {
-        // naplnit ChoiceBoxy hodnotami z enumů
+        // Naplnit ChoiceBoxy hodnotami z enumů
         soundChoice.getItems().addAll(EnumSoundTheme.values());
         themeChoice.getItems().addAll(EnumVisualTheme.values());
         languageChoice.getItems().addAll(EnumLanguage.values());
 
+        languageChoice.setValue(AccountSession.getCurrentUser().getSettings().getLanguage());
+        themeChoice.setValue(AccountSession.getCurrentUser().getSettings().getVisualTheme());
+        soundChoice.setValue(AccountSession.getCurrentUser().getSettings().getSoundTheme());
+
+
+        // Načíst synchronizaci z Preferences
         boolean sync = prefs.getBoolean(KEY_SYNC, true);
         syncToggle.setSelected(sync);
 
+        // Načíst zvukový motiv
         String soundName = prefs.get(KEY_SOUND, EnumSoundTheme.FOREST.name());
         try {
             soundChoice.setValue(EnumSoundTheme.valueOf(soundName));
@@ -53,6 +62,7 @@ public class SettingsController {
             soundChoice.setValue(EnumSoundTheme.FOREST);
         }
 
+        // Načíst vizuální motiv
         String themeName = prefs.get(KEY_THEME, EnumVisualTheme.SYSTEM.name());
         try {
             themeChoice.setValue(EnumVisualTheme.valueOf(themeName));
@@ -60,9 +70,7 @@ public class SettingsController {
             themeChoice.setValue(EnumVisualTheme.SYSTEM);
         }
 
-        // aplikovat uložené téma (odložit, dokud není dostupná Scene)
-        Platform.runLater(() -> applyThemeFromChoice(themeChoice.getValue()));
-
+        // Načíst jazyk
         String langName = prefs.get(KEY_LANG, EnumLanguage.CZ.name());
         try {
             languageChoice.setValue(EnumLanguage.valueOf(langName));
@@ -70,7 +78,9 @@ public class SettingsController {
             languageChoice.setValue(EnumLanguage.CZ);
         }
 
-        // zajistit výchozí viditelnost rozbalovacích sekcí
+
+
+        // Nastavit výchozí viditelnost rozbalovacích sekcí
         if (appearanceContent != null) {
             appearanceContent.setVisible(false);
             appearanceContent.setManaged(false);
@@ -87,7 +97,8 @@ public class SettingsController {
             accountChevron.setText("˅");
         }
 
-        // posluchače pro uložení změn
+
+        // Nastavit posluchače pro uložení změn do Preferences
         syncToggle.selectedProperty().addListener((obs, oldV, newV) -> prefs.putBoolean(KEY_SYNC, newV));
 
         soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
@@ -97,25 +108,29 @@ public class SettingsController {
         themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null) {
                 prefs.put(KEY_THEME, newV.name());
-                applyThemeFromChoice(newV);
+                // Aplikovat téma - Scene bude dostupná po načtení do MainLayout
+                Platform.runLater(() -> applyThemeFromChoice(newV));
             }
         });
 
         languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null) prefs.put(KEY_LANG, newV.name());
         });
+
     }
 
     @FXML
     private void handleSync() {
+        // Zpracovat synchronizaci dat
         boolean isSyncEnabled = syncToggle.isSelected();
-        System.out.println("Sync: " + (isSyncEnabled ? "enabled" : "disabled"));
+        System.out.println("Synchronizace: " + (isSyncEnabled ? "povolena" : "zakázána"));
         prefs.putBoolean(KEY_SYNC, isSyncEnabled);
     }
 
     @FXML
     private void handleExpandSound() {
-        System.out.println("Sound section clicked - expand/collapse");
+        // Rozbaleníka skrytí sekce zvuku
+        System.out.println("Zvuková sekce kliknuta - rozbalit/sbalit");
         boolean expanded = soundContent.isVisible();
         soundContent.setVisible(!expanded);
         soundContent.setManaged(!expanded);
@@ -124,6 +139,7 @@ public class SettingsController {
 
     @FXML
     private void handleToggleAppearance() {
+        // Rozbaleníka skrytí sekce vzhledu
         if (appearanceContent == null || appearanceChevron == null) return;
         boolean expanded = appearanceContent.isVisible();
         appearanceContent.setVisible(!expanded);
@@ -133,6 +149,7 @@ public class SettingsController {
 
     @FXML
     private void handleToggleAccount() {
+        // Rozbaleníka skrytí sekce účtu
         if (accountContent == null || accountChevron == null) return;
         boolean expanded = accountContent.isVisible();
         accountContent.setVisible(!expanded);
@@ -140,20 +157,25 @@ public class SettingsController {
         accountChevron.setText(expanded ? "˅" : "˄");
     }
 
-    // pomocná metoda pro získání Scene (nebo null, pokud není dostupná)
+    // Pomocná metoda pro získání Scene (nebo null, pokud není dostupná)
     private javafx.scene.Scene getRoot() {
-        if (syncToggle != null && syncToggle.getScene() != null) return syncToggle.getScene();
-        if (soundSection != null && soundSection.getScene() != null) return soundSection.getScene();
-        if (appearanceHeader != null && appearanceHeader.getScene() != null) return appearanceHeader.getScene();
-        if (accountHeader != null && accountHeader.getScene() != null) return accountHeader.getScene();
+        // Pokusit se získat Scene z libovolného prvku v hierarchii
+        javafx.scene.Node[] nodes = {syncToggle, soundSection, appearanceHeader, accountHeader};
+        for (javafx.scene.Node node : nodes) {
+            if (node != null && node.getScene() != null) {
+                return node.getScene();
+            }
+        }
         return null;
     }
 
     // PŘEPÍNÁNÍ TÉMAT - pomocné metody
     private void applyThemeFromChoice(EnumVisualTheme choice) {
+        // Aplikovat vybrané téma - light nebo dark
         boolean dark = choice == EnumVisualTheme.DARK;
         javafx.scene.Scene scene = getRoot();
         if (scene == null) {
+            // Scene není dostupná - počkat a zkusit znovu
             Platform.runLater(() -> {
                 javafx.scene.Scene s = getRoot();
                 if (s != null) applyThemeInternal(s, dark);
@@ -164,30 +186,36 @@ public class SettingsController {
     }
 
     private void applyThemeInternal(javafx.scene.Scene scene, boolean dark) {
+        // Interní metoda pro aplikaci tématu
         if (scene == null || scene.getRoot() == null) return;
         System.out.println("[SettingsController] aplikován dark theme, dark=" + dark + ", root styly před=" + scene.getRoot().getStyleClass());
         javafx.scene.Parent root = scene.getRoot();
         if (dark) {
+            // Přidat třídu pro tmavý režim
             if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
             System.out.println("[SettingsController] přidán 'dark-mode' class do rootu");
         } else {
+            // Odebrat třídu pro tmavý režim
             root.getStyleClass().removeAll("dark-mode");
-            System.out.println("[SettingsController] odtraněn 'dark-mode' class z rootu");
+            System.out.println("[SettingsController] odstraněn 'dark-mode' class z rootu");
         }
-        // vynutit znovu aplikování CSS a přelayoutování pro zajištění vizuální aktualizace
+        // Vynutit znovu aplikování CSS a přelayoutování pro zajištění vizuální aktualizace
         try {
             root.applyCss();
             root.requestLayout();
-            root.lookupAll("*").forEach(node -> node.applyCss());
+            root.lookupAll("*").forEach(javafx.scene.Node::applyCss);
         } catch (Exception ignored) {}
 
-        // INLINE NÁHRADNÍ STYLY pro případ, že by CSS selektory nestačily
+        // INLINE ZÁLOŽNÍ STYLY pro případ, že by CSS selektory nestačily
         try {
             if (dark) {
+                // Tmavý režim - nastavit background
                 root.setStyle("-fx-background-color: #121212;");
             } else {
+                // Světlý režim - odebrat background
                 root.setStyle(null);
             }
+            // Aplikovat inline styly na konkrétní třídy prvků
             root.lookupAll(".header").forEach(node -> {
                 if (dark) node.setStyle("-fx-background-color: linear-gradient(to bottom right, #2b2b33 0%, #1f1f24 100%); -fx-background-radius:10px;"); else node.setStyle(null);
             });
@@ -213,9 +241,9 @@ public class SettingsController {
                 if (dark) node.setStyle("-fx-border-color: #cfc7ff;"); else node.setStyle(null);
             });
         } catch (Exception e) {
-            System.out.println("[SettingsController] inline fallback styles failed: " + e.getMessage());
+            System.out.println("[SettingsController] záložní inline styly selhaly: " + e.getMessage());
         }
 
-        System.out.println("[SettingsController] applyThemeInternal finished, root styles after=" + scene.getRoot().getStyleClass());
+        System.out.println("[SettingsController] applyThemeInternal dokončeno, root styly po=" + scene.getRoot().getStyleClass());
     }
 }

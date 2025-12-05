@@ -1,18 +1,19 @@
 package main.runtime;
 
 import logic.RegisteredUser;
+import logic.User;
 
 /**
  * Singleton for getting the loggend on user during runtime
  */
 public class AccountSession {
-    private static RegisteredUser currentUser = null;
+    private static User currentUser = null;
 
-    public static void setCurrentUser(RegisteredUser user) {
+    public static void setCurrentUser(User user) {
         AccountSession.currentUser = user;
     }
 
-    public static RegisteredUser getCurrentUser() {
+    public static User getCurrentUser() {
         if (currentUser == null) {
             System.out.println("User not logged in");
             return null;

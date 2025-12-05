@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.controller.RegisterController"
+      alignment="CENTER" spacing="24" styleClass="root" stylesheets="@../css/styles.css">
+
+    <padding>
+        <Insets top="40" bottom="40" left="40" right="40"/>
+    </padding>
+
+    <!-- Logo -->
+    <StackPane styleClass="logo-container">
+        <Label text="F" styleClass="logo-text"/>
+    </StackPane>
+
+    <!-- Registrační formulář -->
+    <VBox spacing="20" styleClass="login-form">
+
+        <!-- Nadpis -->
+        <Label text="Registrace" styleClass="input-label"/>
+
+        <!-- Uživatelské jméno -->
+        <VBox spacing="8">
+            <Label text="Uživatelské jméno" styleClass="input-label"/>
+            <TextField fx:id="usernameField" promptText="Zadej jméno" styleClass="input-field"/>
+        </VBox>
+
+        <!-- E-mail -->
+        <VBox spacing="8">
+            <Label text="E-mail" styleClass="input-label"/>
+            <TextField fx:id="emailField" promptText="tvuj@email.com" styleClass="input-field"/>
+        </VBox>
+
+        <!-- Heslo -->
+        <VBox spacing="8">
+            <Label text="Heslo" styleClass="input-label"/>
+            <PasswordField fx:id="passwordField" promptText="Minimálně 6 znaků" styleClass="input-field"/>
+        </VBox>
+
+        <!-- Potvrzení hesla -->
+        <VBox spacing="8">
+            <Label text="Potvrď heslo" styleClass="input-label"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Znovu zadej heslo" styleClass="input-field"/>
+        </VBox>
+
+        <!-- Error zpráva -->
+        <Label fx:id="errorLabel" text="" style="-fx-text-fill: #ec221f; -fx-font-size: 14px;" visible="false" managed="false"/>
+
+        <!-- Tlačítko registrace -->
+        <Button text="Zaregistrovat se" onAction="#handleRegister" styleClass="primary-button"/>
+
+        <!-- Odkaz na přihlášení -->
+        <HBox alignment="CENTER" spacing="8">
+            <Label text="Již máš účet?" styleClass="separator-text"/>
+            <Hyperlink text="Přihlásit se" onAction="#handleBackToLogin" styleClass="text-link"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
+

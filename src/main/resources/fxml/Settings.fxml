@@ -55,6 +55,7 @@
             </VBox.margin>
             <Label text="Zvuková scéna" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
             <ChoiceBox fx:id="soundChoice"/>
+            <Slider fx:id="volumeSlider" prefWidth="150"/>
         </HBox>
     </VBox>
     

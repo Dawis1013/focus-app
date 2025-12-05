@@ -1,16 +1,12 @@
 package logic;
 
-import jakarta.persistence.NoResultException;
-import jakarta.persistence.PersistenceException;
 import main.runtime.AccountSession;
 import main.runtime.DatabaseSession;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.exception.ConstraintViolationException;
+import main.runtime.UserRepository;
 
 public class User {
 
-    private final Settings settings;
+    protected Settings settings;
 
     public User() {
         this.settings = new Settings();
@@ -24,63 +20,47 @@ public class User {
 
 	}
 
-	public void register(String username, String email, String pwd) {
-        String pwdHash = PasswordUtil.hashPassword(pwd);
+	public RegisteredUser register(String username, String email, String password) {
+        try {
+            UserRepository userRepository = new UserRepository(DatabaseSession.getSessionFactory());
+            RegisteredUser existingUser = userRepository.findByEmail(email);
 
-        RegisteredUser user = new RegisteredUser();
-        user.setUsername(username);
-        user.setEmail(email);
-        user.setPwdHash(pwdHash);
-
-        Transaction transaction = null;
-
-        try (Session session = DatabaseSession.getSessionFactory().openSession()) {
-            transaction = session.beginTransaction();
-
-            session.persist(user);
-            transaction.commit();
-            System.out.println("User registered successfully");
-        } catch (PersistenceException e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            // Check if it's a "Duplicate Entry" error
-            if (e.getCause() instanceof ConstraintViolationException) {
-                System.err.println("Error: A user with this email or username already exists.");
-                System.out.println("User already exist");
-            } else {
-                e.printStackTrace();
-                throw new RuntimeException("Database error during registration");
-            }
-        }
-	}
-
-	public RegisteredUser login(String pwd, String email) {
-        try (Session session = DatabaseSession.getSessionFactory().openSession()) {
-            session.beginTransaction();
-
-            RegisteredUser user;
-
-            try {
-                user = session.createQuery("SELECT u FROM User u WHERE u.email = :email", RegisteredUser.class)
-                        .setParameter("email", email)
-                        .getSingleResult();
-            } catch (NoResultException e) {
-                System.out.println("User does not exist yet");
+            if (existingUser != null) {
+                System.out.println("Uživatel s tímto e-mailem již existuje");
                 return null;
             }
+            String passwordHash = PasswordUtil.hashPassword(password);
+            return userRepository.createUser(username, email, passwordHash, false);
 
-            String storedHash = user.getPwdHash();
+        } catch (Exception e) {
+            System.out.println("Chyba při registraci: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+      }
 
-            if (PasswordUtil.checkPassword(pwd, storedHash)) {
+	public RegisteredUser login(String email, String password) {
+		try {
+			UserRepository userRepository = new UserRepository(DatabaseSession.getSessionFactory());
+            RegisteredUser user = userRepository.findByEmail(email);
+
+			if (user == null) {
+				System.out.println("Uživatel s emailem '" + email + "' neexistuje");
+				return null;
+			}
+            if (PasswordUtil.checkPassword(password, user.getPwdHash())) {
+				System.out.println("Přihlášení bylo úspěšné: " + user.getUsername());
                 AccountSession.setCurrentUser(user);
-                return user;
-            } else {
-                System.out.println("Incorrect password");
-                return null;
-            }
-        }
+				return user;
+			} else {
+				System.out.println("Nesprávné heslo pro uživatele: " + user.getUsername());
+				return null;
+			}
+		} catch (Exception e) {
+			System.out.println("Chyba při přihlášení: " + e.getMessage());
+			e.printStackTrace();
+			return null;
+		}
 	}
 
     public Settings getSettings() {

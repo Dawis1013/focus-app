@@ -1,0 +1,157 @@
+package main.runtime;
+
+import logic.PremiumUser;
+import logic.RegisteredUser;
+import logic.Statistics;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+
+import java.util.List;
+
+/**
+ * UserRepository - DAO (Data Access Object) pro práci s uživateli v databázi
+ * Poskytuje metody pro CRUD operace na uživatelích
+ */
+public class UserRepository {
+
+    private final SessionFactory sessionFactory;
+
+    public UserRepository(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
+    /**
+     * Vytvoří nového uživatele a uloží jej do databáze
+     */
+    public RegisteredUser createUser(String username, String email, String passwordHash, boolean isPremium) {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+
+            Statistics stats = new Statistics();
+            session.persist(stats);
+
+            RegisteredUser user;
+            if (isPremium) {
+                user = new PremiumUser();
+            } else {
+                user = new RegisteredUser();
+            }
+            user.setUsername(username);
+            user.setEmail(email);
+            user.setPwdHash(passwordHash);
+
+            session.persist(user);
+            session.getTransaction().commit();
+
+            return user;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+
+    /**
+     * Najde uživatele podle emailu
+     */
+    public RegisteredUser findByEmail(String email) {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+
+            Query<RegisteredUser> query = session.createQuery(
+                "FROM RegisteredUser WHERE email = :email",
+                RegisteredUser.class
+            );
+            query.setParameter("email", email);
+
+            RegisteredUser user = query.uniqueResult();
+            session.getTransaction().commit();
+
+            return user;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+
+    /**
+     * Najde uživatele podle ID
+     */
+    @SuppressWarnings("unused")
+    public RegisteredUser findById(Long id) {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+            RegisteredUser user = session.find(RegisteredUser.class, id);
+            session.getTransaction().commit();
+            return user;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+
+    /**
+     * Vrátí všechny uživatele
+     */
+    @SuppressWarnings("unused")
+    public List<RegisteredUser> findAll() {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+
+            Query<RegisteredUser> query = session.createQuery(
+                "FROM RegisteredUser",
+                RegisteredUser.class
+            );
+            List<RegisteredUser> users = query.list();
+            session.getTransaction().commit();
+
+            return users;
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+
+    /**
+     * Aktualizuje uživatele
+     */
+    @SuppressWarnings("unused")
+    public void update(RegisteredUser user) {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+            session.merge(user);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+
+    /**
+     * Smaže uživatele
+     */
+    @SuppressWarnings("unused")
+    public void delete(RegisteredUser user) {
+        Session session = sessionFactory.getCurrentSession();
+
+        try {
+            session.beginTransaction();
+            session.remove(user);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            session.getTransaction().rollback();
+            throw e;
+        }
+    }
+}
+
