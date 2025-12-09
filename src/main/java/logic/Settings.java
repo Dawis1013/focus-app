@@ -19,16 +19,24 @@ public class Settings implements Serializable {
     private Long userId;
 
     @JsonProperty("visual")
-    private EnumVisualTheme visualTheme = EnumVisualTheme.SYSTEM;
+    private EnumVisualTheme visualTheme;
 
     @JsonProperty("sound")
-    private EnumSoundTheme soundTheme = EnumSoundTheme.FOREST;
+    private EnumSoundTheme soundTheme;
 
     @JsonProperty("volume")
-    private double volume = 1d;
+    private double volume;
 
     @JsonProperty("language")
-    private EnumLanguage language = EnumLanguage.SYSTEM;
+    private EnumLanguage language;
+
+    public Settings(){
+        this.visualTheme = EnumVisualTheme.DARK;
+        this.soundTheme = EnumSoundTheme.FOREST;
+        this.volume = 1d;
+        this.language = EnumLanguage.SYSTEM;
+
+    }
 
     public Long getUserId() {
         return userId;

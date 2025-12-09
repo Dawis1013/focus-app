@@ -193,10 +193,6 @@ public class SettingsController {
     }
 
     private void loadUserSettings() {
-        soundChoice.getItems().addAll(EnumSoundTheme.values());
-        themeChoice.getItems().addAll(EnumVisualTheme.values());
-        languageChoice.getItems().addAll(EnumLanguage.values());
-
         languageChoice.setValue(AccountSession.getCurrentUser().getSettings().getLanguage());
         themeChoice.setValue(AccountSession.getCurrentUser().getSettings().getVisualTheme());
         soundChoice.setValue(AccountSession.getCurrentUser().getSettings().getSoundTheme());
@@ -210,6 +206,7 @@ public class SettingsController {
         String soundName = prefs.get(KEY_SOUND, EnumSoundTheme.FOREST.name());
         try {
             soundChoice.setValue(EnumSoundTheme.valueOf(soundName));
+            AccountSession.getCurrentUser().getSettings().setSoundTheme(EnumSoundTheme.valueOf(soundName));
         } catch (Exception e) {
             soundChoice.setValue(EnumSoundTheme.FOREST);
         }
@@ -218,6 +215,7 @@ public class SettingsController {
         String themeName = prefs.get(KEY_THEME, EnumVisualTheme.SYSTEM.name());
         try {
             themeChoice.setValue(EnumVisualTheme.valueOf(themeName));
+            AccountSession.getCurrentUser().getSettings().setVisualTheme(EnumVisualTheme.valueOf(themeName));
         } catch (Exception e) {
             themeChoice.setValue(EnumVisualTheme.SYSTEM);
         }
@@ -226,8 +224,9 @@ public class SettingsController {
         String langName = prefs.get(KEY_LANG, EnumLanguage.CZ.name());
         try {
             languageChoice.setValue(EnumLanguage.valueOf(langName));
+            AccountSession.getCurrentUser().getSettings().setLanguage(EnumLanguage.valueOf(langName));
         } catch (Exception e) {
-            languageChoice.setValue(EnumLanguage.CZ);
+            languageChoice.setValue(EnumLanguage.SYSTEM);
         }
 
         // Nastavit posluchače pro uložení změn do Preferences
