@@ -1,9 +1,18 @@
 package logic.datahandling;
 
 import logic.Settings;
+import java.util.concurrent.*;
 
 public class SettingsEditor {
     private static final SettingsEditor INSTANCE = new SettingsEditor();
+    private static final long DEBOUNCE_MS = 500; // 500ms debounce pro ukládání
+
+    private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "settings-save-async");
+        t.setDaemon(true);
+        return t;
+    });
+    private final ConcurrentHashMap<Long, ScheduledFuture<?>> pendingSaves = new ConcurrentHashMap<>();
 
     private SettingsEditor(){}
 
@@ -22,7 +31,6 @@ public class SettingsEditor {
         String filename = getFilenameForUser(userId);
         Settings settings;
 
-
         try {
             settings = DataManager.load(Settings.class, filename);
         } catch (RuntimeException e) {
@@ -32,19 +40,58 @@ public class SettingsEditor {
 
         if (settings.getUserId() == null) {
             settings.setUserId(userId);
-            saveUserSettings(settings);
+            saveUserSettingsNow(settings);
         }
 
         return settings;
     }
 
     /**
-     * Called whenever the user changes a setting.
+     * Asynchronní uložení s debounce (500ms) - pro UI prvky, aby neupadaly při rychlých změnách
      */
     public void saveUserSettings(Settings settings) {
         if (settings == null || settings.getUserId() == null) return;
 
-        String filename = getFilenameForUser(settings.getUserId());
+        Long userId = settings.getUserId();
+
+        // Zrušit předchozí pending save
+        ScheduledFuture<?> prev = pendingSaves.get(userId);
+        if (prev != null && !prev.isDone()) {
+            prev.cancel(false);
+        }
+
+        // Naplánovat nový save s debounce
+        Runnable saveTask = () -> {
+            try {
+                String filename = getFilenameForUser(userId);
+                DataManager.save(settings, filename);
+                System.out.println("[SettingsEditor] Asynchronně uložena nastavení pro userId=" + userId);
+            } finally {
+                pendingSaves.remove(userId);
+            }
+        };
+
+        ScheduledFuture<?> sf = executor.schedule(saveTask, DEBOUNCE_MS, TimeUnit.MILLISECONDS);
+        pendingSaves.put(userId, sf);
+    }
+
+    /**
+     * Synchronní (blokující) uložení - pro situace, kde potřebujeme zajistit ihned uložení
+     */
+    public void saveUserSettingsNow(Settings settings) {
+        if (settings == null || settings.getUserId() == null) return;
+
+        Long userId = settings.getUserId();
+
+        // Zrušit pending async save
+        ScheduledFuture<?> prev = pendingSaves.get(userId);
+        if (prev != null && !prev.isDone()) {
+            prev.cancel(false);
+        }
+
+        String filename = getFilenameForUser(userId);
         DataManager.save(settings, filename);
+        pendingSaves.remove(userId);
+        System.out.println("[SettingsEditor] Synchronně uložena nastavení pro userId=" + userId);
     }
 }
