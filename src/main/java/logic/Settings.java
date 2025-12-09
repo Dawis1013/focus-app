@@ -30,8 +30,6 @@ public class Settings implements Serializable {
     @JsonProperty("language")
     private EnumLanguage language = EnumLanguage.SYSTEM;
 
-    private Boolean syncEnabled = true;
-
     public Long getUserId() {
         return userId;
     }
@@ -82,14 +80,6 @@ public class Settings implements Serializable {
             this.language = language;
             SettingsEditor.getInstance().saveUserSettings(this);
         }
-    }
-
-    public Boolean getSyncEnabled() {
-        return syncEnabled;
-    }
-
-    public void setSyncEnabled(Boolean syncEnabled) {
-        this.syncEnabled = syncEnabled;
     }
 }
 
