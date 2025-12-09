@@ -1,32 +1,34 @@
-package main.runtime;
+package logic.datahandling;
 
-import logic.PremiumUser;
-import logic.RegisteredUser;
-import logic.Statistics;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import logic.*;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 /**
  * UserRepository - DAO (Data Access Object) pro práci s uživateli v databázi
  * Poskytuje metody pro CRUD operace na uživatelích
  */
-public class UserRepository {
+public class DataManager {
 
-    private final SessionFactory sessionFactory;
+    private static final Session session = DatabaseSession.getSessionFactory().getCurrentSession();
 
-    public UserRepository(SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
+    private static final ObjectMapper mapper = new ObjectMapper();
+
+    //Automatic JSON code formatting
+    static {
+        mapper.enable(SerializationFeature.INDENT_OUTPUT);
     }
 
     /**
      * Vytvoří nového uživatele a uloží jej do databáze
      */
-    public RegisteredUser createUser(String username, String email, String passwordHash, boolean isPremium) {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static RegisteredUser createUser(String username, String email, String passwordHash, boolean isPremium) {
         try {
             session.beginTransaction();
 
@@ -54,11 +56,48 @@ public class UserRepository {
     }
 
     /**
+     * Loads an object of a specified type from a JSON file.
+     * If the file is missing, it attempts to create a default instance and save it.
+     *
+     * @param <T> The class type to be loaded
+     * @param clazz The Class object representing the type T.
+     * @param fileName The name of the local JSON file.
+     * @return An instance of the loaded or default object.
+     */
+    public static <T> T load(Class<T> clazz, String fileName) {
+        File file = new File(fileName);
+
+        if (!file.exists()) {
+            throw new RuntimeException("File not found, trigger default creation.");
+        }
+
+        try {
+            return mapper.readValue(file, clazz);
+        } catch (IOException e) {
+            // Propagate IO errors for the Service layer to handle
+            throw new RuntimeException("Error reading JSON file: " + fileName, e);
+        }
+    }
+
+    /**
+     * Saves an object to a specified JSON file.
+     * * @param <T> The type of the object being saved.
+     * @param object The object instance to save.
+     * @param fileName The name of the local JSON file.
+     */
+    public static <T> void save(T object, String fileName) {
+        try {
+            mapper.writeValue(new File(fileName), object);
+            System.out.println("Object saved to " + fileName);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * Najde uživatele podle emailu
      */
-    public RegisteredUser findByEmail(String email) {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static RegisteredUser findByEmail(String email) {
         try {
             session.beginTransaction();
 
@@ -82,9 +121,7 @@ public class UserRepository {
      * Najde uživatele podle ID
      */
     @SuppressWarnings("unused")
-    public RegisteredUser findById(Long id) {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static RegisteredUser findById(Long id) {
         try {
             session.beginTransaction();
             RegisteredUser user = session.find(RegisteredUser.class, id);
@@ -100,9 +137,7 @@ public class UserRepository {
      * Vrátí všechny uživatele
      */
     @SuppressWarnings("unused")
-    public List<RegisteredUser> findAll() {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static List<RegisteredUser> findAll() {
         try {
             session.beginTransaction();
 
@@ -124,9 +159,7 @@ public class UserRepository {
      * Aktualizuje uživatele
      */
     @SuppressWarnings("unused")
-    public void update(RegisteredUser user) {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static void update(RegisteredUser user) {
         try {
             session.beginTransaction();
             session.merge(user);
@@ -141,9 +174,7 @@ public class UserRepository {
      * Smaže uživatele
      */
     @SuppressWarnings("unused")
-    public void delete(RegisteredUser user) {
-        Session session = sessionFactory.getCurrentSession();
-
+    public static void delete(RegisteredUser user) {
         try {
             session.beginTransaction();
             session.remove(user);

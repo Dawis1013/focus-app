@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import logic.enums.EnumLanguage;
 import logic.enums.EnumSoundTheme;
 import logic.enums.EnumVisualTheme;
-import main.runtime.AccountSession;
+import logic.datahandling.AccountSession;
 
 import java.util.prefs.Preferences;
 

@@ -12,14 +12,13 @@ import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 
 // System Tray Importy
-import main.Start;
 import java.awt.TrayIcon;
 
 // Observer Pattern Importy
 import logic.Observer;
 import logic.Subject;
 import logic.enums.StateChange;
-import main.runtime.SysTrayHandler;
+import logic.SysTrayHandler;
 
 import java.util.HashMap;
 import java.util.HashSet; // Důležité pro inicializaci Setu!

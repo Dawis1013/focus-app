@@ -1,4 +1,4 @@
-package main.runtime;
+package logic;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;

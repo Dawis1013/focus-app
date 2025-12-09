@@ -5,7 +5,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import logic.User;
 import main.Start;
-import main.runtime.AccountSession;
+import logic.datahandling.AccountSession;
 
 public class LoginController {
     

@@ -14,7 +14,7 @@ import java.util.prefs.Preferences;
 
 import javafx.stage.StageStyle;
 import logic.enums.EnumVisualTheme;
-import main.runtime.SysTrayHandler;
+import logic.SysTrayHandler;
 
 public class Start extends Application {
 

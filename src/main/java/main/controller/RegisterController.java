@@ -4,12 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import logic.PasswordUtil;
 import logic.User;
-import main.runtime.UserRepository;
-import logic.RegisteredUser;
 import main.Start;
-import main.runtime.DatabaseSession;
 
 public class RegisterController {
 

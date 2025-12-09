@@ -28,6 +28,10 @@ public class RegisteredUser extends User {
     @JoinColumn(name = "stat_id", referencedColumnName = "stat_id")
     private Statistics stats;
 
+    public RegisteredUser() {
+        getSettings().setUserId(id);
+    }
+
 	public void manageTasks() {
 
 	}
@@ -46,6 +50,10 @@ public class RegisteredUser extends User {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getEmail() {

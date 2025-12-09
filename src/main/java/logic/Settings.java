@@ -1,59 +1,36 @@
 package logic;
 
-import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import logic.datahandling.SettingsEditor;
 import logic.enums.EnumLanguage;
 import logic.enums.EnumSoundTheme;
 import logic.enums.EnumVisualTheme;
-import main.runtime.AccountSession;
+import logic.datahandling.AccountSession;
+
+import java.io.Serializable;
 
 /**
  * Settings - Uživatelská nastavení
  * Obsahuje preference pro téma, zvuk, jazyk, atd.
  */
-@SuppressWarnings("unused")
-@Entity
-@Table(name = "settings")
-public class Settings {
+public class Settings implements Serializable {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "settings_id")
-    private Long id;
-
-    @Column(name = "user_id")
+    @JsonProperty("user_id")
     private Long userId;
 
-    @Column(name = "visual_theme")
+    @JsonProperty("visual")
     private EnumVisualTheme visualTheme = EnumVisualTheme.SYSTEM;
 
-    @Column(name = "sound_theme")
+    @JsonProperty("sound")
     private EnumSoundTheme soundTheme = EnumSoundTheme.FOREST;
 
-    @Column(name = "volume")
+    @JsonProperty("volume")
     private double volume = 1d;
 
-    @Column(name = "language")
+    @JsonProperty("language")
     private EnumLanguage language = EnumLanguage.SYSTEM;
 
-    @Column(name = "sync_enabled")
     private Boolean syncEnabled = true;
-
-    // Konstruktory
-    public Settings() {
-    }
-
-    public Settings(Long userId) {
-        this.userId = userId;
-    }
-
-    // Gettery a Settery
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public Long getUserId() {
         return userId;
@@ -68,8 +45,9 @@ public class Settings {
     }
 
     public void setVisualTheme(EnumVisualTheme visualTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser) {
+        if (AccountSession.getCurrentUser() instanceof PremiumUser && !this.visualTheme.equals(visualTheme)) {
             this.visualTheme = visualTheme;
+            SettingsEditor.getInstance().saveUserSettings(this);
         }
     }
 
@@ -78,8 +56,20 @@ public class Settings {
     }
 
     public void setSoundTheme(EnumSoundTheme soundTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser) {
+        if (AccountSession.getCurrentUser() instanceof PremiumUser && !this.soundTheme.equals(soundTheme)) {
             this.soundTheme = soundTheme;
+            SettingsEditor.getInstance().saveUserSettings(this);
+        }
+    }
+
+    public double getVolume() {
+        return volume;
+    }
+
+    public void setVolume(double volume) {
+        if (this.volume != volume) {
+            this.volume = volume;
+            SettingsEditor.getInstance().saveUserSettings(this);
         }
     }
 
@@ -88,7 +78,10 @@ public class Settings {
     }
 
     public void setLanguage(EnumLanguage language) {
-        this.language = language;
+        if (!this.language.equals(language)) {
+            this.language = language;
+            SettingsEditor.getInstance().saveUserSettings(this);
+        }
     }
 
     public Boolean getSyncEnabled() {

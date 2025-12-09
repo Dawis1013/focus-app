@@ -10,6 +10,8 @@ module cz.vse.focusapp {
     requires org.hibernate.orm.core;
     requires spring.security.crypto;
     requires java.naming;
+    requires com.fasterxml.jackson.annotation;
+    requires com.fasterxml.jackson.databind;
 
     exports main;
     exports main.controller;
@@ -24,6 +26,6 @@ module cz.vse.focusapp {
     // Opens pro Hibernate
     opens logic to org.hibernate.orm.core, javafx.fxml;
 
-    exports main.runtime;
-    opens main.runtime to javafx.fxml, org.hibernate.orm.core;
+    exports logic.datahandling;
+    opens logic.datahandling to javafx.fxml, org.hibernate.orm.core;
 }

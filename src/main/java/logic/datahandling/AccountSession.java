@@ -1,6 +1,5 @@
-package main.runtime;
+package logic.datahandling;
 
-import logic.RegisteredUser;
 import logic.User;
 
 /**
