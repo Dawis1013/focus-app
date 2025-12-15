@@ -258,7 +258,7 @@
   -fx-background-color: #7a73d1;
   -fx-text-fill: #ffffff;
   -fx-font-size: 16px;
-  -fx-font-weight: 600;
+  -fx-font-weight: bold;
   -fx-border-radius: 5px;
   -fx-background-radius: 5px;
   -fx-padding: 12px;
@@ -278,6 +278,7 @@
 .task-text {
   -fx-font-size: 16px;
   -fx-text-fill: #1e1e1e;
+  -fx-font-weight: bold;
 }
 
 .task-checkbox {
@@ -547,3 +548,65 @@
   -fx-base: #1b1b1f;
   -fx-text-base-color: #eaeaea;
 }
+
+.root.dark-mode .login-form {
+  -fx-background-color: #1e1e22; /* tmavě šedé pozadí formuláře */
+  -fx-border-color: #333333; /* sv. šedá čára pro ohraničení */
+  -fx-border-width: 1px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+}
+
+.root.dark-mode .input-field {
+  -fx-background-color: #2b2b33; /* tmavší šedá pro vstupní pole */
+  -fx-border-color: #333333; /* ohraničení pro vstupní pole */
+  -fx-text-fill: #f5f5f5; /* text uvnitř pole */
+}
+
+.root.dark-mode .input-field:focused {
+  -fx-border-color: #7a73d1; /* fialová pro aktivní pole */
+}
+
+.root.dark-mode .input-label {
+  -fx-text-fill: #f5f5f5; /* bílé barvy textu pro popisek "Email" a "Heslo" */
+}
+
+.root.dark-mode .checkbox-field {
+  -fx-text-fill: #f5f5f5;
+}
+
+.root.dark-mode .text-link {
+  -fx-text-fill: #dcd6ff; /* fialová pro lepší viditelnost jako link */
+  -fx-underline: true;
+}
+
+/* Tlačítko/Panel s nápisem ÚLOHY */
+.root.dark-mode .tasks-button {
+  -fx-background-color: #473a8e;
+  -fx-text-fill: #ffffff;
+  -fx-font-weight: bold;
+}
+
+/* Jednotlivý kontejner úkolu*/
+.root.dark-mode .task-item {
+  -fx-background-color: #5e548e;
+  -fx-background-radius: 5px;
+  -fx-padding: 12px;
+  -fx-alignment: center-left;
+  -fx-fill-height: true;
+}
+
+/* Text úkolu (černý text na bílém pozadí) */
+.root.dark-mode .task-text {
+  -fx-text-fill: #ffffff;
+  -fx-font-weight: bold;
+}
+
+/* Pole pro přidání úkolu (tmavé) */
+.root.dark-mode .add-task-combo {
+  -fx-background-color: #1b1b1f;
+  -fx-border-color: #333333;
+  -fx-border-width: 1px;
+  -fx-text-fill: #ffffff;
+}
+

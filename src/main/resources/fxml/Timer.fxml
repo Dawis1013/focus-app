@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.layout.Region?>
 <VBox alignment="TOP_CENTER" spacing="20" styleClass="timer-container" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.TimerController">
 
     <VBox alignment="CENTER" spacing="16" styleClass="timer-display">
@@ -50,12 +51,14 @@
 
     <VBox spacing="8" styleClass="task-list">
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
-            <Label styleClass="task-text" text="Ahoj" HBox.hgrow="ALWAYS" />
+            <Label styleClass="task-text" text="Ahoj" />
+            <Region HBox.hgrow="ALWAYS" />
             <CheckBox styleClass="task-checkbox" />
         </HBox>
 
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
             <Label styleClass="task-text" text="Lol" HBox.hgrow="ALWAYS" />
+            <Region HBox.hgrow="ALWAYS" />
             <CheckBox styleClass="task-checkbox" />
         </HBox>
 
