@@ -107,18 +107,7 @@ public class Start extends Application {
         // Používáme škálované rozměry
         Scene scene = new Scene(root, width, height);
 
-        try {
-            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
-            String themeName = prefs.get("visual.theme", logic.enums.EnumVisualTheme.SYSTEM.name());
-            logic.enums.EnumVisualTheme theme = logic.enums.EnumVisualTheme.valueOf(themeName);
-            if (theme == logic.enums.EnumVisualTheme.DARK) {
-                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
-            } else {
-                root.getStyleClass().removeAll("dark-mode");
-            }
-        } catch (Exception e) {
-            System.out.println("[Start] Nebylo možné nastavit uložený vzhled při loginu: " + e.getMessage());
-        }
+        loadVisuals(root);
 
         primaryStage.setScene(scene);
     }
@@ -144,18 +133,7 @@ public class Start extends Application {
 
         Scene scene = new Scene(root, width, height);
 
-        try {
-            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
-            String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
-            EnumVisualTheme theme = EnumVisualTheme.valueOf(themeName);
-            if (theme == EnumVisualTheme.DARK) {
-                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
-            } else {
-                root.getStyleClass().removeAll("dark-mode");
-            }
-        } catch (Exception e) {
-            System.out.println("[Start] Nebylo možné aplikovat uložený vzhled na registraci: " + e.getMessage());
-        }
+        loadVisuals(root);
 
         primaryStage.setScene(scene);
     }
@@ -170,25 +148,22 @@ public class Start extends Application {
 
         Scene scene = new Scene(root, width, height);
 
+        loadVisuals(root);
+
+         primaryStage.setScene(scene);
+    }
+
+    private static void loadVisuals(Parent root) {
         try {
             EnumVisualTheme theme = AccountSession.getCurrentUser().getSettings().getVisualTheme();
 
-            /*
-            if (theme == EnumVisualTheme.DARK) {
-                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
-            } else {
-                root.getStyleClass().removeAll("dark-mode");
-            }
-             */
-
+            //Add more themes if necessary
             switch (theme) {
                 case DARK -> root.getStyleClass().add("dark-mode");
-                case LIGHT -> root.getStyleClass().removeAll("dark-mode");
+                default -> root.getStyleClass().removeAll("dark-mode");
             }
-         } catch (Exception e) {
-             System.out.println("[Start] Nebylo možné aplikovat uložený vzhled: " + e.getMessage());
-         }
-
-         primaryStage.setScene(scene);
+        } catch (Exception e) {
+            System.out.println("Nebylo možné aplikovat uložený vzhled: " + e.getMessage());
+        }
     }
 }

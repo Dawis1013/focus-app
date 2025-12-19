@@ -1,6 +1,11 @@
 package logic.datahandling;
 
+import logic.PremiumUser;
+import logic.RegisteredUser;
 import logic.Settings;
+import logic.enums.EnumSoundTheme;
+import logic.enums.EnumVisualTheme;
+
 import java.util.concurrent.*;
 
 public class SettingsEditor {
@@ -27,8 +32,8 @@ public class SettingsEditor {
     /**
      * Called immediately after a user successfully logs in or registers.
      */
-    public Settings loadUserSettings(Long userId) {
-        String filename = getFilenameForUser(userId);
+    public Settings loadUserSettings(RegisteredUser user) {
+        String filename = getFilenameForUser(user.getId());
         Settings settings;
 
         try {
@@ -38,8 +43,21 @@ public class SettingsEditor {
             settings = new Settings();
         }
 
+        if ((settings.getVisualTheme().isPremium() || (settings.getSoundTheme().isPremium())) && !(user instanceof PremiumUser)) {
+            if (settings.getVisualTheme().isPremium()) {
+                settings.setVisualTheme(EnumVisualTheme.SYSTEM);
+            }
+
+            if (settings.getSoundTheme().isPremium()) {
+                settings.setSoundTheme(EnumSoundTheme.FOREST);
+            }
+
+            settings.setUserId(user.getId());
+            saveUserSettings(settings);
+        }
+
         if (settings.getUserId() == null) {
-            settings.setUserId(userId);
+            settings.setUserId(user.getId());
             saveUserSettingsNow(settings);
         }
 

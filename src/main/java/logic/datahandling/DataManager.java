@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import logic.*;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 
 import java.io.File;
@@ -16,7 +17,7 @@ import java.util.List;
  */
 public class DataManager {
 
-    private static final Session session = DatabaseSession.getSessionFactory().getCurrentSession();
+    private static final SessionFactory sessionFactory = DatabaseSession.getSessionFactory();
 
     private static final ObjectMapper mapper = new ObjectMapper();
 
@@ -29,6 +30,8 @@ public class DataManager {
      * Vytvoří nového uživatele a uloží jej do databáze
      */
     public static RegisteredUser createUser(String username, String email, String passwordHash, boolean isPremium) {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
 
@@ -98,6 +101,8 @@ public class DataManager {
      * Najde uživatele podle emailu
      */
     public static RegisteredUser findByEmail(String email) {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
 
@@ -122,6 +127,8 @@ public class DataManager {
      */
     @SuppressWarnings("unused")
     public static RegisteredUser findById(Long id) {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
             RegisteredUser user = session.find(RegisteredUser.class, id);
@@ -138,6 +145,8 @@ public class DataManager {
      */
     @SuppressWarnings("unused")
     public static List<RegisteredUser> findAll() {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
 
@@ -160,6 +169,8 @@ public class DataManager {
      */
     @SuppressWarnings("unused")
     public static void update(RegisteredUser user) {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
             session.merge(user);
@@ -175,6 +186,8 @@ public class DataManager {
      */
     @SuppressWarnings("unused")
     public static void delete(RegisteredUser user) {
+        Session session = sessionFactory.getCurrentSession();
+
         try {
             session.beginTransaction();
             session.remove(user);
