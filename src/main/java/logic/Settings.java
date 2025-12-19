@@ -5,7 +5,6 @@ import logic.datahandling.SettingsEditor;
 import logic.enums.EnumLanguage;
 import logic.enums.EnumSoundTheme;
 import logic.enums.EnumVisualTheme;
-import logic.datahandling.AccountSession;
 
 import java.io.Serializable;
 
@@ -51,7 +50,7 @@ public class Settings implements Serializable {
     }
 
     public void setVisualTheme(EnumVisualTheme visualTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser && !this.visualTheme.equals(visualTheme)) {
+        if (!this.visualTheme.equals(visualTheme)) {
             this.visualTheme = visualTheme;
             SettingsEditor.getInstance().saveUserSettings(this);
         }
@@ -62,7 +61,7 @@ public class Settings implements Serializable {
     }
 
     public void setSoundTheme(EnumSoundTheme soundTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser && !this.soundTheme.equals(soundTheme)) {
+        if (!this.soundTheme.equals(soundTheme)) {
             this.soundTheme = soundTheme;
             SettingsEditor.getInstance().saveUserSettings(this);
         }
