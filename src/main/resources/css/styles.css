@@ -215,6 +215,7 @@
 .session-type-button {
   -fx-background-color: rgba(255, 255, 255, 0.3);
   -fx-text-fill: #ffffff;
+  -fx-font-weight: bold;
   -fx-font-size: 14px;
   -fx-border-radius: 5px;
   -fx-background-radius: 5px;
@@ -224,9 +225,9 @@
 
 .session-type-button-active {
   -fx-background-color: #ffffff;
-  -fx-text-fill: #7a73d1;
+  -fx-text-fill: #302e55;
   -fx-font-size: 14px;
-  -fx-font-weight: 600;
+  -fx-font-weight: bold;
   -fx-border-radius: 5px;
   -fx-background-radius: 5px;
   -fx-padding: 8px 16px;
@@ -235,12 +236,13 @@
 
 .timer-label {
   -fx-font-size: 72px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #000000;
+  -fx-text-fill: #ffffff;
+  -fx-font-weight: bold;
+  -fx-background-color: transparent;
 }
 
 .play-button {
-  -fx-background-color: rgba(255, 255, 255, 0.3);
+  -fx-background-color: rgba(0, 0, 0, 0);
   -fx-background-radius: 50%;
   -fx-min-width: 60px;
   -fx-min-height: 60px;
@@ -602,11 +604,20 @@
   -fx-font-weight: bold;
 }
 
-/* Pole pro přidání úkolu (tmavé) */
-.root.dark-mode .add-task-combo {
-  -fx-background-color: #1b1b1f;
-  -fx-border-color: #333333;
-  -fx-border-width: 1px;
+.root.dark-mode .timer-display{
+  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #4c23cc 100%);
+  -fx-background-radius: 10px;
+  -fx-padding: 40px 20px;
+}
+
+.root.dark-mode .session-type-button-active {
+  -fx-background-color: #402ce8;
   -fx-text-fill: #ffffff;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-border-radius: 5px;
+  -fx-background-radius: 5px;
+  -fx-padding: 8px 16px;
+  -fx-cursor: hand;
 }
 
