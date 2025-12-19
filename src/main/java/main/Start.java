@@ -13,6 +13,7 @@ import java.awt.*;
 import java.util.prefs.Preferences;
 
 import javafx.stage.StageStyle;
+import logic.datahandling.AccountSession;
 import logic.enums.EnumVisualTheme;
 import logic.SysTrayHandler;
 
@@ -170,13 +171,19 @@ public class Start extends Application {
         Scene scene = new Scene(root, width, height);
 
         try {
-            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
-            String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
-            EnumVisualTheme theme = EnumVisualTheme.valueOf(themeName);
+            EnumVisualTheme theme = AccountSession.getCurrentUser().getSettings().getVisualTheme();
+
+            /*
             if (theme == EnumVisualTheme.DARK) {
                 if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
             } else {
                 root.getStyleClass().removeAll("dark-mode");
+            }
+             */
+
+            switch (theme) {
+                case DARK -> root.getStyleClass().add("dark-mode");
+                case LIGHT -> root.getStyleClass().removeAll("dark-mode");
             }
          } catch (Exception e) {
              System.out.println("[Start] Nebylo možné aplikovat uložený vzhled: " + e.getMessage());

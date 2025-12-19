@@ -1,6 +1,9 @@
 package logic.datahandling;
 
+import logic.PremiumUser;
+import logic.RegisteredUser;
 import logic.Settings;
+import logic.enums.EnumVisualTheme;
 
 public class SettingsEditor {
     private static final SettingsEditor INSTANCE = new SettingsEditor();
@@ -18,8 +21,8 @@ public class SettingsEditor {
     /**
      * Called immediately after a user successfully logs in or registers.
      */
-    public Settings loadUserSettings(Long userId) {
-        String filename = getFilenameForUser(userId);
+    public Settings loadUserSettings(RegisteredUser user) {
+        String filename = getFilenameForUser(user.getId());
         Settings settings;
 
 
@@ -30,8 +33,15 @@ public class SettingsEditor {
             settings = new Settings();
         }
 
+        if ((settings.getVisualTheme().isPremium() || settings.getSoundTheme().isPremium()) && !(user instanceof PremiumUser)) {
+            settings.setVisualTheme(EnumVisualTheme.SYSTEM);
+
+            settings.setUserId(user.getId());
+            saveUserSettings(settings);
+        }
+
         if (settings.getUserId() == null) {
-            settings.setUserId(userId);
+            settings.setUserId(user.getId());
             saveUserSettings(settings);
         }
 
@@ -39,12 +49,20 @@ public class SettingsEditor {
     }
 
     /**
-     * Called whenever the user changes a setting.
+     * Called whenever the user changes a setting. Async method
      */
     public void saveUserSettings(Settings settings) {
         if (settings == null || settings.getUserId() == null) return;
 
         String filename = getFilenameForUser(settings.getUserId());
-        DataManager.save(settings, filename);
+
+        Thread.ofVirtual().start(() ->{
+           try {
+               DataManager.save(settings, filename);
+               System.out.println("Async completed for user: " + settings.getUserId());
+           } catch (Exception e) {
+               e.printStackTrace();
+           }
+        });
     }
 }

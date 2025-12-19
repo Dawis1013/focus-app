@@ -2,10 +2,21 @@ package logic.enums;
 
 public enum EnumVisualTheme {
 
-	DARK,
+	DARK(false),
 
-	LIGHT,
+	LIGHT(false),
 
-	SYSTEM
+	SYSTEM(false),
 
+    DRACULA(true);
+
+    private final boolean isPremium;
+
+    private EnumVisualTheme(boolean isPremium) {
+        this.isPremium = isPremium;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
 }

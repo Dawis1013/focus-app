@@ -2,10 +2,19 @@ package logic.enums;
 
 public enum EnumSoundTheme {
 
-	FOREST,
+	FOREST(false),
 
-	RAIN,
+	RAIN(false),
 
-	LOFI
+	LOFI(true);
 
+    private final boolean isPremium;
+
+    private EnumSoundTheme(boolean isPremium) {
+        this.isPremium = isPremium;
+    }
+
+    public boolean isPremium() {
+        return isPremium;
+    }
 }

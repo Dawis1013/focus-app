@@ -56,7 +56,7 @@ public class User {
 
             System.out.println("Přihlášení bylo úspěšné: " + user.getUsername());
             AccountSession.setCurrentUser(user);
-            user.setSettings(SettingsEditor.getInstance().loadUserSettings(user.getId()));
+            user.setSettings(SettingsEditor.getInstance().loadUserSettings(user));
             return user;
 		} catch (Exception e) {
 			System.out.println("Chyba při přihlášení: " + e.getMessage());
