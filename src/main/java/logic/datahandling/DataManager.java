@@ -8,6 +8,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
@@ -67,11 +68,11 @@ public class DataManager {
      * @param fileName The name of the local JSON file.
      * @return An instance of the loaded or default object.
      */
-    public static <T> T load(Class<T> clazz, String fileName) {
+    public static <T> T readFromJson(Class<T> clazz, String fileName) throws FileNotFoundException {
         File file = new File(fileName);
 
         if (!file.exists()) {
-            throw new RuntimeException("File not found, trigger default creation.");
+            throw new FileNotFoundException("File not found, trigger default creation.");
         }
 
         try {
@@ -84,11 +85,11 @@ public class DataManager {
 
     /**
      * Saves an object to a specified JSON file.
-     * * @param <T> The type of the object being saved.
+     * @param <T> The type of the object being saved.
      * @param object The object instance to save.
      * @param fileName The name of the local JSON file.
      */
-    public static <T> void save(T object, String fileName) {
+    public static <T> void writeToJson(T object, String fileName) {
         try {
             mapper.writeValue(new File(fileName), object);
             System.out.println("Object saved to " + fileName);

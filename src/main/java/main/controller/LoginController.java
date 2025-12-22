@@ -68,9 +68,9 @@ public class LoginController {
     @FXML
     private void handleSkipLogin() {
         try {
-            Start.showMainScreen();
             User user = new User();
             AccountSession.setCurrentUser(user);
+            Start.showMainScreen();
         } catch (Exception e) {
             System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
         }

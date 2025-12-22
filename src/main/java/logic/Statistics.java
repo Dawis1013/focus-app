@@ -24,9 +24,6 @@ public class Statistics {
 	@Column(name = "finished_tasks")
 	private int finishedTasks;
 
-	// FocusMode removed - not an entity
-	// private FocusMode focusMode;
-
 	public void generateReport() {
 
 	}

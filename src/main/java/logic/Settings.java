@@ -2,9 +2,9 @@ package logic;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import logic.datahandling.SettingsEditor;
-import logic.enums.EnumLanguage;
-import logic.enums.EnumSoundTheme;
-import logic.enums.EnumVisualTheme;
+import logic.enums.Language;
+import logic.enums.SoundTheme;
+import logic.enums.VisualTheme;
 
 import java.io.Serializable;
 
@@ -18,22 +18,22 @@ public class Settings implements Serializable {
     private Long userId;
 
     @JsonProperty("visual")
-    private EnumVisualTheme visualTheme;
+    private VisualTheme visualTheme;
 
     @JsonProperty("sound")
-    private EnumSoundTheme soundTheme;
+    private SoundTheme soundTheme;
 
     @JsonProperty("volume")
     private double volume;
 
     @JsonProperty("language")
-    private EnumLanguage language;
+    private Language language;
 
     public Settings(){
-        this.visualTheme = EnumVisualTheme.DARK;
-        this.soundTheme = EnumSoundTheme.FOREST;
+        this.visualTheme = VisualTheme.DARK;
+        this.soundTheme = SoundTheme.FOREST;
         this.volume = 1d;
-        this.language = EnumLanguage.SYSTEM;
+        this.language = Language.SYSTEM;
 
     }
 
@@ -45,22 +45,22 @@ public class Settings implements Serializable {
         this.userId = userId;
     }
 
-    public EnumVisualTheme getVisualTheme() {
+    public VisualTheme getVisualTheme() {
         return visualTheme;
     }
 
-    public void setVisualTheme(EnumVisualTheme visualTheme) {
+    public void setVisualTheme(VisualTheme visualTheme) {
         if (!this.visualTheme.equals(visualTheme)) {
             this.visualTheme = visualTheme;
             SettingsEditor.getInstance().saveUserSettings(this);
         }
     }
 
-    public EnumSoundTheme getSoundTheme() {
+    public SoundTheme getSoundTheme() {
         return soundTheme;
     }
 
-    public void setSoundTheme(EnumSoundTheme soundTheme) {
+    public void setSoundTheme(SoundTheme soundTheme) {
         if (!this.soundTheme.equals(soundTheme)) {
             this.soundTheme = soundTheme;
             SettingsEditor.getInstance().saveUserSettings(this);
@@ -78,11 +78,11 @@ public class Settings implements Serializable {
         }
     }
 
-    public EnumLanguage getLanguage() {
+    public Language getLanguage() {
         return language;
     }
 
-    public void setLanguage(EnumLanguage language) {
+    public void setLanguage(Language language) {
         if (!this.language.equals(language)) {
             this.language = language;
             SettingsEditor.getInstance().saveUserSettings(this);

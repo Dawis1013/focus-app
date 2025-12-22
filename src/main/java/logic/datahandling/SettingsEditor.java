@@ -3,9 +3,10 @@ package logic.datahandling;
 import logic.PremiumUser;
 import logic.RegisteredUser;
 import logic.Settings;
-import logic.enums.EnumSoundTheme;
-import logic.enums.EnumVisualTheme;
+import logic.enums.SoundTheme;
+import logic.enums.VisualTheme;
 
+import java.io.FileNotFoundException;
 import java.util.concurrent.*;
 
 public class SettingsEditor {
@@ -37,28 +38,28 @@ public class SettingsEditor {
         Settings settings;
 
         try {
-            settings = DataManager.load(Settings.class, filename);
-        } catch (RuntimeException e) {
+            settings = DataManager.readFromJson(Settings.class, filename);
+        } catch (FileNotFoundException e) {
             System.out.println("Failed to load settings from file, generating defaults");
             settings = new Settings();
         }
 
-        if ((settings.getVisualTheme().isPremium() || (settings.getSoundTheme().isPremium())) && !(user instanceof PremiumUser)) {
+        settings.setUserId(user.getId());
+
+        boolean unauthorizedPremium = false;
+        if (!(user instanceof PremiumUser)) {
             if (settings.getVisualTheme().isPremium()) {
-                settings.setVisualTheme(EnumVisualTheme.SYSTEM);
+                settings.setVisualTheme(VisualTheme.SYSTEM);
+                unauthorizedPremium = true;
             }
-
             if (settings.getSoundTheme().isPremium()) {
-                settings.setSoundTheme(EnumSoundTheme.FOREST);
+                settings.setSoundTheme(SoundTheme.FOREST);
+                unauthorizedPremium = true;
             }
-
-            settings.setUserId(user.getId());
-            saveUserSettings(settings);
         }
 
-        if (settings.getUserId() == null) {
-            settings.setUserId(user.getId());
-            saveUserSettingsNow(settings);
+        if (unauthorizedPremium) {
+            saveUserSettingsSync(settings);
         }
 
         return settings;
@@ -82,7 +83,7 @@ public class SettingsEditor {
         Runnable saveTask = () -> {
             try {
                 String filename = getFilenameForUser(userId);
-                DataManager.save(settings, filename);
+                DataManager.writeToJson(settings, filename);
                 System.out.println("[SettingsEditor] Asynchronně uložena nastavení pro userId=" + userId);
             } finally {
                 pendingSaves.remove(userId);
@@ -96,7 +97,7 @@ public class SettingsEditor {
     /**
      * Synchronní (blokující) uložení - pro situace, kde potřebujeme zajistit ihned uložení
      */
-    public void saveUserSettingsNow(Settings settings) {
+    public void saveUserSettingsSync(Settings settings) {
         if (settings == null || settings.getUserId() == null) return;
 
         Long userId = settings.getUserId();
@@ -108,7 +109,7 @@ public class SettingsEditor {
         }
 
         String filename = getFilenameForUser(userId);
-        DataManager.save(settings, filename);
+        DataManager.writeToJson(settings, filename);
         pendingSaves.remove(userId);
         System.out.println("[SettingsEditor] Synchronně uložena nastavení pro userId=" + userId);
     }

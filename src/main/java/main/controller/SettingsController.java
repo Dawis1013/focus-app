@@ -5,20 +5,26 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import logic.enums.EnumLanguage;
-import logic.enums.EnumSoundTheme;
-import logic.enums.EnumVisualTheme;
+import logic.PremiumUser;
+import logic.Settings;
+import logic.enums.Language;
+import logic.enums.SoundTheme;
+import logic.enums.VisualTheme;
 import logic.datahandling.AccountSession;
-import logic.datahandling.SettingsEditor;
+import main.Start;
+
+import java.util.Arrays;
+import java.util.function.Predicate;
 
 public class SettingsController {
 
     @FXML private ToggleButton syncToggle;
-    @FXML private ChoiceBox<EnumSoundTheme> soundChoice;
-    @FXML private ChoiceBox<EnumVisualTheme> themeChoice;
-    @FXML private ChoiceBox<EnumLanguage> languageChoice;
+    @FXML private ChoiceBox<SoundTheme> soundChoice;
+    @FXML private ChoiceBox<VisualTheme> themeChoice;
+    @FXML private ChoiceBox<Language> languageChoice;
     @FXML private VBox soundSection;
     @FXML private HBox soundContent;
     @FXML private Label soundChevron;
@@ -32,9 +38,19 @@ public class SettingsController {
 
     @FXML
     private void initialize() {
-        soundChoice.getItems().addAll(EnumSoundTheme.values());
-        themeChoice.getItems().addAll(EnumVisualTheme.values());
-        languageChoice.getItems().addAll(EnumLanguage.values());
+
+        if (!(AccountSession.getCurrentUser() instanceof PremiumUser)) {
+            soundChoice.getItems().addAll(Arrays
+                    .stream(SoundTheme.values())
+                    .filter(Predicate.not(SoundTheme::isPremium))
+                    .toList());
+
+            themeChoice.getItems().addAll(Arrays
+                    .stream(VisualTheme.values())
+                    .filter(Predicate.not(VisualTheme::isPremium))
+                    .toList());
+        }
+        languageChoice.getItems().addAll(Language.values());
 
         loadUserSettings();
 
@@ -101,16 +117,16 @@ public class SettingsController {
         return null;
     }
 
-    private void applyThemeFromChoice(EnumVisualTheme choice) {
+    private void applyThemeFromChoice(VisualTheme choice) {
         javafx.scene.Scene scene = getRoot();
         if (scene == null) {
             Platform.runLater(() -> {
                 javafx.scene.Scene s = getRoot();
-                if (s != null) applyThemeInternal(s, choice == EnumVisualTheme.DARK);
+                if (s != null) applyThemeInternal(s, choice == VisualTheme.DARK);
             });
             return;
         }
-        applyThemeInternal(scene, choice == EnumVisualTheme.DARK);
+        applyThemeInternal(scene, choice == VisualTheme.DARK);
     }
 
     private void applyThemeInternal(javafx.scene.Scene scene, boolean dark) {
@@ -171,7 +187,7 @@ public class SettingsController {
             return;
         }
 
-        var settings = user.getSettings();
+        Settings settings = user.getSettings();
 
         // Načíst aktuální hodnoty ze Settings objektu
         languageChoice.setValue(settings.getLanguage());
@@ -212,5 +228,16 @@ public class SettingsController {
             System.out.println("[SettingsController] Synchronizace: " + (newV ? "povolena" : "zakázána"));
             // Zde by se volala synchronizace na server
         });
+    }
+
+    @FXML
+    private void handleLogOut(MouseEvent mouseEvent) {
+        AccountSession.logout();
+
+        try {
+            Start.showLoginScreen();
+        } catch (Exception e) {
+            System.out.println("Chyba při odhlášení: " + e.getMessage());
+        }
     }
 }

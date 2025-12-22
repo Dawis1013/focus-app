@@ -1,6 +1,6 @@
 package logic.enums;
 
-public enum EnumLanguage {
+public enum Language {
 
 	CZ,
 

@@ -1,16 +1,18 @@
 package logic.enums;
 
-public enum EnumSoundTheme {
+public enum VisualTheme {
 
-	FOREST(false),
+	DARK(false),
 
-	RAIN(false),
+	LIGHT(false),
 
-	LOFI(true);
+	SYSTEM(false),
+
+    DRACULA(true);
 
     private final boolean isPremium;
 
-    private EnumSoundTheme(boolean isPremium) {
+    private VisualTheme(boolean isPremium) {
         this.isPremium = isPremium;
     }
 
