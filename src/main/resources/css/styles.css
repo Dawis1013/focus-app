@@ -345,3 +345,153 @@
     -fx-background-color: rgba(255,255,255,0.15);
     -fx-background-radius: 0 0 12px 12px;
 }
+
+/* ... (Tvoje existující styly) ... */
+
+/* ========================================= */
+/* === NOVÉ STYLY PRO STATISTIKY (Obrazovka 2) === */
+/* ========================================= */
+
+/* Karta s grafem - fialový gradient */
+.stats-card {
+    -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 15, 0, 0, 5);
+}
+
+/* ComboBox filtru (Vše) */
+.stats-filter-combo {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+/* Text uvnitř combo boxu */
+.stats-filter-combo .list-cell,
+.stats-filter-combo .list-cell:selected {
+    -fx-text-fill: #333333; /* Tmavý text pro lepší čitelnost na světlém pozadí */
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 0 10 0 0;
+}
+/* Šipka combo boxu */
+.stats-filter-combo .arrow, .stats-filter-combo .arrow-button {
+    -fx-background-color: #333333;
+}
+
+
+/* Souhrnné karty (Čas, Úkoly) */
+.summary-card {
+    /* Jednolitá fialová barva podobná tlačítkům */
+    -fx-background-color: #5c54a4;
+    -fx-background-radius: 15px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 10, 0, 0, 2);
+}
+
+/* Malý nadpis v souhrnné kartě */
+.summary-label-small {
+    -fx-text-fill: #e0e0e0; /* Jemně šedobílá */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Velká hodnota v souhrnné kartě */
+.summary-label-large {
+    -fx-text-fill: #ffffff; /* Čistě bílá */
+    -fx-font-size: 28px;
+    -fx-font-weight: 800; /* Extra tučné */
+}
+
+/* ========================================= */
+/* === STYLOVÁNÍ GRAFU (StackedBarChart) === */
+/* ========================================= */
+
+/* Skrytí pozadí grafu a legendy */
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+.chart-content {
+    -fx-padding: 0; /* Aby graf využil celou šířku karty */
+}
+
+/* Skrytí mřížky a nulové čáry */
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines, .chart-vertical-zero-line, .chart-horizontal-zero-line {
+    -fx-stroke: transparent;
+}
+
+/* Stylování osy X (Dny v týdnu) */
+.axis {
+    -fx-tick-label-fill: rgba(255, 255, 255, 0.7); /* Poloprůhledná bílá */
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter", "System", sans-serif;
+    -fx-tick-length: 5;
+    -fx-border-color: transparent; /* Skrytí čáry osy */
+}
+/* Skrytí samotných čárek na ose */
+.axis-tick-mark {
+    -fx-stroke: transparent;
+}
+
+/* === BARVY SLOUPCŮ === */
+/* JavaFX automaticky přiřazuje barvy sériím dat (default-color0, 1, 2...).
+   Zde je přepisujeme, aby odpovídaly obrázku.
+*/
+
+/* Série 1: Nejtmavší modrá (spodek) */
+.default-color0.chart-bar {
+    -fx-background-color: #1a2a6c;
+    -fx-background-radius: 4px; /* Jemné zaoblení */
+}
+
+/* Série 2: Střední modrá */
+.default-color1.chart-bar {
+    -fx-background-color: #2a4896;
+    -fx-background-radius: 4px;
+}
+
+/* Série 3: Světle tyrkysová (vršek) */
+.default-color2.chart-bar {
+    -fx-background-color: #4facfe;
+    -fx-background-radius: 4px 4px 0 0; /* Zaoblení jen nahoře */
+}
+
+/* Efekt při najetí myší na sloupec (volitelné) */
+.chart-bar:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.3), 10, 0, 0, 0);
+    -fx-cursor: hand;
+}
+
+/* Karta Statistik - stejný styl jako Timer Card */
+.stats-card {
+    -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 15, 0, 0, 5);
+}
+
+/* Texty uvnitř karty */
+.stats-period-label {
+    -fx-text-fill: white; /* Bílý text na fialovém pozadí */
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.total-time-label {
+    -fx-text-fill: white; /* Bílý text */
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+}
+
+.summary-label-small {
+    -fx-text-fill: rgba(255, 255, 255, 0.7); /* Jemně šedá */
+    -fx-font-size: 14px;
+}
+
+/* Graf */
+.chart-container {
+    -fx-background-color: transparent; /* Průhledné, protože karta už je fialová */
+}
