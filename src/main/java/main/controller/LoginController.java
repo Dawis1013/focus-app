@@ -46,7 +46,6 @@ public class LoginController {
     @FXML
     private void handleForgotPassword() {
         try {
-            // PŘEPNUTÍ NA NOVOU SCÉNU
             Start.showForgotPasswordScreen();
         } catch (Exception e) {
             e.printStackTrace();

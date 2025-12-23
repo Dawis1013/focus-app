@@ -37,7 +37,6 @@ public class TimerController implements Subject {
     @FXML private ComboBox<String> priorityCombo;
     @FXML private StackPane playPauseIcon;
 
-    // --- OPRAVENÁ DEKLARACE: Inicializace Mapy s prázdnými množinami ---
     private final Map<StateChange, Set<Observer>> observers = new HashMap<>() {{
         put(RUNTIME_TIMER_CHANGE, new HashSet<>());
     }};
@@ -54,8 +53,6 @@ public class TimerController implements Subject {
         updateTimerDisplay();
         updatePlayPauseIcon(false);
 
-        // Registrace Observera: setRuntimeInteraction je volán při změně stavu běhu.
-        // Tímto je vyřešena chyba NullPointerException.
         this.registerObserver(RUNTIME_TIMER_CHANGE, this::setRuntimeInteraction);
 
         timeline = new Timeline(
@@ -74,7 +71,6 @@ public class TimerController implements Subject {
         timeline.setCycleCount(Timeline.INDEFINITE);
     }
 
-    // setRuntimeInteraction je nyní spuštěn pomocí notifyObservers v setRunning()
     private void setRuntimeInteraction() {
         minutesField.setDisable(isRunning);
         secondsField.setDisable(isRunning);
@@ -103,27 +99,23 @@ public class TimerController implements Subject {
         }
     }
 
-    // --- Handlery režimů (Zde by měla být přidána logika pro aktualizaci MODE_CHANGE) ---
 
     @FXML
     private void handleShortBreak() {
         resetTimer(5 * 60);
         isFocusTime = false;
-        // notifyObservers(StateChange.MODE_CHANGE); // Doporučeno přidat
     }
 
     @FXML
     private void handleFocusTime() {
         resetTimer(FOCUS_DURATION);
         isFocusTime = true;
-        // notifyObservers(StateChange.MODE_CHANGE); // Doporučeno přidat
     }
 
     @FXML
     private void handleLongBreak() {
         resetTimer(15 * 60);
         isFocusTime = false;
-        // notifyObservers(StateChange.MODE_CHANGE); // Doporučeno přidat
     }
 
     @FXML
@@ -177,7 +169,6 @@ public class TimerController implements Subject {
         });
     }
 
-    // --- System Tray Logika ---
 
     private void updateTrayTooltip(boolean paused) {
         String status = paused ? " (PAUZA)" : "";
@@ -198,7 +189,6 @@ public class TimerController implements Subject {
         }
     }
 
-    // --- Implementace Subject Patternu ---
 
     @Override
     public void registerObserver(StateChange stateChange, Observer observer) {

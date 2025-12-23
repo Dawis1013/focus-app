@@ -30,7 +30,7 @@ public class MainLayoutController {
 
     @FXML private ImageView modeIconView;
 
-    // Načítání ikon
+
     private Image iconWork;
     private Image iconCoffee;
     private final ColorAdjust whiteEffect = new ColorAdjust();
@@ -44,9 +44,8 @@ public class MainLayoutController {
         timerLabel.setText("25:00");
         setActiveButtonStyling(btnPomodoro);
 
-        whiteEffect.setBrightness(1.0); // Efekt pro bílou barvu
+        whiteEffect.setBrightness(1.0);
 
-        // Bezpečné načtení obrázků
         try {
             iconWork = new Image(getClass().getResourceAsStream("/icon/work.png"));
             iconCoffee = new Image(getClass().getResourceAsStream("/icon/coffee.png"));
@@ -55,13 +54,13 @@ public class MainLayoutController {
         }
     }
 
-    // --- MENU REŽIMŮ (POPUP) ---
+
     @FXML
     void handleCoffeeClick(MouseEvent event) {
         Popup popup = new Popup();
         popup.setAutoHide(true);
 
-        // Položka PRÁCE
+
         HBox workItem = createCustomMenuItem("Práce", iconWork);
         workItem.getStyleClass().add("first-item");
         workItem.setOnMouseClicked(e -> {
@@ -70,11 +69,11 @@ public class MainLayoutController {
             popup.hide();
         });
 
-        // Oddělovač
+
         Region separator = new Region();
         separator.getStyleClass().add("mode-separator");
 
-        // Položka DOMA
+
         HBox homeItem = createCustomMenuItem("Doma", iconCoffee);
         homeItem.getStyleClass().add("last-item");
         homeItem.setOnMouseClicked(e -> {
@@ -83,11 +82,10 @@ public class MainLayoutController {
             popup.hide();
         });
 
-        // Kontejner
+
         VBox popupContainer = new VBox(workItem, separator, homeItem);
         popupContainer.getStyleClass().add("mode-popup-container");
 
-        // !!! KLÍČOVÁ OPRAVA: PŘIDÁNÍ STYLŮ K POPUPU !!!
         try {
             popupContainer.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
         } catch (Exception e) {
@@ -96,7 +94,7 @@ public class MainLayoutController {
 
         popup.getContent().add(popupContainer);
 
-        // Zobrazení
+
         Node source = (Node) event.getSource();
         Bounds bounds = source.localToScreen(source.getBoundsInLocal());
         popup.show(source, bounds.getMinX() - 28, bounds.getMinY() - 125);
@@ -110,7 +108,6 @@ public class MainLayoutController {
             icon.setFitHeight(24);
             icon.setEffect(whiteEffect);
         } else {
-            // Zástupný prostor, pokud chybí obrázek
             Region placeholder = new Region();
             placeholder.setPrefSize(24, 24);
         }
@@ -123,7 +120,6 @@ public class MainLayoutController {
         return itemBox;
     }
 
-    // --- ZBYTEK KÓDU (Úkoly atd.) ---
     @FXML
     private void handleAddTask() {
         String text = newTaskField.getText().trim();

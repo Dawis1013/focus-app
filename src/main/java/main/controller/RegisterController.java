@@ -30,7 +30,6 @@ public class RegisterController {
 
     @FXML
     private void handleRegister() {
-        // Skrýt předchozí chybovou zprávu
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
 
@@ -39,31 +38,26 @@ public class RegisterController {
         String password = passwordField.getText();
         String confirmPassword = confirmPasswordField.getText();
 
-        // Validace - kontrola prázdných polí
         if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             showError("Vyplňte prosím všechna pole");
             return;
         }
 
-        // Validace - kontrola délky uživatelského jména
         if (username.length() < 3) {
             showError("Uživatelské jméno musí mít alespoň 3 znaky");
             return;
         }
 
-        // Validace - kontrola formátu e-mailu
         if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$")) {
             showError("Nesprávný formát e-mailu");
             return;
         }
 
-        // Validace - kontrola délky hesla
         if (password.length() < 6) {
             showError("Heslo musí mít alespoň 6 znaků");
             return;
         }
 
-        // Validace - kontrola shody hesel
         if (!password.equals(confirmPassword)) {
             showError("Hesla se neshodují");
             return;
@@ -87,7 +81,6 @@ public class RegisterController {
 
     @FXML
     private void handleBackToLogin() {
-        // Přechod zpět na přihlašovací obrazovku
         try {
             Start.showLoginScreen();
         } catch (Exception e) {
@@ -96,9 +89,6 @@ public class RegisterController {
         }
     }
 
-    /**
-     * Pomocná metoda pro zobrazení chybové zprávy
-     */
     private void showError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
