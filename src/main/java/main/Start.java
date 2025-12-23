@@ -18,18 +18,17 @@ import main.runtime.SysTrayHandler;
 
 public class Start extends Application {
 
-    // Konfigurace cest a standardních rozměrů (pro design na 96 DPI)
+    // Konfigurace cest
     private static final String LOGIN_FXML = "/fxml/Login.fxml";
     private static final String REGISTER_FXML = "/fxml/Register.fxml";
+    private static final String FORGOT_PASSWORD_FXML = "/fxml/ForgotPassword.fxml"; // <--- PŘIDÁNO
     private static final String MAIN_LAYOUT_FXML = "/fxml/MainLayout.fxml";
     public static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
 
-    // Standardní rozměry, které se budou škálovat
-    private static final double DESIGN_WIDTH = 540; // Optimalizovaná šířka
-    private static final double DESIGN_HEIGHT = 1150; // Optimalizovaná výška
+    // Standardní rozměry
+    private static final double DESIGN_WIDTH = 600;
+    private static final double DESIGN_HEIGHT = 1150;
     private static final double STANDARD_DPI = 96.0;
-
-    //TODO: opravit škálování
 
     private static Stage primaryStage;
 
@@ -44,20 +43,15 @@ public class Start extends Application {
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
 
-        // Vypne implicitní ukončení JVM po zavření okna (nutné pro System Tray)
         Platform.setImplicitExit(false);
 
         // --- 1. VÝPOČET DPI ŠKÁLOVÁNÍ ---
-
-        // Vypočítá faktor pro konzistentní fyzickou velikost UI
         double currentDpi = Screen.getPrimary().getDpi();
         System.out.println("DPI: " + currentDpi);
         currentScaleFactor = STANDARD_DPI / currentDpi;
 
-        // Vypočteme skutečné (škálované) rozměry okna
         final double SCALED_WIDTH = DESIGN_WIDTH * currentScaleFactor;
         final double SCALED_HEIGHT = DESIGN_HEIGHT * currentScaleFactor;
-
 
         // 2. Načtení přihlašovací obrazovky
         showLoginScreen(SCALED_WIDTH, SCALED_HEIGHT);
@@ -67,29 +61,20 @@ public class Start extends Application {
         stage.initStyle(StageStyle.DECORATED);
         stage.initStyle(StageStyle.UNIFIED);
 
-
-        // --- 3. UMÍSTĚNÍ OKNA PŘESNĚ NAD LIŠTOU (PRAVÝ DOLNÍ ROH) ---
-
+        // --- 3. UMÍSTĚNÍ OKNA ---
         Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-        final double OFFSET = 5 * currentScaleFactor; // Odsazení, které se škáluje
+        final double OFFSET = 5 * currentScaleFactor;
 
-        // X-pozice: Pravý okraj minus SCALED_WIDTH minus odsazení
         primaryStage.setX(screenBounds.getMaxX() - SCALED_WIDTH - OFFSET);
-
-        // Y-pozice: Spodní okraj vizuální plochy minus SCALED_HEIGHT minus odsazení
         primaryStage.setY(screenBounds.getMaxY() - SCALED_HEIGHT - OFFSET);
 
-        // -------------------------------------------------------------
-
-        // 4. Nastavení minimalizace do traye při zavření okna (X)
+        // 4. Tray logika
         primaryStage.setOnCloseRequest(e -> {
-            e.consume(); // Zabrání výchozímu ukončení
+            e.consume();
             primaryStage.hide();
-
             SysTrayHandler.minimiseToTray();
         });
 
-        // 5. Inicializace System Tray
         if (SystemTray.isSupported()) {
             SysTrayHandler.createTrayIcon(stage);
         }
@@ -100,49 +85,54 @@ public class Start extends Application {
     // --- Metody pro přepínání scén ---
 
     public static void showLoginScreen(double width, double height) throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(LOGIN_FXML)
-        );
-        // Používáme škálované rozměry
+        Parent root = FXMLLoader.load(Start.class.getResource(LOGIN_FXML));
         Scene scene = new Scene(root, width, height);
-
-        try {
-            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
-            String themeName = prefs.get("visual.theme", logic.enums.EnumVisualTheme.SYSTEM.name());
-            logic.enums.EnumVisualTheme theme = logic.enums.EnumVisualTheme.valueOf(themeName);
-            if (theme == logic.enums.EnumVisualTheme.DARK) {
-                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
-            } else {
-                root.getStyleClass().removeAll("dark-mode");
-            }
-        } catch (Exception e) {
-            System.out.println("[Start] Nebylo možné nastavit uložený vzhled při loginu: " + e.getMessage());
-        }
-
+        applyTheme(root); // Použití pomocné metody pro téma
         primaryStage.setScene(scene);
     }
 
-    /**
-     * Zobrazení přihlašovací obrazovky (bez parametrů - používá aktuální velikost)
-     */
     public static void showLoginScreen() throws Exception {
         double width = DESIGN_WIDTH * currentScaleFactor;
         double height = DESIGN_HEIGHT * currentScaleFactor;
         showLoginScreen(width, height);
     }
 
-    /**
-     * Zobrazení registrační obrazovky
-     */
     public static void showRegisterScreen() throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(REGISTER_FXML)
-        );
+        Parent root = FXMLLoader.load(Start.class.getResource(REGISTER_FXML));
+        double width = DESIGN_WIDTH * currentScaleFactor;
+        double height = DESIGN_HEIGHT * currentScaleFactor;
+        Scene scene = new Scene(root, width, height);
+        applyTheme(root);
+        primaryStage.setScene(scene);
+    }
+
+    // --- NOVÁ METODA PRO ZAPOMENUTÉ HESLO ---
+    public static void showForgotPasswordScreen() throws Exception {
+        Parent root = FXMLLoader.load(Start.class.getResource(FORGOT_PASSWORD_FXML));
+
         double width = DESIGN_WIDTH * currentScaleFactor;
         double height = DESIGN_HEIGHT * currentScaleFactor;
 
         Scene scene = new Scene(root, width, height);
+        applyTheme(root); // Aplikujeme tmavý/světlý režim i zde
 
+        primaryStage.setScene(scene);
+    }
+    // ----------------------------------------
+
+    public static void showMainScreen() throws Exception {
+        Parent root = FXMLLoader.load(Start.class.getResource(MAIN_LAYOUT_FXML));
+        double width = DESIGN_WIDTH * currentScaleFactor;
+        double height = DESIGN_HEIGHT * currentScaleFactor;
+        Scene scene = new Scene(root, width, height);
+        applyTheme(root);
+        primaryStage.setScene(scene);
+    }
+
+    /**
+     * Pomocná metoda pro aplikaci vzhledu (aby se neopakoval kód)
+     */
+    private static void applyTheme(Parent root) {
         try {
             Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
             String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
@@ -153,35 +143,7 @@ public class Start extends Application {
                 root.getStyleClass().removeAll("dark-mode");
             }
         } catch (Exception e) {
-            System.out.println("[Start] Nebylo možné aplikovat uložený vzhled na registraci: " + e.getMessage());
+            System.out.println("[Start] Nebylo možné aplikovat vzhled: " + e.getMessage());
         }
-
-        primaryStage.setScene(scene);
-    }
-
-    public static void showMainScreen() throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(MAIN_LAYOUT_FXML)
-        );
-        // Používáme škálované rozměry pro konzistentní velikost
-        double width = DESIGN_WIDTH * currentScaleFactor;
-        double height = DESIGN_HEIGHT * currentScaleFactor;
-
-        Scene scene = new Scene(root, width, height);
-
-        try {
-            Preferences prefs = Preferences.userNodeForPackage(main.controller.SettingsController.class);
-            String themeName = prefs.get("visual.theme", EnumVisualTheme.SYSTEM.name());
-            EnumVisualTheme theme = EnumVisualTheme.valueOf(themeName);
-            if (theme == EnumVisualTheme.DARK) {
-                if (!root.getStyleClass().contains("dark-mode")) root.getStyleClass().add("dark-mode");
-            } else {
-                root.getStyleClass().removeAll("dark-mode");
-            }
-         } catch (Exception e) {
-             System.out.println("[Start] Nebylo možné aplikovat uložený vzhled: " + e.getMessage());
-         }
-
-         primaryStage.setScene(scene);
     }
 }

@@ -1,549 +1,347 @@
 /* Hlavní (root) styly */
 .root {
-  -fx-background-color: #ffffff;
-  -fx-font-family: "Inter", "System", sans-serif;
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Inter", "System", sans-serif;
 }
 
-.container {
-  -fx-max-width: 440px;
-  -fx-max-height: 956px;
-}
-
-/* Styly záhlaví */
+/* --- STYLY ZÁHLAVÍ --- */
 .header {
-  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
-  -fx-background-radius: 10px;
-  -fx-min-height: 60px;
-  -fx-max-height: 60px;
+    -fx-background-color: linear-gradient(to right, #7a73d1, #b5a8d5);
+    -fx-background-radius: 15px;
+    -fx-padding: 0 20 0 0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-min-height: 60px;
 }
 
-.header-logo {
-  -fx-background-color: #ffffff;
-  -fx-background-radius: 50%;
-  -fx-min-width: 40px;
-  -fx-min-height: 40px;
-  -fx-max-width: 40px;
-  -fx-max-height: 40px;
-  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
-}
-
-.header-logo-text {
-  -fx-font-size: 24px;
-  -fx-font-weight: bold;
-  -fx-text-fill: #7a73d1;
+/* Bílý kruh pro logo */
+.header-logo-container {
+    -fx-background-color: white;
+    -fx-background-radius: 50%;
+    -fx-border-color: #7a73d1;
+    -fx-border-width: 4px;
+    -fx-border-radius: 50%;
+    -fx-min-width: 80px;
+    -fx-min-height: 80px;
+    -fx-max-width: 80px;
+    -fx-max-height: 80px;
+    -fx-alignment: CENTER;
+    -fx-translate-x: -10px;
+    -fx-translate-y: -5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
 }
 
 .header-title {
-  -fx-font-size: 24px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #ffffff;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 0 15;
 }
 
-.header-icon {
-  -fx-min-width: 40px;
-  -fx-min-height: 40px;
-}
-
-/* Styly navigační lišty */
-.navbar {
-  -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
-  -fx-background-radius: 10px 10px 0px 0px;
-  -fx-min-height: 80px;
-  -fx-max-height: 80px;
-}
-
-.nav-icon-container {
-  -fx-background-color: rgba(255, 255, 255, 0.2);
-  -fx-background-radius: 10px;
-  -fx-min-width: 48px;
-  -fx-min-height: 48px;
-  -fx-cursor: hand;
-}
-
-.nav-icon {
-  -fx-min-width: 48px;
-  -fx-min-height: 48px;
-  -fx-cursor: hand;
-}
-
-.nav-icon-coffee,
-.nav-icon-home,
-.nav-icon-stats,
-.nav-icon-settings {
-  -fx-min-width: 32px;
-  -fx-min-height: 32px;
-  -fx-background-color: transparent;
-  -fx-border-color: #ffffff;
-  -fx-border-width: 3px;
-  -fx-border-radius: 5px;
-}
-
-.nav-indicator {
-  -fx-background-color: #ffffff;
-  -fx-background-radius: 10px;
-  -fx-min-width: 48px;
-  -fx-min-height: 10px;
-  -fx-max-height: 10px;
-}
-
-.nav-indicator-hidden {
-  -fx-opacity: 0;
-  -fx-min-width: 48px;
-  -fx-min-height: 10px;
-}
-
-/* Oblast obsahu */
-.content-area {
-  -fx-background-color: #ffffff;
-}
-
-/* Styly formuláře pro přihlášení */
-.logo-container {
-  -fx-background-color: #ffffff;
-  -fx-border-color: #7a73d1;
-  -fx-border-width: 5px;
-  -fx-border-radius: 50%;
-  -fx-background-radius: 50%;
-  -fx-min-width: 120px;
-  -fx-min-height: 120px;
-  -fx-max-width: 120px;
-  -fx-max-height: 120px;
-}
-
-.logo-text {
-  -fx-font-size: 60px;
-  -fx-font-weight: bold;
-  -fx-text-fill: #7a73d1;
-}
-
-.login-form {
-  -fx-background-color: #ffffff;
-  -fx-border-color: #d9d9d9;
-  -fx-border-width: 1px;
-  -fx-border-radius: 10px;
-  -fx-background-radius: 10px;
-  -fx-padding: 24px;
-  -fx-max-width: 430px;
-}
-
-.input-label {
-  -fx-font-size: 24px;
-  -fx-text-fill: #1e1e1e;
-}
-
-.input-field {
-  -fx-background-color: #ffffff;
-  -fx-border-color: #d9d9d9;
-  -fx-border-width: 1px;
-  -fx-border-radius: 10px;
-  -fx-background-radius: 10px;
-  -fx-padding: 12px 16px;
-  -fx-font-size: 20px;
-  -fx-min-height: 52px;
-}
-
-.input-field:focused {
-  -fx-border-color: #7a73d1;
-  -fx-border-width: 2px;
-}
-
-.text-link {
-  -fx-font-size: 16px;
-  -fx-text-fill: #1e1e1e;
-  -fx-underline: true;
-}
-
-.primary-button {
-  -fx-background-color: #4d55cc;
-  -fx-text-fill: #f5f5f5;
-  -fx-font-size: 24px;
-  -fx-font-weight: 400;
-  -fx-border-color: #2c2c2c;
-  -fx-border-width: 1px;
-  -fx-border-radius: 10px;
-  -fx-background-radius: 10px;
-  -fx-padding: 12px;
-  -fx-min-height: 48px;
-  -fx-cursor: hand;
-}
-
-.primary-button:hover {
-  -fx-background-color: #3e47b8;
-}
-
-.secondary-button {
-  -fx-background-color: transparent;
-  -fx-text-fill: #4d55cc;
-  -fx-font-size: 20px;
-  -fx-border-color: #4d55cc;
-  -fx-border-width: 1px;
-  -fx-border-radius: 10px;
-  -fx-background-radius: 10px;
-  -fx-padding: 12px;
-  -fx-cursor: hand;
-}
-
+/* --- TLAČÍTKA LOGINU --- */
+.primary-button,
+.secondary-button,
 .tertiary-button {
-  -fx-background-color: transparent;
-  -fx-text-fill: #757575;
-  -fx-font-size: 16px;
-  -fx-border-color: transparent;
-  -fx-cursor: hand;
+    -fx-background-color: #4d55cc;
+    -fx-text-fill: #f5f5f5;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-border-color: #2c2c2c;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px;
+    -fx-min-height: 55px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-max-width: 1000;
 }
 
-.separator-text {
-  -fx-font-size: 14px;
-  -fx-text-fill: #757575;
+.primary-button:hover,
+.secondary-button:hover,
+.tertiary-button:hover {
+    -fx-background-color: #3e47b8;
 }
 
-.checkbox-field {
-  -fx-font-size: 16px;
-  -fx-text-fill: #1e1e1e;
-}
-
-/* Styly časovače */
-.timer-container {
-  -fx-background-color: transparent;
-}
-
-.timer-display {
-  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
-  -fx-background-radius: 10px;
-  -fx-padding: 40px 20px;
-}
-
-.session-type-button {
-  -fx-background-color: rgba(255, 255, 255, 0.3);
-  -fx-text-fill: #ffffff;
-  -fx-font-size: 14px;
-  -fx-border-radius: 5px;
-  -fx-background-radius: 5px;
-  -fx-padding: 8px 16px;
-  -fx-cursor: hand;
-}
-
-.session-type-button-active {
-  -fx-background-color: #ffffff;
-  -fx-text-fill: #7a73d1;
-  -fx-font-size: 14px;
-  -fx-font-weight: 600;
-  -fx-border-radius: 5px;
-  -fx-background-radius: 5px;
-  -fx-padding: 8px 16px;
-  -fx-cursor: hand;
+/* --- STYLY ČASOVAČE --- */
+.timer-card {
+    -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 15, 0, 0, 5);
+    -fx-alignment: CENTER;
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+    -fx-min-height: 320px;
+    -fx-max-height: 320px;
 }
 
 .timer-label {
-  -fx-font-size: 72px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #000000;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 80px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.session-type-button {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.session-type-button-active {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #7a73d1;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
 }
 
 .play-button {
-  -fx-background-color: rgba(255, 255, 255, 0.3);
-  -fx-background-radius: 50%;
-  -fx-min-width: 60px;
-  -fx-min-height: 60px;
-  -fx-max-width: 60px;
-  -fx-max-height: 60px;
-  -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 3px;
+    -fx-border-radius: 50%;
+    -fx-min-width: 60px;
+    -fx-min-height: 60px;
+    -fx-cursor: hand;
 }
 
-.play-icon {
-  -fx-background-color: #ffffff;
-  -fx-shape: "M 10 5 L 10 35 L 30 20 Z";
+/* --- OSTATNÍ PRVKY --- */
+.input-label { -fx-font-size: 24px; -fx-text-fill: #1e1e1e; }
+.input-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px;
+    -fx-font-size: 16px;
 }
 
-.tasks-button {
-  -fx-background-color: #7a73d1;
-  -fx-text-fill: #ffffff;
-  -fx-font-size: 16px;
-  -fx-font-weight: 600;
-  -fx-border-radius: 5px;
-  -fx-background-radius: 5px;
-  -fx-padding: 12px;
-  -fx-cursor: hand;
-}
-
-.task-list {
-  -fx-background-color: transparent;
+.section-header {
+    -fx-background-color: #4d55cc;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 10;
 }
 
 .task-item {
-  -fx-background-color: #f5f5f5;
-  -fx-background-radius: 5px;
-  -fx-padding: 12px;
+    -fx-background-color: #8c86d6;
+    -fx-background-radius: 5px;
+    -fx-padding: 12px;
+}
+.task-label { -fx-text-fill: white; -fx-font-size: 16px; }
+
+/* Patička */
+.footer-bar {
+    -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
+    -fx-background-radius: 10px 10px 0px 0px;
 }
 
-.task-text {
-  -fx-font-size: 16px;
-  -fx-text-fill: #1e1e1e;
-}
-
-.task-checkbox {
-  -fx-min-width: 24px;
-  -fx-min-height: 24px;
-}
-
+/* --- INPUT PRO PŘIDÁNÍ ÚLOHY --- */
 .add-task-combo {
-  -fx-background-color: #ffffff;
-  -fx-border-color: #d9d9d9;
-  -fx-border-width: 1px;
-  -fx-border-radius: 5px;
-  -fx-background-radius: 5px;
-  -fx-font-size: 14px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d9d9d9;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER_LEFT;
 }
 
-/* Styly nastavení */
-.settings-container {
-  -fx-background-color: transparent;
+.add-task-transparent {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 12 0 12 0;
+    -fx-font-size: 14px;
 }
 
-.settings-section-expanded {
-  -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
-  -fx-border-color: #303030;
-  -fx-border-width: 1px;
-  -fx-border-radius: 8px;
-  -fx-background-radius: 8px;
+.add-task-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-cursor: hand;
+    -fx-padding: 0 10 0 10;
 }
 
-.settings-section-collapsed {
-  -fx-background-color: linear-gradient(to right, #7a73d1 14.29%, #3e3b6b 85.71%);
-  -fx-border-color: #1e1e1e;
-  -fx-border-width: 1px;
-  -fx-border-radius: 8px;
-  -fx-background-radius: 8px;
+.add-task-button:hover {
+    -fx-text-fill: #4d55cc;
 }
 
-.section-title {
-  -fx-font-size: 24px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #1e1e1e;
+/* --- STYLY PRO SCROLLPANE --- */
+.task-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.task-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.task-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+.task-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-background-radius: 4px;
+}
+.task-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #b5a8d5;
+    -fx-background-radius: 4px;
+}
+.task-scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #7a73d1;
+}
+.task-scroll-pane .scroll-bar .increment-button,
+.task-scroll-pane .scroll-bar .decrement-button {
+    -fx-visible: false;
+    -fx-pref-height: 0;
 }
 
-.section-title-dark {
-  -fx-font-size: 24px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #ffffff;
+/* --- STYLY PRO DIALOGOVÉ OKNO (ALERT) --- */
+.my-dialog {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Inter", "System", sans-serif;
+}
+.my-dialog > .content {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1e1e1e;
+    -fx-font-size: 16px;
+    -fx-padding: 20px;
+}
+.my-dialog > .header-panel {
+    -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
+    -fx-padding: 15px;
+}
+.my-dialog > .header-panel .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.my-dialog .button {
+    -fx-background-color: #4d55cc;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-padding: 8 20 8 20;
+}
+.my-dialog .button:hover {
+    -fx-background-color: #3e47b8;
+}
+.my-dialog > .button-bar {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 10px;
 }
 
-.chevron {
-  -fx-font-size: 20px;
-  -fx-text-fill: #1e1e1e;
+/* --- STYLY PRO ZAPOMENUTÉ HESLO --- */
+.forgot-password-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
 }
 
-.chevron-white {
-  -fx-font-size: 20px;
-  -fx-text-fill: #ffffff;
+.forgot-label {
+    -fx-text-fill: #1e1e1e;
+    -fx-font-size: 15px;
+    -fx-font-weight: normal;
 }
 
-.setting-label {
-  -fx-font-size: 20px;
-  -fx-text-fill: #1e1e1e;
+.outlined-input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
 }
 
-.switch {
-  -fx-background-color: #ffffff;
-  -fx-border-color: #757575;
-  -fx-border-width: 1px;
-  -fx-border-radius: 12px;
-  -fx-background-radius: 12px;
-  -fx-min-width: 40px;
-  -fx-min-height: 24px;
+.outlined-input:focused {
+    -fx-border-color: #4d55cc;
+    -fx-effect: dropshadow(three-pass-box, rgba(77, 85, 204, 0.2), 5, 0, 0, 0);
 }
 
-.switch-active {
-  -fx-background-color: #2c2c2c;
-  -fx-border-color: #2c2c2c;
-  -fx-border-width: 1px;
-  -fx-border-radius: 12px;
-  -fx-background-radius: 12px;
-  -fx-min-width: 40px;
-  -fx-min-height: 24px;
+.text-button-black {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-font-size: 15px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 15px;
+}
+.text-button-black:hover {
+    -fx-text-fill: #000000;
 }
 
-.danger-button {
-  -fx-background-color: #ec221f;
-  -fx-text-fill: #fee9e7;
-  -fx-font-size: 20px;
-  -fx-border-color: #c00f0c;
-  -fx-border-width: 1px;
-  -fx-border-radius: 8px;
-  -fx-background-radius: 8px;
-  -fx-padding: 12px;
-  -fx-cursor: hand;
-  -fx-min-width: 130px;
+.purple-button {
+    -fx-background-color: #4d55cc;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 20px;
+    -fx-cursor: hand;
+}
+.purple-button:hover {
+    -fx-background-color: #3e47b8;
 }
 
-.danger-button:hover {
-  -fx-background-color: #d01e1c;
+/* --- NOVÉ STYLY PRO MENU REŽIMŮ (Popup) --- */
+
+/* Hlavní kontejner - Tmavý fialový gradient */
+.mode-popup-container {
+    -fx-background-color: linear-gradient(to bottom, #3E3973 0%, #5d56a6 100%);
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 0, 5);
+    -fx-padding: 0;
+    -fx-min-width: 170px;
 }
 
-/* Styly statistik */
-.stats-container {
-  -fx-background-color: transparent;
+/* Položka v menu */
+.mode-menu-item {
+    -fx-padding: 12px 18px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 15px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
 }
 
-.stats-period-label {
-  -fx-font-size: 20px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #1e1e1e;
+/* Text položky (BÍLÝ) */
+.mode-menu-label {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Inter", "System", sans-serif;
 }
 
-.nav-arrow-button {
-  -fx-background-color: transparent;
-  -fx-text-fill: #7a73d1;
-  -fx-font-size: 20px;
-  -fx-cursor: hand;
+/* Oddělovací čára - tenká bílá linka */
+.mode-separator {
+    -fx-background-color: rgba(255,255,255,0.3);
+    -fx-min-height: 1px;
+    -fx-max-height: 1px;
+    -fx-margin: 0;
 }
 
-.chart-container {
-  -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
-  -fx-background-radius: 10px;
-  -fx-padding: 20px;
+/* Hover efekty pro zaoblení */
+.mode-menu-item.first-item:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-background-radius: 12px 12px 0 0;
 }
 
-.stats-chart {
-  -fx-background-color: transparent;
-}
-
-.total-time-container {
-  -fx-background-color: #7a73d1;
-  -fx-background-radius: 10px;
-  -fx-padding: 16px;
-}
-
-.total-time-label {
-  -fx-font-size: 24px;
-  -fx-font-weight: 600;
-  -fx-text-fill: #ffffff;
-}
-
-.settings-icon-button {
-  -fx-background-color: transparent;
-  -fx-text-fill: #7a73d1;
-  -fx-font-size: 24px;
-  -fx-cursor: hand;
-}
-
-/* ============================================ TMAVÝ REŽIM (Dark Mode) ============================================ */
-
-/* Dark-mode (fallback) */
-.root.dark-mode {
-  -fx-background-color: #121212;
-}
-
-/* Záhlaví */
-.root.dark-mode .header {
-  -fx-background-color: linear-gradient(to bottom right, #2b2b33 0%, #1f1f24 100%);
-}
-.root.dark-mode .header-title {
-  -fx-text-fill: #ffffff;
-}
-
-/* Popisky a tituly */
-.root.dark-mode .section-title,
-.root.dark-mode .section-title-dark,
-.root.dark-mode .setting-label,
-.root.dark-mode .input-label,
-.root.dark-mode .separator-text,
-.root.dark-mode .timer-label,
-.root.dark-mode .stats-period-label {
-  -fx-text-fill: #f5f5f5;
-}
-
-/* Sekce nastavení */
-.root.dark-mode .settings-section-expanded {
-  -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
-  -fx-border-color: rgba(255,255,255,0.06);
-}
-
-.root.dark-mode .settings-section-collapsed {
-  -fx-background-color: linear-gradient(to right, #3a3550 14.29%, #222127 85.71%);
-  -fx-border-color: rgba(255,255,255,0.06);
-}
-
-/* Oblast obsahu */
-.root.dark-mode .content-area {
-  -fx-background-color: transparent;
-}
-
-/* Tlačítka a ovládací prvky */
-.root.dark-mode .primary-button {
-  -fx-background-color: #6d72d6;
-  -fx-text-fill: #ffffff;
-}
-.root.dark-mode .secondary-button {
-  -fx-text-fill: #cfc7ff;
-  -fx-border-color: #8f86d5;
-}
-.root.dark-mode .danger-button {
-  -fx-background-color: #b93b3b;
-  -fx-text-fill: #fff0f0;
-}
-
-/* Silnější přepisy pro tmavý režim (ovládací prvky a pop-upy) */
-.root.dark-mode .label, .root.dark-mode .text, .root.dark-mode .text-flow, .root.dark-mode .button {
-  -fx-text-fill: #e9e9ee;
-}
-
-.root.dark-mode .button, .root.dark-mode .primary-button, .root.dark-mode .secondary-button, .root.dark-mode .tertiary-button {
-  -fx-background-radius: 8px;
-  -fx-border-radius: 8px;
-}
-
-/* Specifické styly pro ChoiceBox / ComboBox */
-.root.dark-mode .choice-box, .root.dark-mode .combo-box, .root.dark-mode .combo-box-base {
-  -fx-background-color: #1e1e22;
-  -fx-border-color: #333;
-  -fx-border-radius: 6px;
-  -fx-background-radius: 6px;
-  -fx-text-fill: #ffffff;
-}
-.root.dark-mode .choice-box .arrow-button, .root.dark-mode .combo-box .arrow-button, .root.dark-mode .combo-box-base .arrow-button {
-  -fx-background-color: transparent;
-  -fx-border-color: transparent;
-}
-.root.dark-mode .combo-box-popup .list-view, .root.dark-mode .choice-box .list-view, .root.dark-mode .combo-box .list-view {
-  -fx-background-color: #1b1b1f;
-  -fx-control-inner-background: #1b1b1f;
-}
-.root.dark-mode .list-cell {
-  -fx-text-fill: #ffffff;
-  -fx-background-color: transparent;
-}
-.root.dark-mode .combo-box-popup .list-view .list-cell:filled:selected,
-.root.dark-mode .choice-box .list-view .list-cell:filled:selected {
-  -fx-background-color: linear-gradient(to right, #4b3e92, #2f2456);
-}
-
-/* Vzhled ToggleButton / Switch */
-.root.dark-mode .switch, .root.dark-mode .switch-active, .root.dark-mode .toggle-button {
-  -fx-background-color: linear-gradient(to bottom right, #3b3b3b, #272727);
-  -fx-text-fill: #eaeaea;
-}
-
-/* Temný vzhled kontejneru ikon navigace */
-.root.dark-mode .nav-icon-container {
-  -fx-background-color: rgba(255,255,255,0.06);
-}
-.root.dark-mode .nav-icon {
-  -fx-border-color: rgba(255,255,255,0.5);
-}
-
-/* Kontrast textu v logu hlavičky */
-.root.dark-mode .header-logo-text {
-  -fx-text-fill: #dcd6ff;
-}
-
-/* Zajistit, aby kontextová menu a pop-upy měly tmavé pozadí */
-.root.dark-mode .popup, .root.dark-mode .popup-content, .root.dark-mode .context-menu, .root.dark-mode .menu {
-  -fx-background-color: #1b1b1f;
-  -fx-text-fill: #ffffff;
-}
-
-/* Poslední možnost: zajistit silné pozadí rootu scény a jednotnou barvu textu */
-.root.dark-mode {
-  -fx-base: #1b1b1f;
-  -fx-text-base-color: #eaeaea;
+.mode-menu-item.last-item:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-background-radius: 0 0 12px 12px;
 }
