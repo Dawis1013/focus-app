@@ -160,11 +160,11 @@ public class TimerController implements Subject {
     private void updatePlayPauseIcon(boolean playing) {
         Platform.runLater(() -> {
             if (playing) {
-                playPauseIcon.getStyleClass().remove("play-icon");
-                playPauseIcon.getStyleClass().add("pause-icon");
+                playPauseIcon.getStyleClass().remove("/play_button.png");
+                playPauseIcon.getStyleClass().add("/pause_button.png");
             } else {
-                playPauseIcon.getStyleClass().remove("pause-icon");
-                playPauseIcon.getStyleClass().add("play-icon");
+                playPauseIcon.getStyleClass().remove("/pause_button.png");
+                playPauseIcon.getStyleClass().add("/play_button.png");
             }
         });
     }
