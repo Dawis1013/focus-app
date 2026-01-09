@@ -27,7 +27,7 @@ public class MainLayoutController {
     
     @FXML
     private void handleHomeClick() {
-        loadView("Timer.fxml", "Rozcvička");
+        loadView("Timer.fxml", "Časovač");
         updateIndicators(homeIndicator);
     }
     

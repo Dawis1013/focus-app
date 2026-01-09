@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import logic.PremiumUser;
 import logic.Settings;
+import logic.User;
 import logic.enums.Language;
 import logic.enums.SoundTheme;
 import logic.enums.VisualTheme;
@@ -38,18 +39,15 @@ public class SettingsController {
 
     @FXML
     private void initialize() {
+        boolean isPremium = AccountSession.getCurrentUser(PremiumUser.class).isPresent();
 
-        if (!(AccountSession.getCurrentUser() instanceof PremiumUser)) {
-            soundChoice.getItems().addAll(Arrays
-                    .stream(SoundTheme.values())
-                    .filter(Predicate.not(SoundTheme::isPremium))
-                    .toList());
-
-            themeChoice.getItems().addAll(Arrays
-                    .stream(VisualTheme.values())
-                    .filter(Predicate.not(VisualTheme::isPremium))
-                    .toList());
-        }
+        soundChoice.getItems().addAll(Arrays.stream(SoundTheme.values())
+                .filter(soundTheme -> isPremium || !soundTheme.isPremium())
+                .toList());
+        themeChoice.getItems().addAll(Arrays
+                .stream(VisualTheme.values())
+                .filter(visualTheme -> isPremium || !visualTheme.isPremium())
+                .toList());
         languageChoice.getItems().addAll(Language.values());
 
         loadUserSettings();
@@ -181,13 +179,14 @@ public class SettingsController {
     }
 
     private void loadUserSettings() {
-        var user = AccountSession.getCurrentUser();
-        if (user == null || user.getSettings() == null) {
+        Settings settings = AccountSession.getCurrentUser(User.class)
+                .map(User::getSettings)
+                .orElse(null);
+
+        if (settings == null) {
             System.out.println("[SettingsController] Uživatel nebo settings nejsou dostupné");
             return;
         }
-
-        Settings settings = user.getSettings();
 
         // Načíst aktuální hodnoty ze Settings objektu
         languageChoice.setValue(settings.getLanguage());

@@ -2,8 +2,7 @@ package logic;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Table(name = "users")
@@ -31,8 +30,19 @@ public class RegisteredUser extends User {
     @JoinColumn(name = "stat_id", referencedColumnName = "stat_id")
     private Statistics stats;
 
+    @Transient
+    private final Set<FocusMode> focusModes;
+    @Transient
+    private FocusMode currentFocusMode;
+
+
+
     public RegisteredUser() {
         getSettings().setUserId(id);
+
+        FocusMode generalFocusMode = new FocusMode("General");
+        this.focusModes = new HashSet<>(Set.of(generalFocusMode));
+        setCurrentFocusMode(generalFocusMode);
     }
 
 	public void manageTasks() {
@@ -73,5 +83,19 @@ public class RegisteredUser extends User {
 
     public String getPwdHash() {
         return pwdHash;
+    }
+
+    public Set<FocusMode> getFocusModes() {
+        return focusModes;
+    }
+
+    public FocusMode getCurrentFocusMode() {
+        return currentFocusMode;
+    }
+
+    public void setCurrentFocusMode(FocusMode currentFocusMode) {
+        if (focusModes.contains(currentFocusMode)) {
+            this.currentFocusMode = currentFocusMode;
+        }
     }
 }

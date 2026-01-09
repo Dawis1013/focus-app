@@ -1,6 +1,9 @@
 package logic.datahandling;
 
+import logic.RegisteredUser;
 import logic.User;
+
+import java.util.Optional;
 
 /**
  * Singleton for getting the loggend on user during runtime
@@ -12,13 +15,12 @@ public class AccountSession {
         AccountSession.currentUser = user;
     }
 
-    public static User getCurrentUser() {
-        if (currentUser == null) {
-            System.out.println("User not logged in");
-            return null;
+    public static <T extends User> Optional<T> getCurrentUser(Class<T> userType) {
+        if (userType.isInstance(currentUser)) {
+            return Optional.of(userType.cast(currentUser));
         }
 
-        return currentUser;
+        return Optional.empty();
     }
 
     public static void logout() {

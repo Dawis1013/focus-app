@@ -4,6 +4,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.property.*;
 import javafx.util.Duration;
+import logic.datahandling.AccountSession;
 import logic.enums.TimerMode;
 
 public class Timer {
@@ -27,11 +28,11 @@ public class Timer {
 	}
 
 	private void tick() {
-		if (secondsRemaining.get() > 0 ) {
+		if (secondsRemaining.get() > 0) {
 			secondsRemaining.set(secondsRemaining.get() - 1);
 			totalSecondsElapsed++;
 		} else {
-			stop();
+			pause();
 		}
 	}
 
@@ -45,6 +46,7 @@ public class Timer {
 	public void pause() {
 		timeline.stop();
 		isRunning.set(false);
+		saveTimeSpent();
 	}
 
 	public void stop() {
@@ -70,6 +72,13 @@ public class Timer {
 		currentMode.set(newMode);
 		secondsRemaining.set(newMode.getSeconds());
 		totalSecondsElapsed = 0;
+	}
+
+	private void saveTimeSpent() {
+		AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
+			user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
+			totalSecondsElapsed = 0;
+		});
 	}
 
 	public IntegerProperty getSecondsRemainingProperty() {

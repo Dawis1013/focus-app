@@ -83,16 +83,13 @@ public class TimerController {
     // --- Helper Methods (Private) ---
 
     private void updateTimeDisplay(int totalSeconds) {
-        // Run on UI thread just to be safe (though Properties usually fire on UI thread)
-        Platform.runLater(() -> {
-            int minutes = totalSeconds / 60;
-            int seconds = totalSeconds % 60;
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
 
-            // Only update text if it's not focused (optional UX choice)
-            // or we just force update it because the timer is running.
-            minutesField.setText(String.format("%02d", minutes));
-            secondsField.setText(String.format("%02d", seconds));
-        });
+        // Only update text if it's not focused (optional UX choice)
+        // or we just force update it because the timer is running.
+        minutesField.setText(String.format("%02d", minutes));
+        secondsField.setText(String.format("%02d", seconds));
     }
 
     private void updateVisualState(boolean isRunning) {

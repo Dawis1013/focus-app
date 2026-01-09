@@ -12,6 +12,7 @@ import javafx.geometry.Rectangle2D;
 import java.awt.*;
 
 import javafx.stage.StageStyle;
+import logic.User;
 import logic.datahandling.AccountSession;
 import logic.enums.VisualTheme;
 import logic.SysTrayHandler;
@@ -154,7 +155,7 @@ public class Start extends Application {
 
     private static void loadVisuals(Parent root) {
         try {
-            VisualTheme theme = AccountSession.getCurrentUser().getSettings().getVisualTheme();
+            VisualTheme theme = AccountSession.getCurrentUser(User.class).get().getSettings().getVisualTheme();
 
             //Add more themes if necessary
             switch (theme) {
