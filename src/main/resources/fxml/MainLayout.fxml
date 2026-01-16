@@ -28,9 +28,9 @@
                             <Image url="@../icon/logo.png" />
                         </image>
                     </ImageView>
-               <HBox.margin>
-                  <Insets left="15.0" top="5.0" />
-               </HBox.margin>
+                    <HBox.margin>
+                        <Insets left="15.0" top="5.0" />
+                    </HBox.margin>
                 </StackPane>
                 <Label styleClass="header-title" text="FocusApp" />
                 <Region HBox.hgrow="ALWAYS" />
@@ -84,26 +84,68 @@
             <padding>
                 <Insets bottom="50.0" left="30.0" right="30.0" top="10.0" />
             </padding>
-            <ImageView fx:id="modeIconView" fitHeight="32.0" fitWidth="32.0" onMouseClicked="#handleCoffeeClick" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
-                <image><Image url="@../icon/coffee.png" /></image>
-                <effect><ColorAdjust brightness="1.0" /></effect>
+
+            <ImageView fx:id="modeIconView" fitHeight="32.0" fitWidth="32.0"
+                       onMouseClicked="#handleCoffeeClick"
+                       pickOnBounds="true"
+                       preserveRatio="true"
+                       styleClass="nav-icon"
+                       style="-fx-cursor: hand;">
+                <image>
+                    <Image url="@../icon/coffee.png" />
+                </image>
+                <effect>
+                    <ColorAdjust brightness="1.0" />
+                </effect>
             </ImageView>
+
             <Region HBox.hgrow="ALWAYS" />
-            <VBox alignment="CENTER" spacing="6">
+
+            <VBox alignment="CENTER" spacing="6"
+                  onMouseClicked="#handleHomeClick"
+                  pickOnBounds="true"
+                  style="-fx-cursor: hand;">
                 <Region maxHeight="4.0" minHeight="4.0" prefWidth="25.0" style="-fx-background-color: white; -fx-background-radius: 2;" />
-                <ImageView fitHeight="32.0" fitWidth="32.0" onMouseClicked="#handleHomeClick" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
-                    <image><Image url="@../icon/home.png" /></image>
-                    <effect><ColorAdjust brightness="1.0" /></effect>
+
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
+                    <image>
+                        <Image url="@../icon/home.png" />
+                    </image>
+                    <effect>
+                        <ColorAdjust brightness="1.0" />
+                    </effect>
                 </ImageView>
             </VBox>
-            <ImageView fitHeight="32.0" fitWidth="32.0" onMouseClicked="#handleStatsClick" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
-                <image><Image url="@../icon/stats.png" /></image>
-                <effect><ColorAdjust brightness="1.0" /></effect>
+
+            <ImageView fitHeight="32.0" fitWidth="32.0"
+                       onMouseClicked="#handleStatsClick"
+                       pickOnBounds="true"
+                       preserveRatio="true"
+                       styleClass="nav-icon"
+                       style="-fx-cursor: hand;">
+                <image>
+                    <Image url="@../icon/stats.png" />
+                </image>
+                <effect>
+                    <ColorAdjust brightness="1.0" />
+                </effect>
             </ImageView>
-            <ImageView fitHeight="32.0" fitWidth="32.0" onMouseClicked="#handleSettingsClick" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
-                <image><Image url="@../icon/set.png" /></image>
-                <effect><ColorAdjust brightness="1.0" /></effect>
+
+            <ImageView fitHeight="32.0" fitWidth="32.0"
+                       onMouseClicked="#handleSettingsClick"
+                       pickOnBounds="true"
+                       preserveRatio="true"
+                       styleClass="nav-icon"
+                       style="-fx-cursor: hand;">
+                <image>
+                    <Image url="@../icon/set.png" />
+                </image>
+                <effect>
+                    <ColorAdjust brightness="1.0" />
+                </effect>
             </ImageView>
+
         </HBox>
     </bottom>
+
 </BorderPane>
