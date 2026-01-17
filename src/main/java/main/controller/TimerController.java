@@ -20,7 +20,7 @@ public class TimerController {
     @FXML private StackPane playPauseIcon;
     @FXML private ComboBox<String> priorityCombo;
 
-    private final Timer timer = new Timer();
+    private final Timer timer = Timer.getInstance();
 
     @FXML
     public void initialize() {
@@ -38,6 +38,7 @@ public class TimerController {
 
         // Initial setup
         updateTimeDisplay(timer.getSecondsRemainingProperty().get());
+        updateVisualState(timer.isRunning());
     }
 
     // --- Button Handlers ---

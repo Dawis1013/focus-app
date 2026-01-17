@@ -8,6 +8,7 @@ import logic.datahandling.AccountSession;
 import logic.enums.TimerMode;
 
 public class Timer {
+	private static Timer instance;
 
 	private final IntegerProperty secondsRemaining;
 	private final BooleanProperty isRunning;
@@ -16,7 +17,7 @@ public class Timer {
 	private Timeline timeline;
 	private int totalSecondsElapsed = 0;
 
-	public Timer() {
+	private Timer() {
 		this.secondsRemaining = new SimpleIntegerProperty(TimerMode.POMODORO.getSeconds());
 		this.isRunning = new SimpleBooleanProperty(false);
 		this.currentMode = new SimpleObjectProperty<>(TimerMode.POMODORO);
@@ -25,6 +26,14 @@ public class Timer {
 				new KeyFrame(Duration.seconds(1), e -> tick())
 		);
 		this.timeline.setCycleCount(Timeline.INDEFINITE);
+	}
+
+	public static synchronized Timer getInstance() {
+		if (instance == null) {
+			instance = new Timer();
+		}
+
+		return instance;
 	}
 
 	private void tick() {
