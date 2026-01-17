@@ -19,13 +19,17 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
-import main.controller.PopupData;
+import logic.Statistics;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Date;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class StatisticsController {
+
+    private Statistics statistics;
 
     @FXML private StackedBarChart<String, Number> statsChart;
     @FXML private Label periodLabel;
@@ -44,6 +48,8 @@ public class StatisticsController {
 
     @FXML
     public void initialize() {
+        statistics = new Statistics();
+
         statsChart.setLegendVisible(false);
         statsChart.setAnimated(false);
         whiteEffect.setBrightness(1.0);
@@ -60,11 +66,11 @@ public class StatisticsController {
         }
 
         if (completedTasksLabel != null) {
-            completedTasksLabel.setText(String.valueOf(PopupData.getInstance().getCompletedTasks()));
+            completedTasksLabel.setText(String.valueOf(statistics.getCompletedTasks()));
         }
 
         if (totalTimeLabel != null) {
-            long totalSeconds = PopupData.getInstance().getTotalFocusSeconds();
+            long totalSeconds = statistics.getTimeSpent();
             long days = totalSeconds / (24 * 3600);
             long hours = (totalSeconds % (24 * 3600)) / 3600;
             long minutes = (totalSeconds % 3600) / 60;
@@ -77,11 +83,8 @@ public class StatisticsController {
 
     private void updateBottomIcon() {
         if (modeIconView == null || iconWork == null || iconCoffee == null) return;
-        if (PopupData.getInstance().isWorkMode()) {
-            modeIconView.setImage(iconWork);
-        } else {
-            modeIconView.setImage(iconCoffee);
-        }
+        // Defaultne zobrazujeme work ikonu
+        modeIconView.setImage(iconWork);
     }
 
     private void updateGraphUI() {
@@ -98,31 +101,28 @@ public class StatisticsController {
     private void loadChartData() {
         statsChart.getData().clear();
 
+        // dáta zo Statistics
+        Map<Date, Integer> data = statistics.getData();
+
         XYChart.Series<String, Number> series1 = new XYChart.Series<>();
-        series1.setName("DarkBlue");
-        series1.getData().addAll(
+        series1.setName("FocusTime");
+
+        if (data != null && !data.isEmpty()) {
+            String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+            for (String day : days) {
+                // placeholder kým sa dáta nenaplnia
+                series1.getData().add(new XYChart.Data<>(day, 0));
+            }
+        } else {
+            // Fallback na demo dáta ak nie sú k žiadne ine
+            series1.getData().addAll(
                 new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
                 new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
                 new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
                 new XYChart.Data<>("Sun", 1.5));
+        }
 
-        XYChart.Series<String, Number> series2 = new XYChart.Series<>();
-        series2.setName("LightBlue");
-        series2.getData().addAll(
-                new XYChart.Data<>("Mon", 2.5), new XYChart.Data<>("Tue", 0.5),
-                new XYChart.Data<>("Wed", 1.5), new XYChart.Data<>("Thu", 1.5),
-                new XYChart.Data<>("Fri", 3.0), new XYChart.Data<>("Sat", 1.5),
-                new XYChart.Data<>("Sun", 2.5));
-
-        XYChart.Series<String, Number> series3 = new XYChart.Series<>();
-        series3.setName("White");
-        series3.getData().addAll(
-                new XYChart.Data<>("Mon", 2.0), new XYChart.Data<>("Tue", 4.0),
-                new XYChart.Data<>("Wed", 2.0), new XYChart.Data<>("Thu", 0.5),
-                new XYChart.Data<>("Fri", 3.5), new XYChart.Data<>("Sat", 0.5),
-                new XYChart.Data<>("Sun", 3.5));
-
-        statsChart.getData().addAll(series1, series2, series3);
+        statsChart.getData().add(series1);
     }
 
     // ============================
