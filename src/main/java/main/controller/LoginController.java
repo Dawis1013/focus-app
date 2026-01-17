@@ -49,8 +49,11 @@ public class LoginController {
 
     @FXML
     private void handleForgotPassword() {
-        // Zpracování zapomenutého hesla
-        System.out.println("Kliknut na 'Zapomněl jsi heslo?'");
+        try {
+            Start.showForgotPasswordScreen();
+        } catch (Exception e) {
+            System.out.println("Chyba při přechodu na obnovu hesla: " + e.getMessage());
+        }
     }
 
     @FXML

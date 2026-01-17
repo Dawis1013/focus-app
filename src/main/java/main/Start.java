@@ -128,6 +128,20 @@ public class Start extends Application {
         primaryStage.setScene(scene);
     }
 
+    public static void showForgotPasswordScreen() throws Exception {
+        Parent root = FXMLLoader.load(
+                Start.class.getResource(FORGOT_PASSWORD_FXML)
+        );
+        double width = DESIGN_WIDTH * currentScaleFactor;
+        double height = DESIGN_HEIGHT * currentScaleFactor;
+
+        Scene scene = new Scene(root, width, height);
+
+        loadVisuals(root);
+
+        primaryStage.setScene(scene);
+    }
+
     public static void showMainScreen() throws Exception {
         Parent root = FXMLLoader.load(
                 Start.class.getResource(MAIN_LAYOUT_FXML)
@@ -144,16 +158,16 @@ public class Start extends Application {
     }
 
     private static void loadVisuals(Parent root) {
-        try {
-            VisualTheme theme = AccountSession.getCurrentUser(User.class).get().getSettings().getVisualTheme();
+        AccountSession.getCurrentUser(User.class).ifPresent(user -> {
+            if (user.getSettings() != null) {
+                VisualTheme theme = user.getSettings().getVisualTheme();
 
-            //Add more themes if necessary
-            switch (theme) {
-                case DARK -> root.getStyleClass().add("dark-mode");
-                default -> root.getStyleClass().removeAll("dark-mode");
+                if (theme == VisualTheme.DARK) {
+                    root.getStyleClass().add("dark-mode");
+                } else {
+                    root.getStyleClass().removeAll("dark-mode");
+                }
             }
-        } catch (Exception e) {
-            System.out.println("Nebylo možné aplikovat uložený vzhled: " + e.getMessage());
-        }
+        });
     }
 }
