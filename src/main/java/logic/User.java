@@ -1,11 +1,14 @@
 package logic;
 
-import main.runtime.AccountSession;
-import main.runtime.DatabaseSession;
-import main.runtime.UserRepository;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.Transient;
+import logic.datahandling.AccountSession;
+import logic.datahandling.DataManager;
+import logic.datahandling.SettingsEditor;
 
 public class User {
 
+    @JsonProperty("settings")
     protected Settings settings;
 
     public User() {
@@ -22,15 +25,14 @@ public class User {
 
 	public RegisteredUser register(String username, String email, String password) {
         try {
-            UserRepository userRepository = new UserRepository(DatabaseSession.getSessionFactory());
-            RegisteredUser existingUser = userRepository.findByEmail(email);
+            RegisteredUser existingUser = DataManager.findByEmail(email);
 
             if (existingUser != null) {
                 System.out.println("Uživatel s tímto e-mailem již existuje");
                 return null;
             }
             String passwordHash = PasswordUtil.hashPassword(password);
-            return userRepository.createUser(username, email, passwordHash, false);
+            return DataManager.createUser(username, email, passwordHash, false);
 
         } catch (Exception e) {
             System.out.println("Chyba při registraci: " + e.getMessage());
@@ -41,21 +43,21 @@ public class User {
 
 	public RegisteredUser login(String email, String password) {
 		try {
-			UserRepository userRepository = new UserRepository(DatabaseSession.getSessionFactory());
-            RegisteredUser user = userRepository.findByEmail(email);
+            RegisteredUser user = DataManager.findByEmail(email);
 
 			if (user == null) {
 				System.out.println("Uživatel s emailem '" + email + "' neexistuje");
 				return null;
 			}
-            if (PasswordUtil.checkPassword(password, user.getPwdHash())) {
-				System.out.println("Přihlášení bylo úspěšné: " + user.getUsername());
-                AccountSession.setCurrentUser(user);
-				return user;
-			} else {
-				System.out.println("Nesprávné heslo pro uživatele: " + user.getUsername());
-				return null;
+            if (!PasswordUtil.checkPassword(password, user.getPwdHash())) {
+                System.out.println("Nesprávné heslo pro uživatele: " + user.getUsername());
+                return null;
 			}
+
+            System.out.println("Přihlášení bylo úspěšné: " + user.getUsername());
+            AccountSession.setCurrentUser(user);
+            user.setSettings(SettingsEditor.getInstance().loadUserSettings(user));
+            return user;
 		} catch (Exception e) {
 			System.out.println("Chyba při přihlášení: " + e.getMessage());
 			e.printStackTrace();
@@ -63,7 +65,12 @@ public class User {
 		}
 	}
 
+    @Transient
     public Settings getSettings() {
         return settings;
+    }
+
+    public void setSettings(Settings settings) {
+        this.settings = settings;
     }
 }

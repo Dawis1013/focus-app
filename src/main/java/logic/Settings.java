@@ -1,58 +1,40 @@
 package logic;
 
-import jakarta.persistence.*;
-import logic.enums.EnumLanguage;
-import logic.enums.EnumSoundTheme;
-import logic.enums.EnumVisualTheme;
-import main.runtime.AccountSession;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import logic.datahandling.SettingsEditor;
+import logic.enums.Language;
+import logic.enums.SoundTheme;
+import logic.enums.VisualTheme;
+
+import java.io.Serializable;
 
 /**
  * Settings - Uživatelská nastavení
  * Obsahuje preference pro téma, zvuk, jazyk, atd.
  */
-@SuppressWarnings("unused")
-@Entity
-@Table(name = "settings")
-public class Settings {
+public class Settings implements Serializable {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "settings_id")
-    private Long id;
-
-    @Column(name = "user_id")
+    @JsonProperty("user_id")
     private Long userId;
 
-    @Column(name = "visual_theme")
-    private EnumVisualTheme visualTheme = EnumVisualTheme.SYSTEM;
+    @JsonProperty("visual")
+    private VisualTheme visualTheme;
 
-    @Column(name = "sound_theme")
-    private EnumSoundTheme soundTheme = EnumSoundTheme.FOREST;
+    @JsonProperty("sound")
+    private SoundTheme soundTheme;
 
-    @Column(name = "volume")
-    private double volume = 1d;
+    @JsonProperty("volume")
+    private double volume;
 
-    @Column(name = "language")
-    private EnumLanguage language = EnumLanguage.SYSTEM;
+    @JsonProperty("language")
+    private Language language;
 
-    @Column(name = "sync_enabled")
-    private Boolean syncEnabled = true;
+    public Settings(){
+        this.visualTheme = VisualTheme.DARK;
+        this.soundTheme = SoundTheme.FOREST;
+        this.volume = 1d;
+        this.language = Language.SYSTEM;
 
-    // Konstruktory
-    public Settings() {
-    }
-
-    public Settings(Long userId) {
-        this.userId = userId;
-    }
-
-    // Gettery a Settery
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public Long getUserId() {
@@ -63,40 +45,48 @@ public class Settings {
         this.userId = userId;
     }
 
-    public EnumVisualTheme getVisualTheme() {
+    public VisualTheme getVisualTheme() {
         return visualTheme;
     }
 
-    public void setVisualTheme(EnumVisualTheme visualTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser) {
+    public void setVisualTheme(VisualTheme visualTheme) {
+        if (!this.visualTheme.equals(visualTheme)) {
             this.visualTheme = visualTheme;
+            SettingsEditor.getInstance().saveUserSettings(this);
         }
     }
 
-    public EnumSoundTheme getSoundTheme() {
+    public SoundTheme getSoundTheme() {
         return soundTheme;
     }
 
-    public void setSoundTheme(EnumSoundTheme soundTheme) {
-        if (AccountSession.getCurrentUser() instanceof PremiumUser) {
+    public void setSoundTheme(SoundTheme soundTheme) {
+        if (!this.soundTheme.equals(soundTheme)) {
             this.soundTheme = soundTheme;
+            SettingsEditor.getInstance().saveUserSettings(this);
         }
     }
 
-    public EnumLanguage getLanguage() {
+    public double getVolume() {
+        return volume;
+    }
+
+    public void setVolume(double volume) {
+        if (this.volume != volume) {
+            this.volume = volume;
+            SettingsEditor.getInstance().saveUserSettings(this);
+        }
+    }
+
+    public Language getLanguage() {
         return language;
     }
 
-    public void setLanguage(EnumLanguage language) {
-        this.language = language;
-    }
-
-    public Boolean getSyncEnabled() {
-        return syncEnabled;
-    }
-
-    public void setSyncEnabled(Boolean syncEnabled) {
-        this.syncEnabled = syncEnabled;
+    public void setLanguage(Language language) {
+        if (!this.language.equals(language)) {
+            this.language = language;
+            SettingsEditor.getInstance().saveUserSettings(this);
+        }
     }
 }
 
