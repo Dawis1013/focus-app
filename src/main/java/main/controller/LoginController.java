@@ -38,7 +38,7 @@ public class LoginController {
         User user = new User();
         try {
             if (user.login(email, password) != null) {
-                loadMainApp(); // Otevření hlavní aplikace
+                Start.showMainScreen(); // Otevření hlavní aplikace
             } else {
                 System.out.println("Nesprávný email nebo heslo");
             }
@@ -70,14 +70,13 @@ public class LoginController {
         try {
             User user = new User();
             AccountSession.setCurrentUser(user);
-            loadMainApp(); // Otevření hlavní aplikace
+            Start.showMainScreen();// Otevření hlavní aplikace
         } catch (Exception e) {
             System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    // --- FINÁLNÍ METODA PRO POZICOVÁNÍ (Action Center Style) ---
     private void loadMainApp() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MainLayout.fxml"));

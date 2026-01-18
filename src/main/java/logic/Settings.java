@@ -29,8 +29,11 @@ public class Settings implements Serializable {
     @JsonProperty("language")
     private Language language;
 
-    public Settings(){
-        this.visualTheme = VisualTheme.LIGHT;
+    /**
+     * Creates a default settings for new user
+     */
+    public Settings() {
+        this.visualTheme = VisualTheme.DARK;
         this.soundTheme = SoundTheme.FOREST;
         this.volume = 1d;
         this.language = Language.SYSTEM;

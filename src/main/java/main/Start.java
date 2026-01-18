@@ -27,7 +27,7 @@ public class Start extends Application {
     public static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
 
     // Standardní rozměry
-    private static final double DESIGN_WIDTH = 600;
+    private static final double DESIGN_WIDTH = 650;
     private static final double DESIGN_HEIGHT = 1150;
     private static final double STANDARD_DPI = 96.0;
 
