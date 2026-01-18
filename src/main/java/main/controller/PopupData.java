@@ -1,5 +1,9 @@
 package main.controller;
 
+/**
+ * @deprecated use proper back-end logic
+ */
+@Deprecated(forRemoval = true)
 public class PopupData {
 
     private static PopupData instance;

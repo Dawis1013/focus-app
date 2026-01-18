@@ -162,10 +162,13 @@ public class Start extends Application {
             if (user.getSettings() != null) {
                 VisualTheme theme = user.getSettings().getVisualTheme();
 
-                if (theme == VisualTheme.DARK) {
-                    root.getStyleClass().add("dark-mode");
-                } else {
-                    root.getStyleClass().removeAll("dark-mode");
+                //Add more themes if necessary
+                switch (theme) {
+                    case DARK -> root.getStyleClass().add("dark-mode");
+                    case LIGHT -> {}
+                    case SYSTEM -> {}
+                    case DRACULA -> {}
+                    default -> root.getStyleClass().removeAll("dark-mode");
                 }
             }
         });

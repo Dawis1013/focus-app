@@ -11,9 +11,6 @@ public class MainLayoutController {
     
     @FXML private Label headerTitle;
     @FXML private StackPane contentPane;
-    @FXML private VBox homeButton;
-    @FXML private VBox statsButton;
-    @FXML private VBox settingsButton;
     @FXML private StackPane homeIndicator;
     @FXML private StackPane statsIndicator;
     @FXML private StackPane settingsIndicator;
@@ -21,8 +18,7 @@ public class MainLayoutController {
     @FXML
     public void initialize() {
         // Load timer view by default
-        loadView("Timer.fxml", "Rozcvička");
-        updateIndicators(homeIndicator);
+        handleHomeClick();
     }
     
     @FXML
@@ -42,7 +38,8 @@ public class MainLayoutController {
         loadView("Settings.fxml", "Nastavení");
         updateIndicators(settingsIndicator);
     }
-    
+
+    //TODO naimplementovat správně merge
     @FXML
     private void handleCoffeeClick() {
         System.out.println("Coffee mode activated!");

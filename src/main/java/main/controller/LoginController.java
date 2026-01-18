@@ -73,6 +73,7 @@ public class LoginController {
             Start.showMainScreen();
         } catch (Exception e) {
             System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

@@ -64,7 +64,7 @@
 }
 
 /* --- STYLY ČASOVAČE --- */
-.timer-card {
+.timer-display {
     -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
     -fx-background-radius: 20px;
     -fx-border-radius: 20px;
@@ -80,6 +80,8 @@
     -fx-text-fill: #ffffff;
     -fx-font-size: 80px;
     -fx-font-weight: bold;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
 }
 
@@ -139,9 +141,26 @@
 .task-label { -fx-text-fill: white; -fx-font-size: 16px; }
 
 /* Patička */
-.footer-bar {
+.navbar {
     -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
     -fx-background-radius: 10px 10px 0px 0px;
+}
+
+.nav-icon {
+  -fx-min-width: 48px;
+  -fx-min-height: 48px;
+  -fx-cursor: hand;
+}
+
+/* Indicator shown (white line above icon) */
+.nav-indicator {
+    -fx-background-color: white;
+    -fx-background-radius: 2px;
+}
+
+/* Indicator hidden (transparent line) */
+.nav-indicator-hidden {
+    -fx-background-color: transparent;
 }
 
 /* --- INPUT PRO PŘIDÁNÍ ÚLOHY --- */
@@ -771,7 +790,7 @@
     -fx-cursor: hand;
 }
 
-.settings-content-box {
+    .settings-content-box {
     -fx-padding: 5px 5px 10px 5px;
 }
 

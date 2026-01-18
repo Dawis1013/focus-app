@@ -3,82 +3,109 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.effect.ColorAdjust?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+<BorderPane xmlns="https://javafx.com/javafx" xmlns:fx="https://javafx.com/fxml"
             fx:controller="main.controller.MainLayoutController"
             styleClass="root" stylesheets="@../css/styles.css">
 
     <!-- Header -->
     <top>
-        <HBox styleClass="header" alignment="CENTER">
+        <VBox alignment="CENTER" BorderPane.alignment="CENTER">
             <padding>
-                <Insets top="12" bottom="12" left="16" right="16"/>
+                <Insets left="20.0" right="20.0" top="30.0" />
             </padding>
-
-            <!-- Logo -->
-            <StackPane styleClass="header-logo">
-                <Label text="P" styleClass="header-logo-text"/>
-            </StackPane>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <!-- Title -->
-            <Label fx:id="headerTitle" text="Rozcvička" styleClass="header-title"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <!-- Placeholder for balance -->
-            <Label styleClass="header-icon"/>
-        </HBox>
+            <HBox styleClass="header">
+                <StackPane styleClass="header-logo-container">
+                    <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@../icon/logo.png" />
+                        </image>
+                    </ImageView>
+                    <HBox.margin>
+                        <Insets left="15.0" top="5.0" />
+                    </HBox.margin>
+                </StackPane>
+                <Label fx:id="headerTitle" styleClass="header-title" text="FocusApp" />
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
     </top>
 
     <!-- Content Area -->
     <center>
         <StackPane fx:id="contentPane" styleClass="content-area">
             <padding>
-                <Insets top="20" bottom="20" left="27" right="27"/>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="25.0" />
             </padding>
         </StackPane>
     </center>
 
     <!-- Bottom Navigation -->
     <bottom>
-        <HBox styleClass="navbar" alignment="CENTER" spacing="24">
+        <HBox styleClass="navbar" alignment="CENTER" spacing="35">
             <padding>
-                <Insets top="16" bottom="16"/>
+                <Insets bottom="16.0" left="30.0" right="30.0" top="16.0" />
             </padding>
 
             <!-- Coffee Button -->
-            <VBox alignment="CENTER" spacing="6" onMouseClicked="#handleCoffeeClick">
-                <StackPane styleClass="nav-icon-container">
-                    <Label styleClass="nav-icon-coffee"/>
-                </StackPane>
-            </VBox>
+            <ImageView fx:id="modeIconView" fitHeight="32.0" fitWidth="32.0"
+                       onMouseClicked="#handleCoffeeClick"
+                       pickOnBounds="true"
+                       preserveRatio="true"
+                       styleClass="nav-icon">
+                <image>
+                    <Image url="@../icon/coffee.png" />
+                </image>
+                <effect>
+                    <ColorAdjust brightness="1.0" />
+                </effect>
+            </ImageView>
 
             <Region HBox.hgrow="ALWAYS"/>
 
             <!-- Home Button -->
-            <VBox fx:id="homeButton" alignment="CENTER" spacing="6" onMouseClicked="#handleHomeClick">
-                <StackPane styleClass="nav-icon">
-                    <Label styleClass="nav-icon-home"/>
-                </StackPane>
-                <StackPane fx:id="homeIndicator" styleClass="nav-indicator"/>
+            <VBox alignment="CENTER" spacing="6"
+                  onMouseClicked="#handleHomeClick"
+                  pickOnBounds="true">
+                <StackPane fx:id="homeIndicator" prefHeight="4.0" maxWidth="25.0" styleClass="nav-indicator" />
+
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" styleClass="nav-icon">
+                    <image>
+                        <Image url="@../icon/home.png" />
+                    </image>
+                    <effect>
+                        <ColorAdjust brightness="1.0" />
+                    </effect>
+                </ImageView>
             </VBox>
 
             <!-- Stats Button -->
-            <VBox fx:id="statsButton" alignment="CENTER" spacing="6" onMouseClicked="#handleStatsClick">
-                <StackPane styleClass="nav-icon">
-                    <Label styleClass="nav-icon-stats"/>
-                </StackPane>
-                <StackPane fx:id="statsIndicator" styleClass="nav-indicator-hidden"/>
+            <VBox alignment="CENTER" spacing="6" onMouseClicked="#handleStatsClick" style="-fx-cursor: hand;">
+                <StackPane fx:id="statsIndicator" prefHeight="4.0" maxWidth="25.0" styleClass="nav-indicator-hidden" />
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../icon/stats.png" />
+                    </image>
+                    <effect>
+                        <ColorAdjust brightness="1.0" />
+                    </effect>
+                </ImageView>
             </VBox>
 
             <!-- Settings Button -->
-            <VBox fx:id="settingsButton" alignment="CENTER" spacing="6" onMouseClicked="#handleSettingsClick">
-                <StackPane styleClass="nav-icon">
-                    <Label styleClass="nav-icon-settings"/>
-                </StackPane>
-                <StackPane fx:id="settingsIndicator" styleClass="nav-indicator-hidden"/>
+            <VBox alignment="CENTER" spacing="6" onMouseClicked="#handleSettingsClick" style="-fx-cursor: hand;">
+                <StackPane fx:id="settingsIndicator" prefHeight="4.0" maxWidth="25.0" styleClass="nav-indicator-hidden" />
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../icon/set.png" />
+                    </image>
+                    <effect>
+                        <ColorAdjust brightness="1.0" />
+                    </effect>
+                </ImageView>
             </VBox>
         </HBox>
     </bottom>
