@@ -147,9 +147,9 @@
 }
 
 .nav-icon {
-  -fx-min-width: 48px;
-  -fx-min-height: 48px;
-  -fx-cursor: hand;
+    -fx-min-width: 48px;
+    -fx-min-height: 48px;
+    -fx-cursor: hand;
 }
 
 /* Indicator shown (white line above icon) */
@@ -790,7 +790,7 @@
     -fx-cursor: hand;
 }
 
-    .settings-content-box {
+.settings-content-box {
     -fx-padding: 5px 5px 10px 5px;
 }
 
@@ -1055,4 +1055,65 @@
     -fx-background-color: #FFFFFF;
     /* Pokud by zarovnání nefungovalo dokonale, lze doladit translate-x */
     -fx-translate-x: -2px;
+}
+
+/* ========================================================================================= */
+/* === FINÁLNÍ OPRAVA DARK MODE (Musí být na úplném konci, aby přebila vše předtím) === */
+/* ========================================================================================= */
+
+/* 1. Pozadí celé aplikace v Dark Mode */
+.dark-mode .settings-container {
+    -fx-background-color: #121212 !important;
+}
+
+/* 2. Oprava karet (zvuk, účet) - PŘEBÍJÍME FIALOVOU barvu pomocí !important */
+.dark-mode .settings-card,
+.dark-mode .settings-section-expanded,
+.dark-mode .settings-section-collapsed,
+.dark-mode .settings-header-box,
+.dark-mode .settings-content-box {
+    -fx-background-color: #1e1e1e !important;
+    -fx-border-color: #333333 !important;
+}
+
+/* 3. Oprava čitelnosti textů (všechny popisky na bílou) */
+.dark-mode .section-title,
+.dark-mode .setting-label,
+.dark-mode .label,
+.dark-mode .text,
+.dark-mode .chevron,
+.dark-mode .chevron-white {
+    -fx-text-fill: white !important;
+}
+
+/* 4. Oprava DROPDOWN MENU (To bílé okno s výběrem) */
+/* Pozadí vyskakovacího menu */
+.dark-mode .context-menu {
+    -fx-background-color: #252525;
+    -fx-border-color: #555555;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+/* Položky v menu (Text) */
+.dark-mode .menu-item .label,
+.dark-mode .list-cell {
+    -fx-text-fill: white !important;
+    -fx-background-color: transparent;
+}
+
+/* Výběr položky (Hover/Selected) */
+.dark-mode .list-cell:filled:selected,
+.dark-mode .list-cell:filled:hover {
+    -fx-background-color: #4d55cc; /* Fialová při výběru */
+    -fx-text-fill: white !important;
+}
+
+/* Samotné tlačítko ChoiceBox (když je zavřené) */
+.dark-mode .choice-box {
+    -fx-background-color: #333333 !important;
+    -fx-border-color: #555555 !important;
+}
+.dark-mode .choice-box .label {
+    -fx-text-fill: white !important;
 }
