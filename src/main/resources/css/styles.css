@@ -365,7 +365,6 @@
     -fx-background-radius: 0 0 12px 12px;
 }
 
-/* ... (Tvoje existující styly) ... */
 
 /* ========================================= */
 /* === NOVÉ STYLY PRO STATISTIKY (Obrazovka 2) === */
@@ -457,23 +456,14 @@
 }
 
 /* === BARVY SLOUPCŮ === */
-/* JavaFX automaticky přiřazuje barvy sériím dat (default-color0, 1, 2...).
-   Zde je přepisujeme, aby odpovídaly obrázku.
-*/
-
-/* Série 1: Nejtmavší modrá (spodek) */
 .default-color0.chart-bar {
     -fx-background-color: #1a2a6c;
     -fx-background-radius: 4px; /* Jemné zaoblení */
 }
-
-/* Série 2: Střední modrá */
 .default-color1.chart-bar {
     -fx-background-color: #2a4896;
     -fx-background-radius: 4px;
 }
-
-/* Série 3: Světle tyrkysová (vršek) */
 .default-color2.chart-bar {
     -fx-background-color: #4facfe;
     -fx-background-radius: 4px 4px 0 0; /* Zaoblení jen nahoře */
@@ -603,7 +593,6 @@
 }
 
 /* === SLOUPCE (BARY) S GRADIENTEM === */
-/* Toto vytvoří efekt, že spodek je tmavý a vršek svítí (jako na obrázku) */
 .default-color0.chart-bar {
     -fx-background-color: linear-gradient(to top, #1c2566 0%, #222d85 45%, #66d1e3 45%, #8ae6f2 100%);
     -fx-background-radius: 8px; /* Jemné zaoblení */
@@ -764,65 +753,11 @@
     -fx-pref-height: 20px;
 }
 
-/* Dark Mode Overrides */
-.dark-mode .settings-container {
-    -fx-background-color: #121212;
-}
-
-.dark-mode .settings-card,
-.dark-mode .settings-section-expanded,
-.dark-mode .settings-section-collapsed,
-.dark-mode .settings-header-box,
-.dark-mode .settings-content-box {
-    -fx-background-color: #1e1e1e;
-    -fx-border-color: #333333;
-}
-
-.dark-mode .section-title,
-.dark-mode .setting-label,
-.dark-mode .label,
-.dark-mode .text,
-.dark-mode .chevron,
-.dark-mode .chevron-white,
-.dark-mode .menu-item .label,
-.dark-mode .list-cell,
-.dark-mode .choice-box .label {
-    -fx-text-fill: white;
-}
-
-/* Pozadí vyskakovacího menu */
-.dark-mode .context-menu {
-    -fx-background-color: #252525;
-    -fx-border-color: #555555;
-    -fx-background-radius: 5px;
-    -fx-border-radius: 5px;
-}
-
-/* Položky v menu (Text) */
-.dark-mode .menu-item .label,
-.dark-mode .list-cell {
-    -fx-background-color: transparent;
-}
-
-/* Výběr položky (Hover/Selected) */
-.dark-mode .list-cell:filled:selected,
-.dark-mode .list-cell:filled:hover {
-    -fx-background-color: #4d55cc;
-    -fx-text-fill: white;
-}
-
-/* Samotné tlačítko ChoiceBox (když je zavřené) */
-.dark-mode .choice-box {
-    -fx-background-color: #333333;
-    -fx-border-color: #555555;
-}
-
 /* --- KARTY NASTAVENÍ (Světle fialové pozadí) --- */
 .settings-card {
     -fx-background-color: #B5B2E5; /* Světle fialová */
     -fx-background-radius: 12px;
     -fx-padding: 10px;
-    /* Žádný stín nebo jen velmi jemný */
 }
 
 .settings-header-box {
@@ -849,7 +784,7 @@
     -fx-font-size: 14px;
     -fx-text-fill: #1C1B1F;
 }
-/******************************/
+
 /* Hlavní kontejner nastavení */
 .settings-container {
     -fx-background-color: #f5f5f5; /* Světlé neutrální pozadí */
@@ -866,43 +801,38 @@
     -fx-border-radius: 15px;
 }
 
-/* Specifický styl pro tmavou sekci (pokud ji chcete odlišit jako v FXML u Zvuku) */
 .settings-section-collapsed {
     -fx-background-color: #fbfbfb;
 }
 
 /* --- TOGGLE SWITCH (Přepínač) --- */
-/* Základní vzhled (vypnuto) */
 .toggle-switch {
     -fx-background-color: #79747E;
     -fx-background-radius: 20px;
     -fx-pref-width: 44px;
     -fx-pref-height: 24px;
     -fx-padding: 2px;
-    -fx-content-display: graphic-only; /* Skryje text */
+    -fx-content-display: graphic-only;
     -fx-cursor: hand;
 }
 
-/* Kolečko uvnitř (vypnuto) */
 .toggle-switch .mark {
     -fx-background-color: #FFFFFF;
-    -fx-shape: "M0,0 A10,10 0 1,1 0,20 A10,10 0 1,1 0,0 Z"; /* Kruh */
+    -fx-shape: "M0,0 A10,10 0 1,1 0,20 A10,10 0 1,1 0,0 Z";
     -fx-min-width: 18px;
     -fx-min-height: 18px;
-    -fx-translate-x: -10px; /* Posun vlevo */
+    -fx-translate-x: -10px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
 }
 
-/* Stav ZAPNUTO */
 .toggle-switch:selected {
-    -fx-background-color: #6750A4; /* Tmavě fialová aktivní */
+    -fx-background-color: #6750A4;
 }
 
 .toggle-switch:selected .mark {
     -fx-background-color: #FFFFFF;
-    -fx-translate-x: 10px; /* Posun vpravo */
+    -fx-translate-x: 10px;
 }
-
 
 /* --- SLIDER (Posuvník) --- */
 .custom-slider .track {
@@ -921,7 +851,7 @@
 .section-title {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-text-fill: #4d55cc; /* Hlavní fialová barva aplikace */
+    -fx-text-fill: #4d55cc;
 }
 
 .section-title-dark {
@@ -1000,10 +930,9 @@
     -fx-text-fill: white;
 }
 
-
 /* --- PREMIUM KARTA (Tmavě fialová) --- */
 .premium-card {
-    -fx-background-color: #7A72E0; /* Tmavě fialová */
+    -fx-background-color: #7A72E0;
     -fx-background-radius: 12px;
     -fx-padding: 20px;
     -fx-effect: dropshadow(three-pass-box, rgba(122,114,224,0.3), 10, 0, 0, 5);
@@ -1035,7 +964,6 @@
     -fx-background-color: #f0f0f0;
 }
 
-
 /* --- TLAČÍTKO ODHLÁSIT (Červené) --- */
 .logout-button {
     -fx-background-color: #D93F36;
@@ -1049,50 +977,197 @@
     -fx-background-color: #c0352d;
 }
 .chevron {
-    -fx-font-size: 30px; /* Původně asi 14px, zkuste 20px nebo 24px */
-    -fx-font-weight: bold; /* Aby byla tlustší */
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
     -fx-text-fill: #1C1B1F;
-    -fx-min-width: 30px; /* Aby se text neusekl, když je velký */
-    -fx-alignment: center-right; /* Zarovnání */
+    -fx-min-width: 30px;
+    -fx-alignment: center-right;
 }
 
 /* --- MODERNÍ PŘEPÍNAČ (Toggle Switch) --- */
-
 .toggle-switch {
-    /* Pozadí přepínače (Vypnuto - šedé) */
     -fx-background-color: #79747E;
-    -fx-background-radius: 20px; /* Zaoblené rohy */
+    -fx-background-radius: 20px;
     -fx-pref-width: 52px;
     -fx-pref-height: 32px;
     -fx-padding: 2px;
     -fx-cursor: hand;
-    -fx-alignment: center-left; /* Kolečko vlevo */
-    -fx-content-display: graphic-only; /* Skryje text, pokud tam nějaký je */
+    -fx-alignment: center-left;
+    -fx-content-display: graphic-only;
 }
 
-/* Kolečko uvnitř (Vypnuto) */
 .toggle-switch .mark {
     -fx-background-color: #FFFFFF;
-    -fx-shape: "M0,0 A10,10 0 1,1 0,20 A10,10 0 1,1 0,0 Z"; /* Kruh */
+    -fx-shape: "M0,0 A10,10 0 1,1 0,20 A10,10 0 1,1 0,0 Z";
     -fx-min-width: 24px;
     -fx-min-height: 24px;
     -fx-max-width: 24px;
     -fx-max-height: 24px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
-    -fx-translate-x: 2px; /* Odsazení od kraje */
+    -fx-translate-x: 2px;
 }
 
 /* --- STAV ZAPNUTO --- */
-
 .toggle-switch:selected {
-    /* Pozadí přepínače (Zapnuto - Fialové) */
     -fx-background-color: #6750A4;
-    -fx-alignment: center-right; /* Kolečko vpravo */
+    -fx-alignment: center-right;
 }
 
 .toggle-switch:selected .mark {
-    /* Kolečko se při změně zarovnání (alignment) přesune doprava */
     -fx-background-color: #FFFFFF;
-    /* Pokud by zarovnání nefungovalo dokonale, lze doladit translate-x */
     -fx-translate-x: -2px;
+}
+
+
+/* ========================================================= */
+/* === DARK MODE OVERRIDES (FINÁLNÍ OPRAVA A VYLEPŠENÍ) === */
+/* ========================================================= */
+
+/* Hlavní pozadí celé aplikace */
+.dark-mode .root {
+    -fx-background-color: #121212;
+}
+
+/* --- OPRAVA NASTAVENÍ (Aby nebylo bílé) --- */
+.dark-mode .settings-container {
+    -fx-background-color: #121212; /* Stejné jako root */
+}
+
+/* Karty v nastavení */
+.dark-mode .settings-card,
+.dark-mode .settings-section-expanded,
+.dark-mode .settings-section-collapsed,
+.dark-mode .settings-header-box,
+.dark-mode .settings-content-box {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #333333;
+}
+
+/* --- VYLEPŠENÍ ČASOVAČE (TIMER) PRO DARK MODE --- */
+
+/* Hlavní karta časovače - Hlubší "Midnight" gradient */
+.dark-mode .timer-display {
+    -fx-background-color: linear-gradient(to bottom right, #4a45a2 0%, #26225d 100%);
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 25, 0, 0, 10); /* Výraznější stín */
+    -fx-border-color: rgba(255,255,255,0.1); /* Jemný lesklý okraj */
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+}
+
+/* Čísla časovače - Přidání jemné záře (Glow) */
+.dark-mode .timer-label {
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.4), 10, 0, 0, 0);
+}
+
+/* Tlačítka pod časovačem (Start/Stop) */
+.dark-mode .play-button {
+    -fx-border-color: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.3), 10, 0, 0, 0);
+}
+
+/* --- ÚKOLY (TASKS) V DARK MODE --- */
+
+/* Hlavní vstupní pole pro úkol */
+.dark-mode .add-task-combo {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #444444;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+/* Jednotlivé úkoly v seznamu */
+.dark-mode .task-item {
+    -fx-background-color: #252525; /* Tmavší šedá */
+    -fx-border-color: #3a3a3a;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Texty úkolů */
+.dark-mode .task-label {
+    -fx-text-fill: #e0e0e0;
+}
+
+/* Checkboxy u úkolů */
+.dark-mode .check-box .box {
+    -fx-background-color: #333333;
+    -fx-border-color: #666666;
+}
+.dark-mode .check-box:selected .mark {
+    -fx-background-color: white;
+}
+.dark-mode .check-box:selected .box {
+    -fx-background-color: #4d55cc; /* Fialová aktivní */
+}
+
+
+/* --- OSTATNÍ DARK MODE PRVKY --- */
+
+/* Statistiky - Malé karty */
+.dark-mode .stat-card {
+    -fx-background-color: #1e1e1e;
+    -fx-effect: none;
+    -fx-border-color: #333333;
+    -fx-border-radius: 12px;
+}
+.dark-mode .stat-card-header {
+    -fx-background-color: #2c2c2c;
+}
+.dark-mode .stat-card-body {
+    -fx-background-color: #1e1e1e;
+}
+
+/* Statistiky - Velký graf */
+.dark-mode .chart-card-container {
+    -fx-background-color: #1e1e1e;
+    -fx-effect: none;
+    -fx-border-color: #333333;
+    -fx-border-radius: 12px;
+}
+
+/* Inputy a texty */
+.dark-mode .input-field,
+.dark-mode .outlined-input {
+    -fx-background-color: #2c2c2c;
+    -fx-text-fill: white;
+    -fx-border-color: #444444;
+}
+
+/* Změna barvy všech textů na bílou */
+.dark-mode .section-title,
+.dark-mode .setting-label,
+.dark-mode .label,
+.dark-mode .text,
+.dark-mode .chevron,
+.dark-mode .chevron-white,
+.dark-mode .menu-item .label,
+.dark-mode .list-cell,
+.dark-mode .choice-box .label,
+.dark-mode .stat-value-text,
+.dark-mode .period-label {
+    -fx-text-fill: white;
+}
+
+/* Menu a vyskakovací okna */
+.dark-mode .context-menu {
+    -fx-background-color: #252525;
+    -fx-border-color: #555555;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.dark-mode .menu-item .label,
+.dark-mode .list-cell {
+    -fx-background-color: transparent;
+}
+
+.dark-mode .list-cell:filled:selected,
+.dark-mode .list-cell:filled:hover {
+    -fx-background-color: #4d55cc;
+    -fx-text-fill: white;
+}
+
+.dark-mode .choice-box {
+    -fx-background-color: #333333;
+    -fx-border-color: #555555;
 }

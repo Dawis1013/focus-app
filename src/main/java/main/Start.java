@@ -3,40 +3,34 @@ package main;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos; // Důležitý import pro zarovnání
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane; // Vracíme se ke StackPane
+import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.stage.Screen;
 import javafx.geometry.Rectangle2D;
-
-import java.awt.*;
-
 import javafx.stage.StageStyle;
 import logic.User;
 import logic.datahandling.AccountSession;
 import logic.enums.VisualTheme;
 import logic.SysTrayHandler;
 
+import java.awt.*;
+
 public class Start extends Application {
 
     // Konfigurace cest
     private static final String LOGIN_FXML = "/fxml/Login.fxml";
     private static final String REGISTER_FXML = "/fxml/Register.fxml";
-    private static final String FORGOT_PASSWORD_FXML = "/fxml/ForgotPassword.fxml"; // <--- PŘIDÁNO
+    private static final String FORGOT_PASSWORD_FXML = "/fxml/ForgotPassword.fxml";
     private static final String MAIN_LAYOUT_FXML = "/fxml/MainLayout.fxml";
+
     public static final String TRAY_ICON_PATH = "/icon/tray_icon.png";
 
-    // Standardní rozměry
-    private static final double DESIGN_WIDTH = 650;
-    private static final double DESIGN_HEIGHT = 1150;
-    private static final double STANDARD_DPI = 96.0;
-
-    //TODO: opravit škálování
-
     private static Stage primaryStage;
-
-    // Globální proměnná pro škálovací faktor
-    private static double currentScaleFactor = 1.0;
 
     public static void main(String[] args) {
         launch(args);
@@ -45,129 +39,107 @@ public class Start extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         primaryStage = stage;
-
-        // Vypne implicitní ukončení JVM po zavření okna (nutné pro System Tray)
         Platform.setImplicitExit(false);
 
-        // --- 1. VÝPOČET DPI ŠKÁLOVÁNÍ ---
-
-        // Vypočítá faktor pro konzistentní fyzickou velikost UI
-        double currentDpi = Screen.getPrimary().getDpi();
-        System.out.println("DPI: " + currentDpi);
-        currentScaleFactor = STANDARD_DPI / currentDpi;
-
-        // Vypočteme skutečné (škálované) rozměry okna
-        final double SCALED_WIDTH = DESIGN_WIDTH * currentScaleFactor;
-        final double SCALED_HEIGHT = DESIGN_HEIGHT * currentScaleFactor;
-
-        // 2. Načtení přihlašovací obrazovky
-        showLoginScreen(SCALED_WIDTH, SCALED_HEIGHT);
+        // Startujeme Loginem
+        showLoginScreen();
 
         primaryStage.setTitle("Focus App");
-        primaryStage.setResizable(true);
+        primaryStage.setResizable(false);
         stage.initStyle(StageStyle.DECORATED);
-        stage.initStyle(StageStyle.UNIFIED);
 
-        // --- 3. UMÍSTĚNÍ OKNA ---
-        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
-        final double OFFSET = 5 * currentScaleFactor; // Odsazení, které se škáluje
-
-        // X-pozice: Pravý okraj minus SCALED_WIDTH minus odsazení
-        primaryStage.setX(screenBounds.getMaxX() - SCALED_WIDTH - OFFSET);
-
-        // Y-pozice: Spodní okraj vizuální plochy minus SCALED_HEIGHT minus odsazení
-        primaryStage.setY(screenBounds.getMaxY() - SCALED_HEIGHT - OFFSET);
-
-        // 4. Tray logika
+        // Tray logika
         primaryStage.setOnCloseRequest(e -> {
-            e.consume(); // Zabrání výchozímu ukončení
+            e.consume();
             primaryStage.hide();
-
             SysTrayHandler.minimiseToTray();
         });
 
-        // 5. Inicializace System Tray
         if (SystemTray.isSupported()) {
             SysTrayHandler.createTrayIcon(stage);
         }
 
         primaryStage.show();
+        positionWindow();
     }
 
-    // --- Metody pro přepínání scén ---
-
-    public static void showLoginScreen(double width, double height) throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(LOGIN_FXML)
-        );
-        // Používáme škálované rozměry
-        Scene scene = new Scene(root, width, height);
-
-        loadVisuals(root);
-
-        primaryStage.setScene(scene);
-    }
+    // --- KONFIGURACE VELIKOSTÍ ---
 
     public static void showLoginScreen() throws Exception {
-        double width = DESIGN_WIDTH * currentScaleFactor;
-        double height = DESIGN_HEIGHT * currentScaleFactor;
-        showLoginScreen(width, height);
+        showScreen(LOGIN_FXML, 450, 800, 0.75);
     }
 
     public static void showRegisterScreen() throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(REGISTER_FXML)
-        );
-        double width = DESIGN_WIDTH * currentScaleFactor;
-        double height = DESIGN_HEIGHT * currentScaleFactor;
-
-        Scene scene = new Scene(root, width, height);
-
-        loadVisuals(root);
-
-        primaryStage.setScene(scene);
+        showScreen(REGISTER_FXML, 450, 800, 0.75);
     }
 
     public static void showForgotPasswordScreen() throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(FORGOT_PASSWORD_FXML)
-        );
-        double width = DESIGN_WIDTH * currentScaleFactor;
-        double height = DESIGN_HEIGHT * currentScaleFactor;
-
-        Scene scene = new Scene(root, width, height);
-
-        loadVisuals(root);
-
-        primaryStage.setScene(scene);
+        showScreen(FORGOT_PASSWORD_FXML, 450, 800, 0.75);
     }
 
     public static void showMainScreen() throws Exception {
-        Parent root = FXMLLoader.load(
-                Start.class.getResource(MAIN_LAYOUT_FXML)
-        );
-        // Používáme škálované rozměry pro konzistentní velikost
-        double width = DESIGN_WIDTH * currentScaleFactor;
-        double height = DESIGN_HEIGHT * currentScaleFactor;
+        // Tvoje nastavení: 480x900, 75% výšky
+        showScreen(MAIN_LAYOUT_FXML, 480, 900, 0.75);
+    }
 
-        Scene scene = new Scene(root, width, height);
+    // --- UNIVERZÁLNÍ NAČÍTAČ ---
 
-        loadVisuals(root);
+    private static void showScreen(String fxmlPath, double virtW, double virtH, double screenRatio) throws Exception {
+        FXMLLoader loader = new FXMLLoader(Start.class.getResource(fxmlPath));
+        Parent root = loader.load();
 
-         primaryStage.setScene(scene);
+        // 1. Vnutíme layoutu virtuální velikost
+        if (root instanceof Region) {
+            ((Region) root).setPrefSize(virtW, virtH);
+            ((Region) root).setMinSize(virtW, virtH);
+            ((Region) root).setMaxSize(virtW, virtH);
+        }
+
+        // 2. Výpočet škálování
+        double screenHeight = Screen.getPrimary().getVisualBounds().getHeight();
+        double targetWindowHeight = screenHeight * screenRatio;
+        double scaleFactor = targetWindowHeight / virtH;
+        double targetWindowWidth = virtW * scaleFactor;
+
+        // 3. Aplikace zoomu
+        root.getTransforms().setAll(new Scale(scaleFactor, scaleFactor));
+
+        // --- FINÁLNÍ OPRAVA ---
+        // 1. Použijeme StackPane (aby fungovalo Dark Mode pozadí přes celé okno).
+        StackPane wrapper = new StackPane(root);
+
+        // 2. DŮLEŽITÉ: Zarovnáme obsah vlevo nahoře.
+        // Tím zabráníme tomu, aby StackPane centroval zmenšený obsah doprostřed (což dělalo ten posun).
+        wrapper.setAlignment(Pos.TOP_LEFT);
+
+        // 3. Aplikujeme barvy na wrapper
+        loadVisuals(wrapper);
+
+        Scene scene = new Scene(wrapper, targetWindowWidth, targetWindowHeight);
+
+        primaryStage.setScene(scene);
+
+        if (primaryStage.isShowing()) {
+            positionWindow();
+        }
+    }
+
+    private static void positionWindow() {
+        Platform.runLater(() -> {
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+
+            // Zarovnání doprava s odstupem 5px
+            primaryStage.setX(screenBounds.getMaxX() - primaryStage.getWidth() - 5);
+            primaryStage.setY(screenBounds.getMaxY() - primaryStage.getHeight());
+        });
     }
 
     private static void loadVisuals(Parent root) {
         AccountSession.getCurrentUser(User.class).ifPresent(user -> {
             if (user.getSettings() != null) {
                 VisualTheme theme = user.getSettings().getVisualTheme();
-
-                //Add more themes if necessary
                 switch (theme) {
                     case DARK -> root.getStyleClass().add("dark-mode");
-                    case LIGHT -> {}
-                    case SYSTEM -> {}
-                    case DRACULA -> {}
                     default -> root.getStyleClass().removeAll("dark-mode");
                 }
             }

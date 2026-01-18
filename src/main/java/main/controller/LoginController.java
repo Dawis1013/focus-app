@@ -1,19 +1,11 @@
 package main.controller;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.geometry.Rectangle2D;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.stage.Screen;
-import javafx.stage.Stage;
 import logic.User;
 import logic.datahandling.AccountSession;
 import main.Start;
-
-import java.io.IOException;
 
 public class LoginController {
 
@@ -38,7 +30,8 @@ public class LoginController {
         User user = new User();
         try {
             if (user.login(email, password) != null) {
-                Start.showMainScreen(); // Otevření hlavní aplikace
+                // VOLÁME CENTRÁLNÍ METODU ZE STARTU
+                Start.showMainScreen();
             } else {
                 System.out.println("Nesprávný email nebo heslo");
             }
@@ -70,49 +63,10 @@ public class LoginController {
         try {
             User user = new User();
             AccountSession.setCurrentUser(user);
-            Start.showMainScreen();// Otevření hlavní aplikace
+            // VOLÁME CENTRÁLNÍ METODU ZE STARTU
+            Start.showMainScreen();
         } catch (Exception e) {
             System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
-    private void loadMainApp() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/MainLayout.fxml"));
-            Parent root = loader.load();
-
-            // Získání aktuálního okna (Stage)
-            // Používáme emailField pro získání reference na okno
-            Stage stage = (Stage) emailField.getScene().getWindow();
-
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-
-            // 1. Zjistíme "čistou" velikost obrazovky (bez spodní lišty)
-            Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
-
-            // 2. ŠÍŘKA: 560px
-            double targetWidth = 560;
-            stage.setWidth(targetWidth);
-
-            // 3. VÝŠKA
-            double targetHeight = bounds.getHeight() * 0.8;
-            stage.setHeight(targetHeight);
-
-            // 4. POZICE X: Přilepit DOPRAVA
-            // (Pravý okraj obrazovky - šířka okna)
-            stage.setX(bounds.getMaxX() - targetWidth);
-
-            // 5. POZICE Y: Přilepit DOLŮ k liště
-            // (Spodek dostupné plochy - výška okna)
-            // Tím zajistíme, že spodek okna bude sedět přesně na liště.
-            stage.setY(bounds.getMaxY() - targetHeight);
-
-            stage.show();
-
-        } catch (IOException e) {
-            System.err.println("Chyba při načítání hlavní aplikace: " + e.getMessage());
             e.printStackTrace();
         }
     }
