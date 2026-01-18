@@ -30,7 +30,7 @@ public class Settings implements Serializable {
     private Language language;
 
     public Settings(){
-        this.visualTheme = VisualTheme.DARK;
+        this.visualTheme = VisualTheme.LIGHT;
         this.soundTheme = SoundTheme.FOREST;
         this.volume = 1d;
         this.language = Language.SYSTEM;
