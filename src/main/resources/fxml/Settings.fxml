@@ -6,95 +6,104 @@
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="main.controller.SettingsController"
-      spacing="20" styleClass="settings-container">
+      spacing="15" styleClass="settings-container">
     
-    <VBox.margin>
-        <Insets top="20"/>
-    </VBox.margin>
+    <padding>
+        <Insets bottom="20" left="25" right="25" top="25" />
+    </padding>
     
-    <!-- Vzhled (Appearance) Section -->
-    <VBox styleClass="settings-section-expanded">
-        <padding>
-            <Insets top="16" bottom="16" left="16" right="16"/>
-        </padding>
-        
-        <!-- Section Header -->
-        <HBox fx:id="appearanceHeader" alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleToggleAppearance">
-            <Label text="Vzhled" styleClass="section-title" HBox.hgrow="ALWAYS"/>
-            <Label fx:id="appearanceChevron" text="˄" styleClass="chevron"/>
+    <!-- Appearance Section -->
+    <VBox styleClass="settings-card">
+        <HBox fx:id="appearanceHeader" alignment="CENTER_LEFT" onMouseClicked="#handleToggleAppearance" styleClass="settings-header-box">
+            <Label styleClass="settings-section-title" text="Vzhled" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="appearanceChevron" styleClass="chevron" text="˄" />
         </HBox>
-        
-        <!-- Appearance Content (collapsible) -->
-        <VBox fx:id="appearanceContent" spacing="8">
-            <!-- Visual Theme Choice -->
-            <HBox alignment="CENTER_LEFT" spacing="12">
-                <VBox.margin>
-                    <Insets top="8"/>
-                </VBox.margin>
-                <Label text="Motiv" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+
+        <VBox fx:id="appearanceContent" spacing="10" styleClass="settings-content-box">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="setting-label" text="Motiv" HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS" />
                 <ChoiceBox fx:id="themeChoice"/>
             </HBox>
         </VBox>
     </VBox>
     
-    <!-- Zvuk Sekce -->
-    <VBox fx:id="soundSection" styleClass="settings-section-collapsed">
-        <padding>
-            <Insets top="16" bottom="16" left="16" right="16"/>
-        </padding>
-        
-        <HBox alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleExpandSound">
-            <Label fx:id="soundLabel" text="Zvuk" styleClass="section-title-dark" HBox.hgrow="ALWAYS"/>
-            <Label fx:id="soundChevron" text="˅" styleClass="chevron-white"/>
+    <!-- Sound Section -->
+    <VBox fx:id="soundSection" styleClass="settings-card">
+        <HBox alignment="CENTER_LEFT" onMouseClicked="#handleExpandSound" styleClass="settings-header-box">
+            <Label fx:id="soundLabel" styleClass="settings-section-title" text="Zvuk" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="soundChevron" styleClass="chevron" text="˄" />
         </HBox>
 
-        <!-- Zvuk -->
-        <HBox fx:id="soundContent" visible="false" managed="false" alignment="CENTER_LEFT" spacing="12">
-            <VBox.margin>
-                <Insets top="8"/>
-            </VBox.margin>
-            <Label text="Zvuková scéna" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
-            <ChoiceBox fx:id="soundChoice"/>
-            <Slider fx:id="volumeSlider" prefWidth="150"/>
-        </HBox>
+        <VBox fx:id="soundContent" spacing="10" styleClass="settings-content-box">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="setting-label" text="Motiv" HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ChoiceBox fx:id="soundChoice"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="setting-label" text="Ztlumit" HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ToggleButton fx:id="muteToggle" styleClass="toggle-switch">
+                    <graphic>
+                        <Region styleClass="mark" mouseTransparent="true" />
+                    </graphic>
+                </ToggleButton>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="setting-label" text="Hlasitost" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="volumeValueLabel" styleClass="setting-value" text="100%" />
+            </HBox>
+            <Slider fx:id="volumeSlider" max="100" min="0" value="100" styleClass="custom-slider"/>
+        </VBox>
     </VBox>
-    
-    <!-- Účet Sekce -->
-    <VBox styleClass="settings-section-expanded">
-        <padding>
-            <Insets top="16" bottom="16" left="16" right="16"/>
-        </padding>
-        
-        <!-- Section Header -->
-        <HBox fx:id="accountHeader" alignment="CENTER_LEFT" spacing="8" onMouseClicked="#handleToggleAccount">
-            <Label text="Účet" styleClass="section-title" HBox.hgrow="ALWAYS"/>
-            <Label fx:id="accountChevron" text="˄" styleClass="chevron"/>
-        </HBox>
-        
-        <!-- Účet Content -->
-        <VBox fx:id="accountContent" spacing="8">
-            <!-- Odhlaseni uctu -->
-            <Button onMouseClicked="#handleLogOut" text="Odhlásit se" styleClass="danger-button">
-                <VBox.margin>
-                    <Insets top="8"/>
-                </VBox.margin>
-            </Button>
 
-            <!-- Sync Toggle -->
-            <HBox alignment="CENTER_LEFT" spacing="12">
-                <VBox.margin>
-                    <Insets top="8"/>
-                </VBox.margin>
-                <Label text="Synchronizovat data" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
-                <ToggleButton fx:id="syncToggle" selected="true" styleClass="switch-active" onAction="#handleSync"/>
+    <!-- Ad -->
+    <VBox styleClass="premium-card">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="👑" />
+            <Label styleClass="premium-title" text="Získejte prémium" />
+        </HBox>
+
+        <VBox spacing="5" style="-fx-padding: 10 0 15 0;">
+            <Label styleClass="premium-feature" text="♫  Možnost změny zvuku" />
+            <Label styleClass="premium-feature" text="🎨  Přizpůsobit design" />
+            <Label styleClass="premium-feature" text="⊘  Používání bez reklam" />
+        </VBox>
+
+        <Button maxWidth="Infinity" styleClass="premium-button" text="Předplatit Premium" />
+    </VBox>
+
+    <!-- Account Section -->
+    <VBox styleClass="settings-card">
+        <HBox fx:id="accountHeader" alignment="CENTER_LEFT" onMouseClicked="#handleToggleAccount" styleClass="settings-header-box">
+            <Label styleClass="settings-section-title" text="Účet" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="accountChevron" styleClass="chevron" text="˄" />
+        </HBox>
+
+        <VBox fx:id="accountContent" spacing="15" styleClass="settings-content-box">
+            <Button styleClass="logout-button" text="Odhlásit se" onMouseClicked="#handleLogOut"/>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="setting-label" text="Ukládat data" HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ToggleButton fx:id="syncToggle" onAction="#handleSync" styleClass="toggle-switch">
+                    <graphic>
+                        <Region styleClass="mark" mouseTransparent="true" />
+                    </graphic>
+                </ToggleButton>
             </HBox>
 
-            <!-- Language Choice -->
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <VBox.margin>
                     <Insets top="8"/>
                 </VBox.margin>
                 <Label text="Jazyk" styleClass="setting-label" HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS" />
                 <ChoiceBox fx:id="languageChoice"/>
             </HBox>
         </VBox>

@@ -702,13 +702,14 @@
 
 /* Base Settings Container */
 .settings-container {
-    -fx-background-color: #f4f4f4; /* Light bg */
+    -fx-background-color: #ffffff;
 }
 
 /* Card Styling (Sections) */
 .settings-card {
-    -fx-background-color: white;
-    -fx-background-radius: 10px;
+    -fx-background-color: #B5B2E5;
+    -fx-background-radius: 15px;
+    -fx-padding: 10px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
 }
 
@@ -754,12 +755,6 @@
 }
 
 /* --- KARTY NASTAVENÍ (Světle fialové pozadí) --- */
-.settings-card {
-    -fx-background-color: #B5B2E5; /* Světle fialová */
-    -fx-background-radius: 12px;
-    -fx-padding: 10px;
-}
-
 .settings-header-box {
     -fx-padding: 5px;
     -fx-cursor: hand;
@@ -1030,7 +1025,7 @@
 
 /* --- OPRAVA NASTAVENÍ (Aby nebylo bílé) --- */
 .dark-mode .settings-container {
-    -fx-background-color: #121212; /* Stejné jako root */
+    -fx-background-color: #121212;
 }
 
 /* Karty v nastavení */
@@ -1039,8 +1034,7 @@
 .dark-mode .settings-section-collapsed,
 .dark-mode .settings-header-box,
 .dark-mode .settings-content-box {
-    -fx-background-color: #1e1e1e;
-    -fx-border-color: #333333;
+    -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
 }
 
 /* --- VYLEPŠENÍ ČASOVAČE (TIMER) PRO DARK MODE --- */

@@ -30,7 +30,6 @@ public class LoginController {
         User user = new User();
         try {
             if (user.login(email, password) != null) {
-                // VOLÁME CENTRÁLNÍ METODU ZE STARTU
                 Start.showMainScreen();
             } else {
                 System.out.println("Nesprávný email nebo heslo");
@@ -63,7 +62,6 @@ public class LoginController {
         try {
             User user = new User();
             AccountSession.setCurrentUser(user);
-            // VOLÁME CENTRÁLNÍ METODU ZE STARTU
             Start.showMainScreen();
         } catch (Exception e) {
             System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
