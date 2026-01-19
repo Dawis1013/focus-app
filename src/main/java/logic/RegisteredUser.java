@@ -40,7 +40,7 @@ public class RegisteredUser extends User {
     public RegisteredUser() {
         getSettings().setUserId(id);
 
-        FocusMode generalFocusMode = new FocusMode("General");
+        FocusMode generalFocusMode = new FocusMode("Domov");
         this.focusModes = new HashSet<>(Set.of(generalFocusMode));
         setCurrentFocusMode(generalFocusMode);
     }
