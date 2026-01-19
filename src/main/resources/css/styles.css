@@ -336,6 +336,13 @@
     -fx-spacing: 15px;
     -fx-cursor: hand;
     -fx-background-color: transparent;
+    -fx-transition: -fx-background-color 0.2s;
+}
+
+.mode-menu-item-active {
+    -fx-border-color: transparent transparent transparent #4CAF50; /* Green left border */
+    -fx-border-width: 0 0 0 4px;
+    -fx-padding: 12px 18px 12px 14px; /* Adjust padding to account for border */
 }
 
 /* Text položky (BÍLÝ) */
@@ -355,6 +362,10 @@
 }
 
 /* Hover efekty pro zaoblení */
+.mode-menu-item:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+}
+
 .mode-menu-item.first-item:hover {
     -fx-background-color: rgba(255,255,255,0.15);
     -fx-background-radius: 12px 12px 0 0;

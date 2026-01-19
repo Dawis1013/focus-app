@@ -6,18 +6,27 @@ import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
+import logic.FocusMode;
 import logic.RegisteredUser;
+import logic.Timer;
 import logic.datahandling.AccountSession;
+
+import java.util.List;
+import java.util.Optional;
 
 public class MainLayoutController {
     
@@ -28,6 +37,7 @@ public class MainLayoutController {
     @FXML private StackPane settingsIndicator;
     @FXML private ImageView modeIconView;
 
+    private static final String DEFAULT_FOCUS_MODE = "Domov";
     private Image iconWork;
     private Image iconCoffee;
     private final ColorAdjust whiteEffect = new ColorAdjust();
@@ -67,38 +77,79 @@ public class MainLayoutController {
         updateIndicators(settingsIndicator);
     }
 
-    //TODO naimplementovat správně merge
     @FXML
     void handleCoffeeClick(MouseEvent event) {
-        if (AccountSession.getCurrentUser(RegisteredUser.class).isEmpty()) {
-            System.out.println("[MainLayoutController] Err: User not registered.");
-            //return;
+        if (Timer.getInstance().isRunning()) {
+            System.out.println("[MainLayoutController] Err: Timer is currently active");
+            return;
         }
+
+        Optional<RegisteredUser> userOptional = AccountSession.getCurrentUser(RegisteredUser.class);
+        if (userOptional.isEmpty()) {
+            System.out.println("[MainLayoutController] Err: User not registered.");
+            return;
+        }
+        RegisteredUser user = userOptional.get();
 
         Popup popup = new Popup();
         popup.setAutoHide(true);
 
-        HBox workItem = createCustomMenuItem("Práce", iconWork);
-        workItem.getStyleClass().add("first-item");
-        workItem.setOnMouseClicked(e -> {
-            PopupData.getInstance().setWorkMode(true);
-            updateModeIcon();
-            popup.hide();
-        });
-
-        Region separator = new Region();
-        separator.getStyleClass().add("mode-separator");
-
-        HBox homeItem = createCustomMenuItem("Doma", iconCoffee);
-        homeItem.getStyleClass().add("last-item");
-        homeItem.setOnMouseClicked(e -> {
-            PopupData.getInstance().setWorkMode(false);
-            updateModeIcon();
-            popup.hide();
-        });
-
-        VBox popupContainer = new VBox(workItem, separator, homeItem);
+        VBox popupContainer = new VBox();
         popupContainer.getStyleClass().add("mode-popup-container");
+
+        List<FocusMode> modes = user.getFocusModes();
+        boolean canAddMore = modes.size() <= 5;
+
+        for (int i = 0, size = modes.size(); i < size; i++) {
+            FocusMode mode = modes.get(i);
+            boolean isDefault = mode.getName().equals(DEFAULT_FOCUS_MODE);
+
+            Image icon = (mode.getName().equalsIgnoreCase("Práce") ? iconWork : iconCoffee);
+            HBox item = createCustomMenuItem(mode.getName(), icon);
+
+            if (i == 0) item.getStyleClass().add("first-item");
+            if (!canAddMore && i == size - 1) item.getStyleClass().add("last-item");
+            if (mode.equals(user.getCurrentFocusMode())) item.getStyleClass().add("mode-menu-item-active");
+
+            // Interaction
+            item.setOnMouseClicked(e -> {
+                if (e.getButton() == MouseButton.PRIMARY) {
+                    // Left click: Select Mode
+                    user.setCurrentFocusMode(mode);
+                    updateModeIcon();
+                    popup.hide();
+                } else if (e.getButton() == MouseButton.SECONDARY) {
+                    if (isDefault) {
+                        System.out.println("[MainLayoutController] Err: Cannot delete default FocusMode");
+                        return;
+                    }
+
+                    ContextMenu cm = new ContextMenu();
+                    MenuItem deleteItem = new MenuItem("Smazat: " + mode.getName());
+                    deleteItem.setOnAction(ev -> {
+                        handleDeleteMode(user, mode);
+                        popup.hide();
+                    });
+                    cm.getItems().add(deleteItem);
+                    cm.show(item, e.getScreenX(), e.getScreenY());
+                }
+            });
+            popupContainer.getChildren().add(item);
+        }
+
+        if (canAddMore) {
+            Region separator = new Region();
+            separator.getStyleClass().add("mode-separator");
+            popupContainer.getChildren().add(separator);
+
+            HBox addItem = createCustomMenuItem("Nové...", iconCoffee);
+            addItem.getStyleClass().add("last-item");
+            addItem.setOnMouseClicked(e -> {
+                popup.hide();
+                showAddModeDialog(user);
+            });
+            popupContainer.getChildren().add(addItem);
+        }
 
         try {
             popupContainer.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
@@ -108,7 +159,46 @@ public class MainLayoutController {
 
         Node source = (Node) event.getSource();
         Bounds bounds = source.localToScreen(source.getBoundsInLocal());
-        popup.show(source, bounds.getMinX() - 22, bounds.getMinY() - 128);
+        // Adjust Y based on item count to keep it above the button, or fixed offset
+        popup.show(source, bounds.getMinX() - 22, bounds.getMinY() - (35 + (popupContainer.getChildren().size() * 40)));
+    }
+
+    private void handleDeleteMode(RegisteredUser user, FocusMode mode) {
+        user.getFocusModes().remove(mode);
+
+        if (user.getCurrentFocusMode().equals(mode)) {
+            FocusMode defaultMode = user.getFocusModes().stream()
+                    .findFirst()
+                    .orElse(null);
+
+            if (defaultMode != null) {
+                user.setCurrentFocusMode(defaultMode);
+            } else {
+                // Fallback if 'Domov' was somehow lost (shouldn't happen based on logic)
+                if (!user.getFocusModes().isEmpty()) {
+                    user.setCurrentFocusMode(user.getFocusModes().iterator().next());
+                }
+            }
+        }
+        updateModeIcon();
+    }
+
+    private void showAddModeDialog(RegisteredUser user) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Nový režim");
+        dialog.setHeaderText("Vytvořit nový režim soustředění");
+        dialog.setContentText("Název:");
+
+        // Apply styles if you have them, otherwise use default
+        dialog.showAndWait().ifPresent(name -> {
+            if (!name.trim().isEmpty()) {
+                FocusMode newMode = new FocusMode(name.trim());
+                user.getFocusModes().add(newMode);
+                // auto-switch
+                user.setCurrentFocusMode(newMode);
+                updateModeIcon();
+            }
+        });
     }
 
     private HBox createCustomMenuItem(String text, Image iconImage) {
@@ -128,9 +218,17 @@ public class MainLayoutController {
 
     private void updateModeIcon() {
         if (modeIconView == null || iconWork == null || iconCoffee == null) return;
-        if (PopupData.getInstance().isWorkMode()) {
-            modeIconView.setImage(iconWork);
+
+        Optional<RegisteredUser> userOpt = AccountSession.getCurrentUser(RegisteredUser.class);
+        if (userOpt.isPresent()) {
+            FocusMode current = userOpt.get().getCurrentFocusMode();
+            if (current != null && "Práce".equalsIgnoreCase(current.getName())) {
+                modeIconView.setImage(iconWork);
+            } else {
+                modeIconView.setImage(iconCoffee);
+            }
         } else {
+            // Default fallback if no user
             modeIconView.setImage(iconCoffee);
         }
     }

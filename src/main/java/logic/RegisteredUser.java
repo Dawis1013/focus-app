@@ -31,7 +31,7 @@ public class RegisteredUser extends User {
     private Statistics stats;
 
     @Transient
-    private final Set<FocusMode> focusModes;
+    private final List<FocusMode> focusModes;
     @Transient
     private FocusMode currentFocusMode;
 
@@ -41,7 +41,7 @@ public class RegisteredUser extends User {
         getSettings().setUserId(id);
 
         FocusMode generalFocusMode = new FocusMode("Domov");
-        this.focusModes = new HashSet<>(Set.of(generalFocusMode));
+        this.focusModes = new ArrayList<>(List.of(generalFocusMode));
         setCurrentFocusMode(generalFocusMode);
     }
 
@@ -85,7 +85,7 @@ public class RegisteredUser extends User {
         return pwdHash;
     }
 
-    public Set<FocusMode> getFocusModes() {
+    public List<FocusMode> getFocusModes() {
         return focusModes;
     }
 
