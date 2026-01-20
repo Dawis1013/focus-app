@@ -9,8 +9,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import logic.Settings;
+import logic.SoundManager;
 import logic.Timer;
 import logic.SysTrayHandler;
+import logic.User;
+import logic.datahandling.AccountSession;
 import logic.enums.TimerMode;
 
 import java.util.Map;
@@ -53,9 +57,10 @@ public class TimerController {
         });
 
         // Listen for State Changes (Running vs Paused)
-        // Automatically updates icons and disables text fields.
+        // Automatically updates icons, disables text fields AND MANAGES SOUND.
         timer.isRunningProperty().addListener((obs, oldVal, isRunning) -> {
             updateVisualState(isRunning);
+            handleSoundState(isRunning); // <--- TADY SE SPOUŠTÍ/ZASTAVUJE HUDBA
         });
 
         timer.getCurrentModeProperty().addListener((obs, oldMode, newMode) -> {
@@ -66,6 +71,27 @@ public class TimerController {
         updateTimeDisplay(timer.getSecondsRemainingProperty().get());
         updateVisualState(timer.isRunning());
         updateModeButtonStyles(timer.getCurrentModeProperty().get());
+    }
+
+    /**
+     * Řídí přehrávání hudby podle stavu časovače.
+     * Načte si aktuální nastavení uživatele (Forest/Rain) a spustí ho.
+     */
+    private void handleSoundState(boolean isRunning) {
+        if (isRunning) {
+            // Získáme aktuální nastavení uživatele
+            Settings settings = AccountSession.getCurrentUser(User.class)
+                    .map(User::getSettings)
+                    .orElse(null);
+
+            if (settings != null) {
+                // Spustíme zvuk definovaný v nastavení
+                SoundManager.getInstance().playTheme(settings.getSoundTheme());
+            }
+        } else {
+            // Pokud časovač neběží (pauza/stop), zastavíme zvuk
+            SoundManager.getInstance().stop();
+        }
     }
 
     @FXML
@@ -82,6 +108,7 @@ public class TimerController {
     @FXML
     private void handleStop() {
         timer.reset();
+        // Zvuk se zastaví automaticky díky listeneru na isRunningProperty
     }
 
     @FXML
@@ -108,8 +135,6 @@ public class TimerController {
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
 
-        // Only update text if it's not focused (optional UX choice)
-        // or we just force update it because the timer is running.
         minutesField.setText(String.format("%02d", minutes));
         secondsField.setText(String.format("%02d", seconds));
     }
@@ -125,7 +150,6 @@ public class TimerController {
 
             stopButton.setDisable(!isRunning);
             playPauseIcon.setImage(isRunning ? pauseIcon : playIcon);
-
         });
     }
 
@@ -135,28 +159,21 @@ public class TimerController {
         );
     }
 
-    /**
-     * Reads the TextFields, validates them, and pushes to Model.
-     * Returns true if successful.
-     */
     private boolean parseAndSetCustomTime() {
         try {
             int min = Integer.parseInt(minutesField.getText());
             int sec = Integer.parseInt(secondsField.getText());
 
-            // Basic validation
             if (min < 0 || sec < 0 || sec > 59) return false;
 
             timer.setCustomTime(min, sec);
             return true;
         } catch (NumberFormatException e) {
-            // Handle invalid input (maybe flash red?)
             return false;
         }
     }
 
     private void updateTray(int totalSeconds) {
-        // Keep System Tray logic cleanly separated
         String formatted = String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
         String status = timer.isRunning() ? "" : " (PAUZA)";
 

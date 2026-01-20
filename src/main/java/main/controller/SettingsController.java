@@ -81,22 +81,24 @@ public class SettingsController {
         // --- Načtení hodnot ---
         languageChoice.setValue(settings.getLanguage());
         themeChoice.setValue(settings.getVisualTheme());
+
+        // Nastavíme hodnotu ChoiceBoxu, ale Listener zatím neexistuje,
+        // takže se zvuk NESPUSTÍ. (To je to, co chceme)
         soundChoice.setValue(settings.getSoundTheme());
+
         syncToggle.setSelected(true);
 
         Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
 
         // --- Logika zvuku ---
 
-        // 1. Spustit zvuk (pokud nehraje, SoundManager si poradí)
-        SoundManager.getInstance().playTheme(settings.getSoundTheme());
+        // ZDE JSME SMAZALI ŘÁDEK: SoundManager.getInstance().playTheme(...)
+        // Teď se jen načte aktuální hlasitost pro posuvníky, ale přehrávání se nevynutí.
 
-        // 2. Načíst AKTUÁLNÍ hlasitost a Mute stav ze SoundManageru (OPRAVA)
         double currentVol = SoundManager.getInstance().getVolume();
         boolean currentMute = SoundManager.getInstance().isMuted();
 
         if (volumeSlider != null) {
-            // Nastavíme slider podle aktuální hlasitosti v manageru (0.0 - 1.0 -> 0 - 100)
             volumeSlider.setValue(currentVol * 100);
             updateVolumeLabel(currentVol * 100);
 
@@ -115,10 +117,12 @@ public class SettingsController {
         }
 
         // Listener pro změnu tématu zvuku
+        // Tento listener se přidává až TEĎ. Takže se aktivuje jen když
+        // uživatel v menu RUČNĚ změní výběr.
         soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null && !newV.equals(oldV)) {
                 settings.setSoundTheme(newV);
-                SoundManager.getInstance().playTheme(newV);
+                SoundManager.getInstance().playTheme(newV); // Tady chceme náhled
                 System.out.println("[SettingsController] SoundTheme changed to: " + newV);
             }
         });
@@ -144,8 +148,7 @@ public class SettingsController {
         }
     }
 
-    // --- Pomocné metody pro UI ---
-
+    // --- UI Helpers ---
     private void closeSection(VBox content, Label chevron) {
         content.setVisible(false);
         content.setManaged(false);
