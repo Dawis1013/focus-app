@@ -8,15 +8,15 @@
 
 <BorderPane styleClass="root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.StatisticsController">
     <center>
-        <VBox spacing="25" styleClass="content-area">
+        <VBox spacing="25">
             <padding>
                 <Insets bottom="20" left="25" right="25" top="25" />
             </padding>
 
             <VBox style="-fx-background-color: linear-gradient(to bottom right, #7A80C8, #4A508F); -fx-background-radius: 20; -fx-padding: 15;" styleClass="chart-card-container">
-                <StackedBarChart fx:id="statsChart" horizontalGridLinesVisible="false" legendVisible="false" styleClass="custom-stacked-bar-chart" verticalGridLinesVisible="false" verticalZeroLineVisible="false">
+                <StackedBarChart fx:id="statsChart" horizontalGridLinesVisible="false" legendVisible="false" verticalGridLinesVisible="false" verticalZeroLineVisible="false">
                     <xAxis>
-                        <CategoryAxis side="BOTTOM" styleClass="chart-x-axis" tickLabelFill="WHITE" tickMarkVisible="false" />
+                        <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" tickMarkVisible="false" />
                     </xAxis>
                     <yAxis>
                         <NumberAxis side="LEFT" tickLabelFill="WHITE" tickMarkVisible="false" visible="false" />

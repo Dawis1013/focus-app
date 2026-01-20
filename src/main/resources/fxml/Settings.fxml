@@ -15,7 +15,7 @@
     <!-- Appearance Section -->
     <VBox styleClass="settings-card">
         <HBox fx:id="appearanceHeader" alignment="CENTER_LEFT" onMouseClicked="#handleToggleAppearance" styleClass="settings-header-box">
-            <Label styleClass="settings-section-title" text="Vzhled" />
+            <Label text="Vzhled" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="appearanceChevron" styleClass="chevron" text="˄" />
         </HBox>
@@ -32,7 +32,7 @@
     <!-- Sound Section -->
     <VBox fx:id="soundSection" styleClass="settings-card">
         <HBox alignment="CENTER_LEFT" onMouseClicked="#handleExpandSound" styleClass="settings-header-box">
-            <Label fx:id="soundLabel" styleClass="settings-section-title" text="Zvuk" />
+            <Label fx:id="soundLabel" text="Zvuk" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="soundChevron" styleClass="chevron" text="˄" />
         </HBox>
@@ -55,7 +55,7 @@
             <HBox alignment="CENTER_LEFT">
                 <Label styleClass="setting-label" text="Hlasitost" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="volumeValueLabel" styleClass="setting-value" text="100%" />
+                <Label fx:id="volumeValueLabel" text="100%" />
             </HBox>
             <Slider fx:id="volumeSlider" max="100" min="0" value="100"/>
         </VBox>

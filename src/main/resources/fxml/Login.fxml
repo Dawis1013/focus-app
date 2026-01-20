@@ -15,7 +15,7 @@
 
 <StackPane styleClass="root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.LoginController">
 
-    <VBox alignment="CENTER" spacing="20" styleClass="container">
+    <VBox alignment="CENTER" spacing="20">
         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
             <image>
                 <Image url="@../icon/logo.png" />
@@ -25,7 +25,7 @@
             </VBox.margin>
         </ImageView>
 
-        <VBox spacing="24" styleClass="login-form">
+        <VBox spacing="24">
             <VBox.margin>
                 <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
             </VBox.margin>
@@ -39,16 +39,16 @@
                 <Label styleClass="input-label" text="Heslo" />
                 <PasswordField fx:id="passwordField" promptText="Heslo" styleClass="input-field" />
                 <HBox alignment="CENTER_RIGHT">
-                    <Hyperlink onAction="#handleForgotPassword" styleClass="text-link" text="Zapomenuté heslo?" />
+                    <Hyperlink onAction="#handleForgotPassword" text="Zapomenuté heslo?" />
                 </HBox>
             </VBox>
 
             <Button maxWidth="1.7976931348623157E308" onAction="#handleLogin" styleClass="primary-button" text="PŘIHLÁSIT SE" />
 
-            <CheckBox styleClass="checkbox-field" text="Pamatuj si mě " />
+            <CheckBox text="Pamatuj si mě " />
 
             <HBox alignment="CENTER">
-                <Label styleClass="separator-text" text="NEBO" />
+                <Label text="NEBO" />
             </HBox>
 
             <VBox alignment="CENTER" spacing="16">

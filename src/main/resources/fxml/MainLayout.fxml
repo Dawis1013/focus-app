@@ -36,7 +36,7 @@
 
     <!-- Content Area -->
     <center>
-        <StackPane fx:id="contentPane" styleClass="content-area">
+        <StackPane fx:id="contentPane">
             <padding>
                 <Insets bottom="20.0" left="25.0" right="25.0" top="25.0" />
             </padding>
