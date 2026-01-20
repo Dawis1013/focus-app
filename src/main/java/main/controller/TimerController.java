@@ -1,29 +1,51 @@
 package main.controller;
 
 import javafx.application.Platform;
+import javafx.css.PseudoClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.StackPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 import logic.Timer;
 import logic.SysTrayHandler;
 import logic.enums.TimerMode;
 
+import java.util.Map;
+
 public class TimerController {
+    @FXML private Button shortBreakButton;
+    @FXML private Button pomodoroButton;
+    @FXML private Button longBreakButton;
 
     @FXML private TextField minutesField;
     @FXML private TextField secondsField;
+
     @FXML private Button playPauseButton;
-    @FXML private StackPane playPauseIcon;
-    @FXML private ComboBox<String> priorityCombo;
+    @FXML private ImageView playPauseIcon;
+    @FXML private Button stopButton;
+
+    private static final PseudoClass ACTIVE_MODE = PseudoClass.getPseudoClass("active-mode");
+    private Map<TimerMode, Button> modeButtons;
+
+    private Image playIcon;
+    private Image pauseIcon;
 
     private final Timer timer = Timer.getInstance();
 
     @FXML
     public void initialize() {
+        playIcon = new Image(getClass().getResourceAsStream("/icon/play_button.png"));
+        pauseIcon = new Image(getClass().getResourceAsStream("/icon/pause_button.png"));
+
+        modeButtons = Map.of(
+                TimerMode.SHORT_BREAK, shortBreakButton,
+                TimerMode.POMODORO, pomodoroButton,
+                TimerMode.LONG_BREAK, longBreakButton
+        );
+
         // Whenever the model ticks, this code runs automatically.
         timer.getSecondsRemainingProperty().addListener((obs, oldVal, newVal) -> {
             updateTimeDisplay(newVal.intValue());
@@ -36,9 +58,14 @@ public class TimerController {
             updateVisualState(isRunning);
         });
 
+        timer.getCurrentModeProperty().addListener((obs, oldMode, newMode) -> {
+            updateModeButtonStyles(newMode);
+        });
+
         // Initial setup
         updateTimeDisplay(timer.getSecondsRemainingProperty().get());
         updateVisualState(timer.isRunning());
+        updateModeButtonStyles(timer.getCurrentModeProperty().get());
     }
 
     // --- Button Handlers ---
@@ -48,7 +75,6 @@ public class TimerController {
         if (timer.isRunning()) {
             timer.pause();
         } else {
-            // Read values from text fields in case user edited them manually
             if (parseAndSetCustomTime()) {
                 timer.start();
             }
@@ -95,18 +121,23 @@ public class TimerController {
 
     private void updateVisualState(boolean isRunning) {
         Platform.runLater(() -> {
-            // 1. Disable editing while running
+            shortBreakButton.setDisable(isRunning);
+            pomodoroButton.setDisable(isRunning);
+            longBreakButton.setDisable(isRunning);
+
             minutesField.setDisable(isRunning);
             secondsField.setDisable(isRunning);
 
-            // 2. Toggle Icon CSS
-            playPauseIcon.getStyleClass().removeAll("play-icon", "pause-icon");
-            if (isRunning) {
-                playPauseIcon.getStyleClass().add("pause-icon");
-            } else {
-                playPauseIcon.getStyleClass().add("play-icon");
-            }
+            stopButton.setDisable(!isRunning);
+            playPauseIcon.setImage(isRunning ? pauseIcon : playIcon);
+
         });
+    }
+
+    private void updateModeButtonStyles(TimerMode activeMode) {
+        modeButtons.forEach((mode, btn) ->
+                btn.pseudoClassStateChanged(ACTIVE_MODE, mode == activeMode)
+        );
     }
 
     /**

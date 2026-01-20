@@ -94,7 +94,7 @@
     -fx-cursor: hand;
 }
 
-.session-type-button-active {
+.session-type-button:active-mode {
     -fx-background-color: #ffffff;
     -fx-text-fill: #7a73d1;
     -fx-font-size: 14px;
