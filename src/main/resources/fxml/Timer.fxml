@@ -6,13 +6,13 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.effect.ColorAdjust?>
 
 <VBox alignment="TOP_CENTER" spacing="20" styleClass="timer-container" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.TimerController">
 
@@ -69,8 +69,7 @@
 
         </HBox>
     </VBox>
-
-    <Button maxWidth="Infinity" onAction="#handleTasksToggle" styleClass="tasks-button" text="ÚLOHY" />
+   <Label styleClass="section-header-tasks" prefHeight="17.0" prefWidth="31.0" text="Úlohy" textAlignment="CENTER" />
 
     <VBox spacing="8" styleClass="task-list">
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">

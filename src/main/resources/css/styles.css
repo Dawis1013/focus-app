@@ -133,6 +133,26 @@
     -fx-padding: 10;
 }
 
+/* Styl pro text Úlohy */
+.section-header-tasks {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4d55cc;
+    -fx-padding: 10 0 5 0;
+    -fx-border-color: transparent transparent #7a73d1 transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-margin: 10 0 10 0;
+    -fx-max-width: Infinity;
+    -fx-alignment: CENTER;
+}
+
+
+.dark-mode .section-header-tasks {
+    -fx-text-fill: #b5a8d5;
+    -fx-border-color: transparent transparent #4d55cc transparent;
+}
+
+
 .task-item {
     -fx-background-color: #8c86d6;
     -fx-background-radius: 5px;
