@@ -15,13 +15,12 @@ public class SysTrayHandler {
 
     private static TrayIcon trayIcon;
 
-    /** Vytvoří ikonu a menu v systémové liště (System Tray). */
     public static void createTrayIcon(final Stage stage) {
         try {
             InputStream iconStream = Start.class.getResourceAsStream(TRAY_ICON_PATH);
 
             if (iconStream == null) {
-                System.err.println("Chyba: Ikona pro System Tray nebyla nalezena na cestě: " + TRAY_ICON_PATH);
+                System.err.println("[SysTrayHandler] Error icon image not found in: " + TRAY_ICON_PATH);
                 return;
             }
 
@@ -48,14 +47,14 @@ public class SysTrayHandler {
             SystemTray.getSystemTray().add(trayIcon);
 
         } catch (AWTException | IOException e) {
-            System.err.println("Chyba při inicializaci System Tray: " + e.getMessage());
+            System.err.println("[SysTrayHandler] Error initiating system tray: " + e.getMessage());
         }
     }
 
-    /** Statická metoda pro bezpečnou aktualizaci popisku TrayIconu. */
+    /** Updates try tooltip text */
     public static void updateTrayTooltip(String timeRemaining) {
         if (trayIcon != null) {
-            // Aktualizace AWT komponent musí proběhnout v AWT vlákně
+            // Update must happen in AWT thread
             java.awt.EventQueue.invokeLater(() -> {
                 trayIcon.setToolTip("FocusApp – Zbývá: " + timeRemaining);
             });

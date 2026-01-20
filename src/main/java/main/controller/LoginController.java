@@ -18,12 +18,12 @@ public class LoginController {
         String password = passwordField.getText();
 
         if (email.isEmpty() || password.isEmpty()) {
-            System.out.println("Vyplňte prosím všechna pole");
+            System.out.println("[LoginController] Please fill out all form");
             return;
         }
 
         if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$")) {
-            System.out.println("Nesprávný formát E-mailu");
+            System.out.println("[LoginController] Incorrect e-mail format");
             return;
         }
 
@@ -32,7 +32,7 @@ public class LoginController {
             if (user.login(email, password) != null) {
                 Start.showMainScreen();
             } else {
-                System.out.println("Nesprávný email nebo heslo");
+                System.out.println("[LoginController] Incorrect e-mail or password");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -44,7 +44,7 @@ public class LoginController {
         try {
             Start.showForgotPasswordScreen();
         } catch (Exception e) {
-            System.out.println("Chyba při přechodu na obnovu hesla: " + e.getMessage());
+            System.out.println("[LoginController] Error fetching password recover screen: " + e.getMessage());
         }
     }
 
@@ -53,7 +53,7 @@ public class LoginController {
         try {
             Start.showRegisterScreen();
         } catch (Exception e) {
-            System.out.println("Chyba při přechodu na registraci: " + e.getMessage());
+            System.out.println("[LoginController] Error fetching registration screen: " + e.getMessage());
         }
     }
 
@@ -64,8 +64,7 @@ public class LoginController {
             AccountSession.setCurrentUser(user);
             Start.showMainScreen();
         } catch (Exception e) {
-            System.out.println("Chyba při přeskočení přihlášení: " + e.getMessage());
-            e.printStackTrace();
+            System.out.println("[LoginController] Error skipping login: " + e.getMessage());
         }
     }
 }

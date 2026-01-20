@@ -13,8 +13,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * UserRepository - DAO (Data Access Object) pro práci s uživateli v databázi
- * Poskytuje metody pro CRUD operace na uživatelích
+ * for CRUD operations, database querying on the current user
  */
 public class DataManager {
 
@@ -28,7 +27,7 @@ public class DataManager {
     }
 
     /**
-     * Vytvoří nového uživatele a uloží jej do databáze
+     * Creates a new user and saves to DB
      */
     public static RegisteredUser createUser(String username, String email, String passwordHash, boolean isPremium) {
         Session session = sessionFactory.getCurrentSession();
@@ -99,7 +98,7 @@ public class DataManager {
     }
 
     /**
-     * Najde uživatele podle emailu
+     * Finds the user by email
      */
     public static RegisteredUser findByEmail(String email) {
         Session session = sessionFactory.getCurrentSession();
@@ -124,7 +123,7 @@ public class DataManager {
     }
 
     /**
-     * Najde uživatele podle ID
+     * Finds the user by ID
      */
     @SuppressWarnings("unused")
     public static RegisteredUser findById(Long id) {
@@ -142,7 +141,7 @@ public class DataManager {
     }
 
     /**
-     * Vrátí všechny uživatele
+     * @return all users in DB
      */
     @SuppressWarnings("unused")
     public static List<RegisteredUser> findAll() {
@@ -166,7 +165,7 @@ public class DataManager {
     }
 
     /**
-     * Aktualizuje uživatele
+     * Updates the user info in DB
      */
     @SuppressWarnings("unused")
     public static void update(RegisteredUser user) {
@@ -183,7 +182,7 @@ public class DataManager {
     }
 
     /**
-     * Smaže uživatele
+     * Deletes user from DB
      */
     @SuppressWarnings("unused")
     public static void delete(RegisteredUser user) {

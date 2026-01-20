@@ -9,8 +9,7 @@ import logic.enums.VisualTheme;
 import java.io.Serializable;
 
 /**
- * Settings - Uživatelská nastavení
- * Obsahuje preference pro téma, zvuk, jazyk, atd.
+ * User settings (data stored locally)
  */
 public class Settings implements Serializable {
 

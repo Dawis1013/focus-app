@@ -12,7 +12,7 @@ public enum VisualTheme {
 
     private final boolean isPremium;
 
-    private VisualTheme(boolean isPremium) {
+    VisualTheme(boolean isPremium) {
         this.isPremium = isPremium;
     }
 

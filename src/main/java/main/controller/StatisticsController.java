@@ -1,36 +1,24 @@
 package main.controller;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
-import javafx.stage.Stage;
 import logic.FocusMode;
 import logic.RegisteredUser;
-import logic.Statistics;
 import logic.Task;
 import logic.datahandling.AccountSession;
 
-import java.io.IOException;
-import java.net.URL;
-import java.util.Date;
-import java.util.Map;
 import java.util.Optional;
-import java.util.function.Consumer;
 
 public class StatisticsController {
     @FXML private StackedBarChart<String, Number> statsChart;

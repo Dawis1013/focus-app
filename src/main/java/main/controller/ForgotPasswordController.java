@@ -13,7 +13,7 @@ public class ForgotPasswordController {
 
     @FXML
     private void handleReset() {
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
 
         if (email.isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "Chyba", "Prosím zadejte email.");

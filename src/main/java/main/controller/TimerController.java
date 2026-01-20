@@ -68,8 +68,6 @@ public class TimerController {
         updateModeButtonStyles(timer.getCurrentModeProperty().get());
     }
 
-    // --- Button Handlers ---
-
     @FXML
     private void handlePlayPause() {
         if (timer.isRunning()) {
@@ -89,7 +87,6 @@ public class TimerController {
     @FXML
     private void handleShortBreak() {
         timer.setMode(TimerMode.SHORT_BREAK);
-        // Optional: Update button styles here to show which mode is active
     }
 
     @FXML
@@ -106,8 +103,6 @@ public class TimerController {
     public void handleTasksToggle(ActionEvent actionEvent) {
         // TODO: Expand/Collapse Task View
     }
-
-    // --- Helper Methods (Private) ---
 
     private void updateTimeDisplay(int totalSeconds) {
         int minutes = totalSeconds / 60;

@@ -9,9 +9,12 @@ import logic.enums.VisualTheme;
 import java.io.FileNotFoundException;
 import java.util.concurrent.*;
 
+/**
+ * Edits user's settings to persist on JSON
+ */
 public class SettingsEditor {
     private static final SettingsEditor INSTANCE = new SettingsEditor();
-    private static final long DEBOUNCE_MS = 500; // 500ms debounce pro ukládání
+    private static final long DEBOUNCE_MS = 500;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "settings-save-async");
@@ -66,25 +69,25 @@ public class SettingsEditor {
     }
 
     /**
-     * Asynchronní uložení s debounce (500ms) - pro UI prvky, aby neupadaly při rychlých změnách
+     * Async save with debounce
      */
     public void saveUserSettings(Settings settings) {
         if (settings == null || settings.getUserId() == null) return;
 
         Long userId = settings.getUserId();
 
-        // Zrušit předchozí pending save
+        // Cancels previous save
         ScheduledFuture<?> prev = pendingSaves.get(userId);
         if (prev != null && !prev.isDone()) {
             prev.cancel(false);
         }
 
-        // Naplánovat nový save s debounce
+        // Plan new save with debounce
         Runnable saveTask = () -> {
             try {
                 String filename = getFilenameForUser(userId);
                 DataManager.writeToJson(settings, filename);
-                System.out.println("[SettingsEditor] Asynchronně uložena nastavení pro userId=" + userId);
+                System.out.println("[SettingsEditor] Async save for userId=" + userId);
             } finally {
                 pendingSaves.remove(userId);
             }
@@ -95,14 +98,13 @@ public class SettingsEditor {
     }
 
     /**
-     * Synchronní (blokující) uložení - pro situace, kde potřebujeme zajistit ihned uložení
+     * Sync save to save immediately
      */
     public void saveUserSettingsSync(Settings settings) {
         if (settings == null || settings.getUserId() == null) return;
 
         Long userId = settings.getUserId();
 
-        // Zrušit pending async save
         ScheduledFuture<?> prev = pendingSaves.get(userId);
         if (prev != null && !prev.isDone()) {
             prev.cancel(false);
@@ -111,6 +113,6 @@ public class SettingsEditor {
         String filename = getFilenameForUser(userId);
         DataManager.writeToJson(settings, filename);
         pendingSaves.remove(userId);
-        System.out.println("[SettingsEditor] Synchronně uložena nastavení pro userId=" + userId);
+        System.out.println("[SettingsEditor] Sync save for userId=" + userId);
     }
 }

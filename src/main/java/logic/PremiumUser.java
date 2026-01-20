@@ -5,5 +5,4 @@ import jakarta.persistence.Entity;
 
 @Entity
 @DiscriminatorValue("PREMIUM")
-public class PremiumUser extends RegisteredUser {
-}
+public class PremiumUser extends RegisteredUser {}

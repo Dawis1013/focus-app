@@ -35,27 +35,27 @@ public class RegisterController {
         String confirmPassword = confirmPasswordField.getText();
 
         if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-            showError("Vyplňte prosím všechna pole");
+            showError("[RegisterController] Fill out all forms");
             return;
         }
 
         if (username.length() < 3) {
-            showError("Uživatelské jméno musí mít alespoň 3 znaky");
+            showError("[RegisterController] Username must have at least 3 chars");
             return;
         }
 
         if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$")) {
-            showError("Nesprávný formát e-mailu");
+            showError("[RegisterController] Incorrect e-mail format");
             return;
         }
 
         if (password.length() < 6) {
-            showError("Heslo musí mít alespoň 6 znaků");
+            showError("[RegisterController] Password must have at least 6 chars");
             return;
         }
 
         if (!password.equals(confirmPassword)) {
-            showError("Hesla se neshodují");
+            showError("[RegisterController] Passwords do not match");
             return;
         }
 
@@ -66,11 +66,10 @@ public class RegisterController {
                 Start.showLoginScreen();
             }
         } catch (ExceptionInInitializerError e) {
-            System.err.println("Chyba při připojení k databázi: " + e.getMessage());
+            System.err.println("[RegisterController] Error connecting to database: " + e.getMessage());
             e.printStackTrace();
-            System.out.println("VAROVÁNÍ: Nelze se připojit k databázi. Zkontrolujte připojení.");
         } catch (Exception e) {
-            System.out.println("Chyba při registrace: " + e.getMessage());
+            System.out.println("[RegisterController] Error registering user: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -80,7 +79,7 @@ public class RegisterController {
         try {
             Start.showLoginScreen();
         } catch (Exception e) {
-            System.out.println("Chyba při přechodu na přihlášení: " + e.getMessage());
+            System.out.println("[RegisterController] Error fetching login screen: " + e.getMessage());
             e.printStackTrace();
         }
     }

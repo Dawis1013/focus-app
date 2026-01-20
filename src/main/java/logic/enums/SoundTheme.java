@@ -10,7 +10,7 @@ public enum SoundTheme {
 
     private final boolean isPremium;
 
-    private SoundTheme(boolean isPremium) {
+    SoundTheme(boolean isPremium) {
         this.isPremium = isPremium;
     }
 

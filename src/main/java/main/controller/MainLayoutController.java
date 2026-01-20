@@ -54,10 +54,7 @@ public class MainLayoutController {
         }
         whiteEffect.setBrightness(1.0);
 
-        // Load timer view by default
         handleHomeClick();
-
-
     }
     
     @FXML
@@ -94,7 +91,7 @@ public class MainLayoutController {
 
         if (popupFocusModes != null && popupFocusModes.isShowing()) {
             popupFocusModes.hide();
-            popupFocusModes = null; // Clear reference
+            popupFocusModes = null;
             return;
         }
 
@@ -122,7 +119,6 @@ public class MainLayoutController {
             // Interaction
             item.setOnMouseClicked(e -> {
                 if (e.getButton() == MouseButton.PRIMARY) {
-                    // Left click: Select Mode
                     user.setCurrentFocusMode(mode);
                     updateModeIcon();
                     popupFocusModes.hide();
@@ -179,14 +175,7 @@ public class MainLayoutController {
                     .findFirst()
                     .orElse(null);
 
-            if (defaultMode != null) {
-                user.setCurrentFocusMode(defaultMode);
-            } else {
-                // Fallback if 'Domov' was somehow lost (shouldn't happen based on logic)
-                if (!user.getFocusModes().isEmpty()) {
-                    user.setCurrentFocusMode(user.getFocusModes().iterator().next());
-                }
-            }
+            user.setCurrentFocusMode(defaultMode);
         }
         updateModeIcon();
     }
@@ -197,7 +186,6 @@ public class MainLayoutController {
         dialog.setHeaderText("Vytvořit nový režim soustředění");
         dialog.setContentText("Název:");
 
-        // Apply styles if you have them, otherwise use default
         dialog.showAndWait().ifPresent(name -> {
             if (!name.trim().isEmpty()) {
                 FocusMode newMode = new FocusMode(name.trim());

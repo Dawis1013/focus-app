@@ -53,7 +53,6 @@ public class SettingsController {
 
         loadUserSettings();
 
-        // Nastavit výchozí viditelnost rozbalovacích sekcí
         if (appearanceContent != null) {
             appearanceContent.setVisible(false);
             appearanceContent.setManaged(false);
@@ -74,9 +73,7 @@ public class SettingsController {
     @FXML
     private void handleSync() {
         boolean isSyncEnabled = syncToggle.isSelected();
-        System.out.println("Synchronizace: " + (isSyncEnabled ? "povolena" : "zakázána"));
-        // Zde by se volala synchronizace na server, pokud je k dispozici
-        // Zatím se nechává jen lokální
+        System.out.println("Sync: " + (isSyncEnabled ? "povolena" : "zakázána"));
     }
 
     @FXML
@@ -137,48 +134,42 @@ public class SettingsController {
                 .orElse(null);
 
         if (settings == null) {
-            System.out.println("[SettingsController] Uživatel nebo settings nejsou dostupné");
+            System.out.println("[SettingsController] Err: User or settings not found");
             return;
         }
 
-        // Načíst aktuální hodnoty ze Settings objektu
         languageChoice.setValue(settings.getLanguage());
         themeChoice.setValue(settings.getVisualTheme());
         soundChoice.setValue(settings.getSoundTheme());
 
-        // Nastavit inicializační stav toggleu (zatím bez synchronizace)
         syncToggle.setSelected(true);
 
-        // Okamžitě aplikovat téma po inicializaci
         Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
 
-        // Nastavit posluchače pro uložení změn - volání setter metod které samy uloží
         soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null && !newV.equals(oldV)) {
                 settings.setSoundTheme(newV);
-                System.out.println("[SettingsController] Zvukový motiv změněn na: " + newV);
+                System.out.println("[SettingsController] SoundTheme changed to: " + newV);
             }
         });
 
         themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null && !newV.equals(oldV)) {
                 settings.setVisualTheme(newV);
-                // Aplikovat téma okamžitě pro lepší UX (bez čekání na asynchronní save)
                 Platform.runLater(() -> applyVisualTheme(newV));
-                System.out.println("[SettingsController] Vizuální téma změněno na: " + newV);
+                System.out.println("[SettingsController] VisualTheme changed to: " + newV);
             }
         });
 
         languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null && !newV.equals(oldV)) {
                 settings.setLanguage(newV);
-                System.out.println("[SettingsController] Jazyk změněn na: " + newV);
+                System.out.println("[SettingsController] Language changed to: " + newV);
             }
         });
 
         syncToggle.selectedProperty().addListener((obs, oldV, newV) -> {
-            System.out.println("[SettingsController] Synchronizace: " + (newV ? "povolena" : "zakázána"));
-            // Zde by se volala synchronizace na server
+            System.out.println("[SettingsController] Sync: " + (newV ? "povolena" : "zakázána"));
         });
     }
 
@@ -189,7 +180,7 @@ public class SettingsController {
         try {
             Start.showLoginScreen();
         } catch (Exception e) {
-            System.out.println("Chyba při odhlášení: " + e.getMessage());
+            System.out.println("[SettingsController] Error on logging out: " + e.getMessage());
         }
     }
 }

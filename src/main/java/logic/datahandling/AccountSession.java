@@ -1,6 +1,5 @@
 package logic.datahandling;
 
-import logic.RegisteredUser;
 import logic.User;
 
 import java.util.Optional;
@@ -15,6 +14,11 @@ public class AccountSession {
         AccountSession.currentUser = user;
     }
 
+    /**
+     * Gets the current user during runtime
+     * @param userType of User, RegisteredUser or PremiumUser
+     * @return user depending on type of user
+     */
     public static <T extends User> Optional<T> getCurrentUser(Class<T> userType) {
         if (userType.isInstance(currentUser)) {
             return Optional.of(userType.cast(currentUser));
