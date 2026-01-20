@@ -681,6 +681,15 @@
     -fx-text-fill: white;
 }
 
+.dark-mode .add-task-button {
+    -fx-text-fill: white;
+}
+
+.dark-mode .add-task-button:hover {
+    -fx-text-fill: #4a45a2;
+}
+
+
 .dark-mode .choice-box {
     -fx-background-color: #333333;
     -fx-border-color: #555555;

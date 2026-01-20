@@ -71,19 +71,7 @@
     </VBox>
    <Label styleClass="section-header-tasks" prefHeight="17.0" prefWidth="31.0" text="Úlohy" textAlignment="CENTER" />
 
-    <VBox spacing="8" styleClass="task-list">
-        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
-            <Label styleClass="task-text" text="Test" />
-            <Region HBox.hgrow="ALWAYS" />
-            <CheckBox styleClass="task-checkbox" />
-        </HBox>
-
-        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
-            <Label styleClass="task-text" text="Lol" HBox.hgrow="ALWAYS" />
-            <Region HBox.hgrow="ALWAYS" />
-            <CheckBox styleClass="task-checkbox" />
-        </HBox>
-
-        <ComboBox fx:id="priorityCombo" maxWidth="Infinity" promptText="Přidat úlohu..." styleClass="add-task-combo" />
+    <VBox fx:id="taskListContainer" spacing="8" styleClass="task-list">
+        <Button maxWidth="Infinity" onAction="#handleAddTask" styleClass="add-task-button" text="+ Přidat úlohu" />
     </VBox>
 </VBox>
