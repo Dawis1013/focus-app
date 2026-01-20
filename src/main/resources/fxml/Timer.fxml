@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" spacing="20" styleClass="timer-container" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.TimerController">
+<VBox alignment="TOP_CENTER" spacing="20" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.TimerController">
 
     <VBox alignment="CENTER" spacing="16" styleClass="timer-display">
         <VBox.margin>
@@ -53,7 +53,7 @@
 
             <Button fx:id="stopButton" onAction="#handleStop" styleClass="play-button">
                 <graphic>
-                    <StackPane styleClass="stop-icon">
+                    <StackPane>
                   <children>
                       <ImageView blendMode="OVERLAY" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                           <image>
@@ -71,17 +71,17 @@
     </VBox>
    <Label styleClass="section-header-tasks" prefHeight="17.0" prefWidth="31.0" text="Úlohy" textAlignment="CENTER" />
 
-    <VBox spacing="8" styleClass="task-list">
+    <VBox spacing="8">
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
-            <Label styleClass="task-text" text="Test" />
+            <Label text="Test" />
             <Region HBox.hgrow="ALWAYS" />
-            <CheckBox styleClass="task-checkbox" />
+            <CheckBox />
         </HBox>
 
         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="task-item">
-            <Label styleClass="task-text" text="Lol" HBox.hgrow="ALWAYS" />
+            <Label text="Lol" HBox.hgrow="ALWAYS" />
             <Region HBox.hgrow="ALWAYS" />
-            <CheckBox styleClass="task-checkbox" />
+            <CheckBox />
         </HBox>
 
         <ComboBox fx:id="priorityCombo" maxWidth="Infinity" promptText="Přidat úlohu..." styleClass="add-task-combo" />
