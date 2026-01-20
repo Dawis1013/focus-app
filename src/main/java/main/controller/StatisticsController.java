@@ -19,229 +19,178 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
+import logic.FocusMode;
+import logic.RegisteredUser;
 import logic.Statistics;
+import logic.Task;
+import logic.datahandling.AccountSession;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.Date;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 public class StatisticsController {
-
-    private Statistics statistics;
-
     @FXML private StackedBarChart<String, Number> statsChart;
     @FXML private Label periodLabel;
     @FXML private Label totalTimeLabel;
     @FXML private Label completedTasksLabel;
     @FXML private ImageView modeIconView;
+    @FXML private HBox filterBox;
 
-    // filterBox už nepotřebujeme jako proměnnou, pozici zjistíme z kliknutí
-    // @FXML private HBox filterBox;
+    private Popup popupFocusModes;
 
-    private Image iconWork;
-    private Image iconCoffee;
     private final ColorAdjust whiteEffect = new ColorAdjust();
 
-    private boolean isGraphWorkMode = true;
 
     @FXML
     public void initialize() {
-        statistics = new Statistics();
-
         statsChart.setLegendVisible(false);
         statsChart.setAnimated(false);
+
         whiteEffect.setBrightness(1.0);
 
-        try {
-            iconWork = new Image(getClass().getResourceAsStream("/icon/work.png"));
-            iconCoffee = new Image(getClass().getResourceAsStream("/icon/coffee.png"));
-
-            updateBottomIcon();
-            updateGraphUI();
-
-        } catch (Exception e) {
-            System.err.println("Chyba načítání ikon v StatisticsController.");
-        }
-
-        if (completedTasksLabel != null) {
-            completedTasksLabel.setText(String.valueOf(statistics.getCompletedTasks()));
-        }
-
-        if (totalTimeLabel != null) {
-            long totalSeconds = statistics.getTimeSpent();
-            long days = totalSeconds / (24 * 3600);
-            long hours = (totalSeconds % (24 * 3600)) / 3600;
-            long minutes = (totalSeconds % 3600) / 60;
-            long secs = totalSeconds % 60;
-            totalTimeLabel.setText(String.format("%dd %dh %dm %ds", days, hours, minutes, secs));
-        }
-
-        loadChartData();
-    }
-
-    private void updateBottomIcon() {
-        if (modeIconView == null || iconWork == null || iconCoffee == null) return;
-        // Defaultne zobrazujeme work ikonu
-        modeIconView.setImage(iconWork);
-    }
-
-    private void updateGraphUI() {
-        if (periodLabel != null) {
-            if (isGraphWorkMode) {
-                periodLabel.setText("Práce");
+        AccountSession.getCurrentUser(RegisteredUser.class).ifPresentOrElse(
+            user -> {
+            if (user.getCurrentFocusMode() != null) {
+                showModeStats(user.getCurrentFocusMode());
             } else {
-                periodLabel.setText("Doma");
+                showAllStats();
             }
-        }
+        }, this::showAllStats);
+
         loadChartData();
     }
 
-    private void loadChartData() {
-        statsChart.getData().clear();
+    @FXML
+    private void handleFilterClick(MouseEvent event) {
+        Optional<RegisteredUser> userOptional = AccountSession.getCurrentUser(RegisteredUser.class);
+        if (userOptional.isEmpty()) {
+            System.out.println("[StatisticsController] Err: User not registered.");
+            return;
+        }
+        RegisteredUser user = userOptional.get();
 
-        // dáta zo Statistics
-        Map<Date, Integer> data = statistics.getData();
-
-        XYChart.Series<String, Number> series1 = new XYChart.Series<>();
-        series1.setName("FocusTime");
-
-        if (data != null && !data.isEmpty()) {
-            String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-            for (String day : days) {
-                // placeholder kým sa dáta nenaplnia
-                series1.getData().add(new XYChart.Data<>(day, 0));
-            }
-        } else {
-            // Fallback na demo dáta ak nie sú k žiadne ine
-            series1.getData().addAll(
-                new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
-                new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
-                new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
-                new XYChart.Data<>("Sun", 1.5));
+        if (popupFocusModes != null && popupFocusModes.isShowing()) {
+            popupFocusModes.hide();
+            popupFocusModes = null;
+            return;
         }
 
-        statsChart.getData().add(series1);
-    }
+        popupFocusModes = new Popup();
+        popupFocusModes.setAutoHide(true);
+        popupFocusModes.setOnHiding(e -> popupFocusModes = null);
 
-    // ============================
-    //        POPUP MENU LOGIKA
-    // ============================
-
-    // --- KLIKNUTÍ NA FILTR (NAHOŘE) ---
-    @FXML
-    void handleFilterClick(MouseEvent event) {
-        Consumer<Boolean> onSelect = (selectedIsWork) -> {
-            this.isGraphWorkMode = selectedIsWork;
-            updateGraphUI();
-        };
-
-        Popup popup = createPopup(onSelect);
-
-        // ZMĚNA: Používáme přímo zdroj události (ten HBox, na který jste klikla)
-        Node source = (Node) event.getSource();
-
-        // Získáme přesné souřadnice prvku na obrazovce
-        Bounds bounds = source.localToScreen(source.getBoundsInLocal());
-
-        // bounds.getMinX() = Levý okraj textu/filtry
-        // bounds.getMaxY() = Spodní okraj textu/filtru
-        // Pokud se vám to zdá stále daleko, můžete zkusit odečíst pár pixelů od Y (např. -5)
-        popup.show(source, bounds.getMinX(), bounds.getMaxY());
-    }
-
-    // --- KLIKNUTÍ NA IKONU REŽIMU (DOLE) ---
-    @FXML
-    void handleCoffeeClick(MouseEvent event) {
-        Consumer<Boolean> onSelect = (selectedIsWork) -> {
-            PopupData.getInstance().setWorkMode(selectedIsWork);
-            updateBottomIcon();
-        };
-
-        Popup popup = createPopup(onSelect);
-
-        Node source = (Node) event.getSource();
-        Bounds bounds = source.localToScreen(source.getBoundsInLocal());
-        popup.show(source, bounds.getMinX() - 22, bounds.getMinY() - 128);
-    }
-
-    // --- TVORBA POPUPU ---
-    private Popup createPopup(Consumer<Boolean> onAction) {
-        Popup popup = new Popup();
-        popup.setAutoHide(true);
-
-        HBox workItem = createCustomMenuItem("Práce", iconWork);
-        workItem.getStyleClass().add("first-item");
-        workItem.setOnMouseClicked(e -> {
-            onAction.accept(true);
-            popup.hide();
-        });
-
-        Region separator = new Region();
-        separator.getStyleClass().add("mode-separator");
-
-        HBox homeItem = createCustomMenuItem("Doma", iconCoffee);
-        homeItem.getStyleClass().add("last-item");
-        homeItem.setOnMouseClicked(e -> {
-            onAction.accept(false);
-            popup.hide();
-        });
-
-        VBox popupContainer = new VBox(workItem, separator, homeItem);
+        VBox popupContainer = new VBox();
         popupContainer.getStyleClass().add("mode-popup-container");
 
         try {
             popupContainer.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
         } catch (Exception ignored) {}
 
-        popup.getContent().add(popupContainer);
-        return popup;
+        HBox allItem = createCustomMenuItem("Vše");
+        allItem.getStyleClass().add("first-item");
+        if ("Vše".equals(periodLabel.getText())) {
+            allItem.getStyleClass().add("mode-menu-item-active");
+        }
+
+        allItem.setOnMouseClicked(e -> {
+            showAllStats();
+            popupFocusModes.hide();
+        });
+        popupContainer.getChildren().add(allItem);
+
+        int index = 0;
+        int size = user.getFocusModes().size();
+
+        for (FocusMode mode : user.getFocusModes()) {
+            HBox item = createCustomMenuItem(mode.getName());
+
+            if (index == size - 1) item.getStyleClass().add("last-item");
+
+            if (mode.getName().equals(periodLabel.getText())) {
+                item.getStyleClass().add("mode-menu-item-active");
+            }
+
+            item.setOnMouseClicked(e -> {
+                showModeStats(mode);
+                popupFocusModes.hide();
+            });
+            popupContainer.getChildren().add(item);
+            index++;
+        }
+
+        popupFocusModes.getContent().add(popupContainer);
+
+        // Calculate position relative to the filterBox
+        Node source = (Node) event.getSource();
+        Bounds bounds = source.localToScreen(source.getBoundsInLocal());
+        double yOffset = 10 + (popupContainer.getChildren().size() * 45);
+        popupFocusModes.show(source, bounds.getMinX(), bounds.getMinY() - yOffset);
     }
 
-    private HBox createCustomMenuItem(String text, Image iconImage) {
-        ImageView icon = new ImageView(iconImage);
-        icon.setFitWidth(24);
-        icon.setFitHeight(24);
-        icon.setEffect(whiteEffect);
+    private void showAllStats() {
+        Optional<RegisteredUser> userOpt = AccountSession.getCurrentUser(RegisteredUser.class);
+        if (userOpt.isEmpty()) return;
+        RegisteredUser user = userOpt.get();
 
+        int totalSeconds = 0;
+        int totalCompleted = 0;
+
+        for (FocusMode mode : user.getFocusModes()) {
+            totalSeconds += mode.getTimeSpent();
+            totalCompleted += (int) mode.getTasks().stream().filter(Task::isCompleted).count();
+        }
+
+        updateStatsUI("Vše", totalSeconds, totalCompleted);
+    }
+
+    private void showModeStats(FocusMode mode) {
+        int seconds = mode.getTimeSpent();
+        int completed = (int) mode.getTasks().stream().filter(Task::isCompleted).count();
+        updateStatsUI(mode.getName(), seconds, completed);
+    }
+
+    private void updateStatsUI(String title, long totalSeconds, int completedTasks) {
+        if (periodLabel != null) periodLabel.setText(title);
+        if (completedTasksLabel != null) completedTasksLabel.setText(String.valueOf(completedTasks));
+        if (totalTimeLabel != null) totalTimeLabel.setText(formatTime(totalSeconds));
+    }
+
+    private HBox createCustomMenuItem(String text) {
         Label label = new Label(text);
         label.getStyleClass().add("mode-menu-label");
 
-        HBox item = new HBox(icon, label);
+        HBox item = new HBox(label);
         item.getStyleClass().add("mode-menu-item");
         item.setAlignment(Pos.CENTER_LEFT);
         return item;
     }
 
-    // ============================
-    //        NAVIGACE
-    // ============================
+    private String formatTime(long totalSeconds) {
+        long days = totalSeconds / (24 * 3600);
+        long hours = (totalSeconds % (24 * 3600)) / 3600;
+        long minutes = (totalSeconds % 3600) / 60;
+        long secs = totalSeconds % 60;
+        return String.format("%dd %dh %dm %ds", days, hours, minutes, secs);
+    }
 
-    @FXML
-    void handleHomeClick(MouseEvent event) { navigate(event, "/fxml/MainLayout.fxml"); }
-    @FXML
-    void handleStatsClick(MouseEvent event) { navigate(event, "/fxml/Statistics.fxml"); }
-    @FXML
-    void handleSettingsClick(MouseEvent event) { navigate(event, "/fxml/Settings.fxml"); }
+    private void loadChartData() {
+        if (statsChart == null) return;
+        statsChart.getData().clear();
 
-    private void navigate(MouseEvent event, String fxmlPath) {
-        try {
-            URL resource = getClass().getResource(fxmlPath);
-            if (resource == null) resource = getClass().getResource(fxmlPath.replace("/fxml/", "/"));
-            if (resource == null) return;
+        XYChart.Series<String, Number> series1 = new XYChart.Series<>();
+        series1.setName("FocusTime");
 
-            FXMLLoader loader = new FXMLLoader(resource);
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setWidth(430);
-            stage.setHeight(900);
-            stage.setResizable(false);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // Fallback demo data
+        series1.getData().addAll(
+                new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
+                new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
+                new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
+                new XYChart.Data<>("Sun", 1.5));
+
+        statsChart.getData().add(series1);
     }
 }

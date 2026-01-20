@@ -37,6 +37,7 @@ public class MainLayoutController {
     @FXML private StackPane settingsIndicator;
     @FXML private ImageView modeIconView;
 
+    private Popup popupFocusModes;
     private static final String DEFAULT_FOCUS_MODE = "Domov";
     private Image iconWork;
     private Image iconCoffee;
@@ -91,8 +92,15 @@ public class MainLayoutController {
         }
         RegisteredUser user = userOptional.get();
 
-        Popup popup = new Popup();
-        popup.setAutoHide(true);
+        if (popupFocusModes != null && popupFocusModes.isShowing()) {
+            popupFocusModes.hide();
+            popupFocusModes = null; // Clear reference
+            return;
+        }
+
+        popupFocusModes = new Popup();
+        popupFocusModes.setAutoHide(true);
+        popupFocusModes.setOnHiding(e -> popupFocusModes = null);
 
         VBox popupContainer = new VBox();
         popupContainer.getStyleClass().add("mode-popup-container");
@@ -117,7 +125,7 @@ public class MainLayoutController {
                     // Left click: Select Mode
                     user.setCurrentFocusMode(mode);
                     updateModeIcon();
-                    popup.hide();
+                    popupFocusModes.hide();
                 } else if (e.getButton() == MouseButton.SECONDARY) {
                     if (isDefault) {
                         System.out.println("[MainLayoutController] Err: Cannot delete default FocusMode");
@@ -128,7 +136,7 @@ public class MainLayoutController {
                     MenuItem deleteItem = new MenuItem("Smazat: " + mode.getName());
                     deleteItem.setOnAction(ev -> {
                         handleDeleteMode(user, mode);
-                        popup.hide();
+                        popupFocusModes.hide();
                     });
                     cm.getItems().add(deleteItem);
                     cm.show(item, e.getScreenX(), e.getScreenY());
@@ -145,7 +153,7 @@ public class MainLayoutController {
             HBox addItem = createCustomMenuItem("Nové...", iconCoffee);
             addItem.getStyleClass().add("last-item");
             addItem.setOnMouseClicked(e -> {
-                popup.hide();
+                popupFocusModes.hide();
                 showAddModeDialog(user);
             });
             popupContainer.getChildren().add(addItem);
@@ -155,12 +163,12 @@ public class MainLayoutController {
             popupContainer.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
         } catch (Exception ignored) {}
 
-        popup.getContent().add(popupContainer);
+        popupFocusModes.getContent().add(popupContainer);
 
         Node source = (Node) event.getSource();
         Bounds bounds = source.localToScreen(source.getBoundsInLocal());
         // Adjust Y based on item count to keep it above the button, or fixed offset
-        popup.show(source, bounds.getMinX() - 22, bounds.getMinY() - (35 + (popupContainer.getChildren().size() * 40)));
+        popupFocusModes.show(source, bounds.getMinX() - 22, bounds.getMinY() - (35 + (popupContainer.getChildren().size() * 40)));
     }
 
     private void handleDeleteMode(RegisteredUser user, FocusMode mode) {

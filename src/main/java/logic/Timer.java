@@ -85,9 +85,11 @@ public class Timer {
 
 	private void saveTimeSpent() {
 		AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
-			user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
-			totalSecondsElapsed = 0;
-		});
+            if (currentMode.get().equals(TimerMode.POMODORO)) {
+                user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
+                totalSecondsElapsed = 0;
+            }
+        });
 	}
 
 	public IntegerProperty getSecondsRemainingProperty() {
