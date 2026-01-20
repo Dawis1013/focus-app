@@ -57,7 +57,7 @@
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="volumeValueLabel" styleClass="setting-value" text="100%" />
             </HBox>
-            <Slider fx:id="volumeSlider" max="100" min="0" value="100" styleClass="custom-slider"/>
+            <Slider fx:id="volumeSlider" max="100" min="0" value="100"/>
         </VBox>
     </VBox>
 
@@ -69,9 +69,9 @@
         </HBox>
 
         <VBox spacing="5" style="-fx-padding: 10 0 15 0;">
-            <Label styleClass="premium-feature" text="♫  Možnost změny zvuku" />
+            <Label styleClass="premium-feature" text="🎵  Možnost změny zvuku" />
             <Label styleClass="premium-feature" text="🎨  Přizpůsobit design" />
-            <Label styleClass="premium-feature" text="⊘  Používání bez reklam" />
+            <Label styleClass="premium-feature" text="❌  Používání bez reklam" />
         </VBox>
 
         <Button maxWidth="Infinity" styleClass="premium-button" text="Předplatit Premium" />
@@ -80,7 +80,7 @@
     <!-- Account Section -->
     <VBox styleClass="settings-card">
         <HBox fx:id="accountHeader" alignment="CENTER_LEFT" onMouseClicked="#handleToggleAccount" styleClass="settings-header-box">
-            <Label styleClass="settings-section-title" text="Účet" />
+            <Label text="Účet" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="accountChevron" styleClass="chevron" text="˄" />
         </HBox>

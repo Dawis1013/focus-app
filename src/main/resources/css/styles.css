@@ -1,12 +1,34 @@
+/* --- PROMĚNNÉ --- */
+.root {
+    /* Barvy */
+    -fx-primary-purple: #4d55cc;
+    -fx-primary-hover: #3e47b8;
+    -fx-secondary-purple: #7a73d1;
+    -fx-light-purple: #b5a8d5;
+    -fx-dark-purple: #2c2c2c;
+    -fx-premium-purple: #7a72e0;
+    -fx-accent-purple: #6750a4;
+
+    -fx-bg-white: #ffffff;
+    -fx-bg-light: #f5f5f5;
+    -fx-bg-gray: #e0e0e0;
+
+    -fx-text-main: #1e1e1e;
+    -fx-text-secondary: #49454f;
+    -fx-text-white: #ffffff;
+
+    -fx-font-family: "Inter", "System", sans-serif;
+}
+
 /* Hlavní (root) styly */
 .root {
-    -fx-background-color: #ffffff;
-    -fx-font-family: "Inter", "System", sans-serif;
+    -fx-background-color: -fx-bg-white;
+    -fx-font-family: -fx-font-family;
 }
 
 /* --- STYLY ZÁHLAVÍ --- */
 .header {
-    -fx-background-color: linear-gradient(to right, #7a73d1, #b5a8d5);
+    -fx-background-color: linear-gradient(to right, -fx-secondary-purple, -fx-light-purple);
     -fx-background-radius: 15px;
     -fx-padding: 0 20 0 0;
     -fx-alignment: CENTER_LEFT;
@@ -14,11 +36,10 @@
     -fx-min-height: 60px;
 }
 
-/* Bílý kruh pro logo */
 .header-logo-container {
     -fx-background-color: white;
     -fx-background-radius: 50%;
-    -fx-border-color: #7a73d1;
+    -fx-border-color: -fx-secondary-purple;
     -fx-border-width: 4px;
     -fx-border-radius: 50%;
     -fx-min-width: 80px;
@@ -34,19 +55,20 @@
 .header-title {
     -fx-font-size: 32px;
     -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -fx-text-white;
     -fx-padding: 0 0 0 15;
 }
 
-/* --- TLAČÍTKA LOGINU --- */
+/* --- TLAČÍTKA --- */
 .primary-button,
 .secondary-button,
-.tertiary-button {
-    -fx-background-color: #4d55cc;
+.tertiary-button,
+.purple-button {
+    -fx-background-color: -fx-primary-purple;
     -fx-text-fill: #f5f5f5;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-border-color: #2c2c2c;
+    -fx-border-color: -fx-dark-purple;
     -fx-border-width: 1px;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
@@ -57,13 +79,24 @@
     -fx-max-width: 1000;
 }
 
-.primary-button:hover,
-.secondary-button:hover,
-.tertiary-button:hover {
-    -fx-background-color: #3e47b8;
+.purple-button {
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 20px;
+    -fx-min-height: unset;
+    -fx-border-width: 0;
 }
 
-/* --- STYLY ČASOVAČE --- */
+.primary-button:hover,
+.secondary-button:hover,
+.tertiary-button:hover,
+.purple-button:hover {
+    -fx-background-color: -fx-primary-hover;
+}
+
+/* --- ČASOVAČ --- */
 .timer-display {
     -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
     -fx-background-radius: 20px;
@@ -77,7 +110,7 @@
 }
 
 .timer-label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -fx-text-white;
     -fx-font-size: 80px;
     -fx-font-weight: bold;
     -fx-background-color: transparent;
@@ -87,7 +120,7 @@
 
 .session-type-button {
     -fx-background-color: rgba(255, 255, 255, 0.2);
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -fx-text-white;
     -fx-font-size: 14px;
     -fx-background-radius: 5px;
     -fx-padding: 8px 16px;
@@ -95,18 +128,14 @@
 }
 
 .session-type-button:active-mode {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #7a73d1;
-    -fx-font-size: 14px;
+    -fx-background-color: -fx-text-white;
+    -fx-text-fill: -fx-secondary-purple;
     -fx-font-weight: bold;
-    -fx-background-radius: 5px;
-    -fx-padding: 8px 16px;
-    -fx-cursor: hand;
 }
 
 .play-button {
     -fx-background-color: transparent;
-    -fx-border-color: #ffffff;
+    -fx-border-color: -fx-text-white;
     -fx-border-width: 3px;
     -fx-border-radius: 50%;
     -fx-min-width: 60px;
@@ -114,18 +143,28 @@
     -fx-cursor: hand;
 }
 
-/* --- OSTATNÍ PRVKY --- */
-.input-label { -fx-font-size: 24px; -fx-text-fill: #1e1e1e; }
-.input-field {
-    -fx-background-color: #ffffff;
+/* --- ÚKOLY --- */
+.input-label { -fx-font-size: 24px; -fx-text-fill: -fx-text-main; }
+.input-field, .outlined-input {
+    -fx-background-color: -fx-bg-white;
     -fx-border-color: #d9d9d9;
     -fx-border-radius: 10px;
     -fx-padding: 12px;
     -fx-font-size: 16px;
 }
+.outlined-input {
+    -fx-border-radius: 6px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+}
+.outlined-input:focused {
+    -fx-border-color: -fx-primary-purple;
+    -fx-effect: dropshadow(three-pass-box, rgba(77, 85, 204, 0.2), 5, 0, 0, 0);
+}
 
 .section-header {
-    -fx-background-color: #4d55cc;
+    -fx-background-color: -fx-primary-purple;
     -fx-text-fill: white;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -154,15 +193,15 @@
 
 
 .task-item {
-    -fx-background-color: #8c86d6;
+    -fx-background-color: -fx-secondary-purple;
     -fx-background-radius: 5px;
     -fx-padding: 12px;
 }
 .task-label { -fx-text-fill: white; -fx-font-size: 16px; }
 
-/* Patička */
+/* --- NAVIGATION BAR --- */
 .navbar {
-    -fx-background-color: linear-gradient(to bottom right, #b5a8d5 0%, #7a73d1 100%);
+    -fx-background-color: linear-gradient(to bottom right, -fx-light-purple 0%, -fx-secondary-purple 100%);
     -fx-background-radius: 10px 10px 0px 0px;
 }
 
@@ -172,20 +211,18 @@
     -fx-cursor: hand;
 }
 
-/* Indicator shown (white line above icon) */
 .nav-indicator {
     -fx-background-color: white;
     -fx-background-radius: 2px;
 }
 
-/* Indicator hidden (transparent line) */
 .nav-indicator-hidden {
     -fx-background-color: transparent;
 }
 
-/* --- INPUT PRO PŘIDÁNÍ ÚLOHY --- */
+/* --- ADD TASK INPUT --- */
 .add-task-combo {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -fx-bg-white;
     -fx-border-color: #d9d9d9;
     -fx-border-width: 1px;
     -fx-border-radius: 5px;
@@ -212,18 +249,15 @@
 }
 
 .add-task-button:hover {
-    -fx-text-fill: #4d55cc;
+    -fx-text-fill: -fx-primary-purple;
 }
 
-/* --- STYLY PRO SCROLLPANE --- */
+/* --- SCROLLPANE --- */
 .task-scroll-pane {
     -fx-background-color: transparent;
-    -fx-background-insets: 0;
     -fx-padding: 0;
 }
-.task-scroll-pane > .viewport {
-    -fx-background-color: transparent;
-}
+.task-scroll-pane > .viewport { -fx-background-color: transparent; }
 .task-scroll-pane .scroll-bar:vertical {
     -fx-background-color: transparent;
     -fx-pref-width: 8px;
@@ -233,11 +267,11 @@
     -fx-background-radius: 4px;
 }
 .task-scroll-pane .scroll-bar:vertical .thumb {
-    -fx-background-color: #b5a8d5;
+    -fx-background-color: -fx-light-purple;
     -fx-background-radius: 4px;
 }
 .task-scroll-pane .scroll-bar:vertical .thumb:hover {
-    -fx-background-color: #7a73d1;
+    -fx-background-color: -fx-secondary-purple;
 }
 .task-scroll-pane .scroll-bar .increment-button,
 .task-scroll-pane .scroll-bar .decrement-button {
@@ -245,45 +279,38 @@
     -fx-pref-height: 0;
 }
 
-/* --- STYLY PRO DIALOGOVÉ OKNO (ALERT) --- */
+/* --- DIALOGS --- */
 .my-dialog {
-    -fx-background-color: #ffffff;
-    -fx-font-family: "Inter", "System", sans-serif;
+    -fx-background-color: -fx-bg-white;
 }
 .my-dialog > .content {
-    -fx-background-color: #ffffff;
-    -fx-text-fill: #1e1e1e;
+    -fx-background-color: -fx-bg-white;
+    -fx-text-fill: -fx-text-main;
     -fx-font-size: 16px;
     -fx-padding: 20px;
 }
 .my-dialog > .header-panel {
-    -fx-background-color: linear-gradient(to bottom right, #7a73d1 0%, #b5a8d5 100%);
+    -fx-background-color: linear-gradient(to bottom right, -fx-secondary-purple 0%, -fx-light-purple 100%);
     -fx-padding: 15px;
 }
 .my-dialog > .header-panel .label {
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: -fx-text-white;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
 .my-dialog .button {
-    -fx-background-color: #4d55cc;
+    -fx-background-color: -fx-primary-purple;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-background-radius: 8px;
     -fx-cursor: hand;
     -fx-padding: 8 20 8 20;
 }
-.my-dialog .button:hover {
-    -fx-background-color: #3e47b8;
-}
-.my-dialog > .button-bar {
-    -fx-background-color: #f5f5f5;
-    -fx-padding: 10px;
-}
+.my-dialog .button:hover { -fx-background-color: -fx-primary-hover; }
 
-/* --- STYLY PRO ZAPOMENUTÉ HESLO --- */
+/* --- FORGOT PASSWORD --- */
 .forgot-password-card {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -fx-bg-white;
     -fx-border-color: #e0e0e0;
     -fx-border-width: 1px;
     -fx-border-radius: 8px;
@@ -292,25 +319,9 @@
 }
 
 .forgot-label {
-    -fx-text-fill: #1e1e1e;
+    -fx-text-fill: -fx-text-main;
     -fx-font-size: 15px;
     -fx-font-weight: normal;
-}
-
-.outlined-input {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #d0d0d0;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 10px;
-    -fx-font-size: 14px;
-    -fx-text-fill: #333333;
-}
-
-.outlined-input:focused {
-    -fx-border-color: #4d55cc;
-    -fx-effect: dropshadow(three-pass-box, rgba(77, 85, 204, 0.2), 5, 0, 0, 0);
 }
 
 .text-button-black {
@@ -320,270 +331,67 @@
     -fx-cursor: hand;
     -fx-padding: 8px 15px;
 }
-.text-button-black:hover {
-    -fx-text-fill: #000000;
-}
+.text-button-black:hover { -fx-text-fill: #000000; }
 
-.purple-button {
-    -fx-background-color: #4d55cc;
-    -fx-text-fill: white;
-    -fx-font-size: 15px;
-    -fx-font-weight: 600;
-    -fx-background-radius: 6px;
-    -fx-padding: 8px 20px;
-    -fx-cursor: hand;
-}
-.purple-button:hover {
-    -fx-background-color: #3e47b8;
-}
-
-/* --- NOVÉ STYLY PRO MENU REŽIMŮ (Popup) --- */
-
-/* Hlavní kontejner - Tmavý fialový gradient */
+/* --- MODE MENU POPUP --- */
 .mode-popup-container {
     -fx-background-color: linear-gradient(to bottom, #3E3973 0%, #5d56a6 100%);
     -fx-background-radius: 12px;
-    -fx-border-radius: 12px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 0, 5);
-    -fx-padding: 0;
     -fx-min-width: 170px;
 }
 
-/* Položka v menu */
 .mode-menu-item {
     -fx-padding: 12px 18px;
     -fx-alignment: CENTER_LEFT;
     -fx-spacing: 15px;
     -fx-cursor: hand;
     -fx-background-color: transparent;
-    -fx-transition: -fx-background-color 0.2s;
 }
 
 .mode-menu-item-active {
-    -fx-border-color: transparent transparent transparent #4CAF50; /* Green left border */
+    -fx-border-color: transparent transparent transparent #4CAF50;
     -fx-border-width: 0 0 0 4px;
-    -fx-padding: 12px 18px 12px 14px; /* Adjust padding to account for border */
+    -fx-padding: 12px 18px 12px 14px;
 }
 
-/* Text položky (BÍLÝ) */
 .mode-menu-label {
     -fx-text-fill: white;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-font-family: "Inter", "System", sans-serif;
 }
 
-/* Oddělovací čára - tenká bílá linka */
 .mode-separator {
     -fx-background-color: rgba(255,255,255,0.3);
     -fx-min-height: 1px;
     -fx-max-height: 1px;
-    -fx-margin: 0;
 }
 
-/* Hover efekty pro zaoblení */
 .mode-menu-item:hover {
     -fx-background-color: rgba(255,255,255,0.15);
 }
 
-.mode-menu-item.first-item:hover {
-    -fx-background-color: rgba(255,255,255,0.15);
-    -fx-background-radius: 12px 12px 0 0;
-}
-
-.mode-menu-item.last-item:hover {
-    -fx-background-color: rgba(255,255,255,0.15);
-    -fx-background-radius: 0 0 12px 12px;
-}
-
-
-/* ========================================= */
-/* === NOVÉ STYLY PRO STATISTIKY (Obrazovka 2) === */
-/* ========================================= */
-
-/* Karta s grafem - fialový gradient */
-.stats-card {
-    -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
-    -fx-background-radius: 20px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 15, 0, 0, 5);
-}
-
-/* ComboBox filtru (Vše) */
-.stats-filter-combo {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-font-weight: bold;
-    -fx-font-size: 16px;
-    -fx-cursor: hand;
-}
-/* Text uvnitř combo boxu */
-.stats-filter-combo .list-cell,
-.stats-filter-combo .list-cell:selected {
-    -fx-text-fill: #333333; /* Tmavý text pro lepší čitelnost na světlém pozadí */
-    -fx-background-color: transparent;
-    -fx-alignment: CENTER_RIGHT;
-    -fx-padding: 0 10 0 0;
-}
-/* Šipka combo boxu */
-.stats-filter-combo .arrow, .stats-filter-combo .arrow-button {
-    -fx-background-color: #333333;
-}
-
-
-/* Souhrnné karty (Čas, Úkoly) */
-.summary-card {
-    /* Jednolitá fialová barva podobná tlačítkům */
-    -fx-background-color: #5c54a4;
-    -fx-background-radius: 15px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 10, 0, 0, 2);
-}
-
-/* Malý nadpis v souhrnné kartě */
-.summary-label-small {
-    -fx-text-fill: #e0e0e0; /* Jemně šedobílá */
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-/* Velká hodnota v souhrnné kartě */
-.summary-label-large {
-    -fx-text-fill: #ffffff; /* Čistě bílá */
-    -fx-font-size: 28px;
-    -fx-font-weight: 800; /* Extra tučné */
-}
-
-/* ========================================= */
-/* === STYLOVÁNÍ GRAFU (StackedBarChart) === */
-/* ========================================= */
-
-/* Skrytí pozadí grafu a legendy */
-.chart {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
-.chart-plot-background {
-    -fx-background-color: transparent;
-}
-.chart-content {
-    -fx-padding: 0; /* Aby graf využil celou šířku karty */
-}
-
-/* Skrytí mřížky a nulové čáry */
-.chart-vertical-grid-lines, .chart-horizontal-grid-lines, .chart-vertical-zero-line, .chart-horizontal-zero-line {
-    -fx-stroke: transparent;
-}
-
-/* Stylování osy X (Dny v týdnu) */
-.axis {
-    -fx-tick-label-fill: rgba(255, 255, 255, 0.7); /* Poloprůhledná bílá */
-    -fx-font-size: 12px;
-    -fx-font-family: "Inter", "System", sans-serif;
-    -fx-tick-length: 5;
-    -fx-border-color: transparent; /* Skrytí čáry osy */
-}
-/* Skrytí samotných čárek na ose */
-.axis-tick-mark {
-    -fx-stroke: transparent;
-}
-
-/* === BARVY SLOUPCŮ === */
-.default-color0.chart-bar {
-    -fx-background-color: #1a2a6c;
-    -fx-background-radius: 4px; /* Jemné zaoblení */
-}
-.default-color1.chart-bar {
-    -fx-background-color: #2a4896;
-    -fx-background-radius: 4px;
-}
-.default-color2.chart-bar {
-    -fx-background-color: #4facfe;
-    -fx-background-radius: 4px 4px 0 0; /* Zaoblení jen nahoře */
-}
-
-/* Efekt při najetí myší na sloupec (volitelné) */
-.chart-bar:hover {
-    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.3), 10, 0, 0, 0);
-    -fx-cursor: hand;
-}
-
-/* Karta Statistik - stejný styl jako Timer Card */
-.stats-card {
-    -fx-background-color: linear-gradient(to bottom right, #6a65c2 0%, #46427d 100%);
-    -fx-background-radius: 20px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 15, 0, 0, 5);
-}
-
-/* Texty uvnitř karty */
-.stats-period-label {
-    -fx-text-fill: white; /* Bílý text na fialovém pozadí */
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-}
-
-.total-time-label {
-    -fx-text-fill: white; /* Bílý text */
-    -fx-font-size: 32px;
-    -fx-font-weight: 800;
-}
-
-.summary-label-small {
-    -fx-text-fill: rgba(255, 255, 255, 0.7); /* Jemně šedá */
-    -fx-font-size: 14px;
-}
-
-/* Graf */
-.chart-container {
-    -fx-background-color: transparent; /* Průhledné, protože karta už je fialová */
-}
-/* ========================================= */
-/* === NOVÉ STYLY PRO STATISTIKY (Screen 2) === */
-/* ========================================= */
-
-/* 1. HLAVNÍ KARTA S GRAFEM (Velký kontejner) */
+/* --- STATISTICS --- */
 .chart-card-container {
-    /* Tmavě fialový gradient pozadí */
     -fx-background-color: linear-gradient(to bottom, #726bce 0%, #464094 100%);
     -fx-background-radius: 20px;
-
-    /* Odsazení a stín */
     -fx-padding: 15 10 0 10;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 8);
 }
 
-/* 2. TEXTY A FILTRY */
-.stats-period-label {
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
+.period-label {
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
+    -fx-text-fill: #333333;
 }
 
-/* ComboBox "Vše" */
-.stats-filter-combo {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-}
-.stats-filter-combo .list-cell {
-    -fx-text-fill: #333;
-    -fx-font-weight: bold;
-    -fx-font-size: 14px;
-    -fx-alignment: CENTER_RIGHT;
-}
-.stats-filter-combo .arrow-button {
-    -fx-background-color: transparent;
-}
-.stats-filter-combo .arrow {
-    -fx-background-color: #333;
-    -fx-padding: 3px;
-}
-
-/* 3. MENŠÍ KARTY (Čas, Úkoly) */
 .stat-card {
     -fx-background-radius: 15px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 5, 0, 0, 3);
 }
 
 .stat-card-header {
-    -fx-background-color: #5554b5; /* Tmavší lišta */
+    -fx-background-color: #5554b5;
     -fx-background-radius: 15 15 0 0;
     -fx-padding: 10;
     -fx-alignment: center;
@@ -595,101 +403,10 @@
 }
 
 .stat-card-body {
-    -fx-background-color: #7d7cc9; /* Světlejší tělo */
+    -fx-background-color: #7d7cc9;
     -fx-background-radius: 0 0 15 15;
-    -fx-padding: 20;
-    -fx-alignment: center;
-}
-
-.stat-value-text {
-    -fx-text-fill: white;
-    -fx-font-size: 28px;
-    -fx-font-weight: 800; /* Extra tučné */
-}
-
-/* ========================================= */
-/* === STYLOVÁNÍ GRAFU (BarChart) === */
-/* ========================================= */
-
-/* Základ: vše průhledné, aby bylo vidět pozadí karty */
-.chart, .chart-content, .chart-plot-background {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
-
-/* Skrytí mřížky a nulové čáry */
-.chart-vertical-grid-lines, .chart-horizontal-grid-lines,
-.chart-vertical-zero-line, .chart-horizontal-zero-line {
-    -fx-stroke: transparent;
-}
-
-/* === SLOUPCE (BARY) S GRADIENTEM === */
-.default-color0.chart-bar {
-    -fx-background-color: linear-gradient(to top, #1c2566 0%, #222d85 45%, #66d1e3 45%, #8ae6f2 100%);
-    -fx-background-radius: 8px; /* Jemné zaoblení */
-}
-
-/* Hover efekt */
-.default-color0.chart-bar:hover {
-    -fx-background-color: #8ae6f2;
-    -fx-effect: dropshadow(gaussian, rgba(138, 230, 242, 0.6), 10, 0, 0, 0);
-    -fx-cursor: hand;
-}
-
-/* === OSY === */
-.axis {
-    -fx-border-color: transparent;
-    -fx-tick-label-gap: 5;
-}
-.axis-label {
-    -fx-text-fill: transparent; /* Skrytí popisku osy */
-}
-.axis-tick-mark {
-    -fx-stroke: transparent;
-}
-
-/* Barva textu dnů (Po, Út...) - Světle fialová, aby byla čitelná na tmavém pozadí */
-.axis-tick-label {
-    -fx-text-fill: #b9b6e8;
-    -fx-font-size: 12px;
-    -fx-font-family: "Arial", sans-serif;
-    -fx-font-weight: bold;
-}
-/* ========================================= */
-/* === STATISTIKY – SVĚTLÝ STYL (SCREENSHOT) */
-/* ========================================= */
-
-/* Kontejner grafu – světlá karta */
-.chart-card-container {
-    -fx-background-color: #f9f9f9;
-    -fx-background-radius: 12px;
-    -fx-padding: 20;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0.2, 0, 2);
-}
-
-/* Filtr "Vše" */
-.period-label {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #333333;
-}
-
-/* Karty se statistikami (čas, úkoly) */
-.stat-card {
-    -fx-background-color: #f9f9f9;
-    -fx-background-radius: 12px;
-    -fx-padding: 10 15;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0.2, 0, 2);
-}
-
-.stat-card-header .label {
-    -fx-text-fill: #666666;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-.stat-card-body {
     -fx-padding: 15;
+    -fx-alignment: center;
 }
 
 .stat-value-text {
@@ -698,10 +415,7 @@
     -fx-font-weight: bold;
 }
 
-/* ========================================= */
-/* === BAR CHART – SVĚTLÝ, ČISTÝ STYL ====== */
-/* ========================================= */
-
+/* --- CHART --- */
 .chart, .chart-content, .chart-plot-background {
     -fx-background-color: transparent;
 }
@@ -713,114 +427,42 @@
     -fx-stroke: transparent;
 }
 
-/* Osa X – dny */
 .axis-tick-label {
-    -fx-text-fill: #666666;
+    -fx-text-fill: #b9b6e8;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
 
-/* Sloupce – jednoduchá modrá */
 .default-color0.chart-bar {
-    -fx-background-color: #4a90e2;
-    -fx-background-radius: 6px;
+    -fx-background-color: linear-gradient(to top, #66d1e3 50%, #8ae6f2 100%);
+    -fx-background-radius: 8px;
 }
 
 .default-color0.chart-bar:hover {
-    -fx-background-color: #6ab0ff;
+    -fx-background-color: #8ae6f2;
+    -fx-effect: dropshadow(gaussian, rgba(138, 230, 242, 0.6), 10, 0, 0, 0);
     -fx-cursor: hand;
 }
 
-/* Base Settings Container */
+.axis {
+    -fx-border-color: transparent;
+    -fx-tick-label-gap: 5;
+}
+
+.axis-tick-mark {
+    -fx-stroke: transparent;
+}
+
+/* --- SETTINGS --- */
 .settings-container {
-    -fx-background-color: #ffffff;
-}
-
-/* Card Styling (Sections) */
-.settings-card {
-    -fx-background-color: #B5B2E5;
-    -fx-background-radius: 15px;
-    -fx-padding: 10px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
-}
-
-/* Premium Card */
-.premium-card {
-    -fx-background-color: #7A72E0; /* Purple from screenshot */
-    -fx-background-radius: 10px;
-    -fx-effect: dropshadow(three-pass-box, rgba(122,114,224,0.4), 10, 0, 0, 5);
-}
-.premium-title {
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-}
-.premium-feature {
-    -fx-text-fill: white;
-    -fx-font-size: 12px;
-}
-.premium-button {
-    -fx-background-color: white;
-    -fx-text-fill: #5e54d6;
-    -fx-font-weight: bold;
-    -fx-background-radius: 20px;
-    -fx-cursor: hand;
-}
-
-/* Toggle Switch (CSS-only styling for ToggleButton) */
-.toggle-switch {
-    -fx-background-color: #e0e0e0;
-    -fx-background-radius: 20px;
-    -fx-pref-width: 40px;
-    -fx-pref-height: 24px;
-    -fx-padding: 2px;
-}
-.toggle-switch:selected {
-    -fx-background-color: #7A72E0; /* Active purple */
-}
-.toggle-switch .thumb {
-    -fx-background-color: white;
-    -fx-background-radius: 50%;
-    -fx-pref-width: 20px;
-    -fx-pref-height: 20px;
-}
-
-/* --- KARTY NASTAVENÍ (Světle fialové pozadí) --- */
-.settings-header-box {
-    -fx-padding: 5px;
-    -fx-cursor: hand;
-}
-
-.settings-content-box {
-    -fx-padding: 5px 5px 10px 5px;
-}
-
-.settings-section-title {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1C1B1F;
-}
-
-.setting-label {
-    -fx-font-size: 14px;
-    -fx-text-fill: #49454F;
-}
-
-.chevron {
-    -fx-font-size: 14px;
-    -fx-text-fill: #1C1B1F;
-}
-
-/* Hlavní kontejner nastavení */
-.settings-container {
-    -fx-background-color: #f5f5f5; /* Světlé neutrální pozadí */
+    -fx-background-color: -fx-bg-light;
     -fx-padding: 20px;
 }
 
-/* Styl pro rozbalenou sekci (karta) */
-.settings-section-expanded, .settings-section-collapsed {
+.settings-card, .settings-section-expanded, .settings-section-collapsed {
     -fx-background-color: white;
     -fx-background-radius: 15px;
+    -fx-padding: 10px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);
     -fx-border-color: #e0e0e0;
     -fx-border-width: 1px;
@@ -831,134 +473,8 @@
     -fx-background-color: #fbfbfb;
 }
 
-/* --- TOGGLE SWITCH (Přepínač) --- */
-.toggle-switch {
-    -fx-background-color: #79747E;
-    -fx-background-radius: 20px;
-    -fx-pref-width: 44px;
-    -fx-pref-height: 24px;
-    -fx-padding: 2px;
-    -fx-content-display: graphic-only;
-    -fx-cursor: hand;
-}
-
-.toggle-switch .mark {
-    -fx-background-color: #FFFFFF;
-    -fx-shape: "M0,0 A10,10 0 1,1 0,20 A10,10 0 1,1 0,0 Z";
-    -fx-min-width: 18px;
-    -fx-min-height: 18px;
-    -fx-translate-x: -10px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
-}
-
-.toggle-switch:selected {
-    -fx-background-color: #6750A4;
-}
-
-.toggle-switch:selected .mark {
-    -fx-background-color: #FFFFFF;
-    -fx-translate-x: 10px;
-}
-
-/* --- SLIDER (Posuvník) --- */
-.custom-slider .track {
-    -fx-background-color: rgba(28, 27, 31, 0.12);
-    -fx-background-radius: 5px;
-    -fx-pref-height: 4px;
-}
-
-.custom-slider .thumb {
-    -fx-background-color: #1C1B1F;
-    -fx-background-radius: 50%;
-    -fx-pref-width: 16px;
-    -fx-pref-height: 16px;
-}
-
-.section-title {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #4d55cc;
-}
-
-.section-title-dark {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #7559cd;
-}
-
-.setting-label {
-    -fx-font-size: 15px;
-    -fx-text-fill: #444444;
-}
-
-.chevron, .chevron-white {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-}
-
-.chevron-white {
-    -fx-text-fill: #7a73d1;
-}
-
-/* ChoiceBox v nastavení */
-.choice-box {
-    -fx-background-color: white;
-    -fx-border-color: #d9d9d9;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-min-width: 120px;
-}
-
-.choice-box:hover {
-    -fx-border-color: #7a73d1;
-}
-
-/* Slider (Posuvník hlasitosti) */
-.slider .track {
-    -fx-background-color: #e0e0e0;
-    -fx-pref-height: 6px;
-}
-
-.slider .thumb {
-    -fx-background-color: #4d55cc;
-    -fx-background-radius: 50%;
-}
-
-/* ToggleButton jako moderní přepínač (switch-active) */
-.switch-active {
-    -fx-background-color: rgba(48, 48, 154, 0.3);
-    -fx-text-fill: white;
-    -fx-background-radius: 15px;
-    -fx-padding: 5 15;
-    -fx-cursor: hand;
-}
-
-.switch-active:selected {
-    -fx-background-color: #402ce8;
-    -fx-effect: innershadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 1);
-}
-
-.danger-button {
-    -fx-background-color: #ffeded;
-    -fx-text-fill: #d93025;
-    -fx-border-color: #d93025;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-    -fx-font-weight: bold;
-    -fx-padding: 8 16;
-    -fx-cursor: hand;
-}
-
-.danger-button:hover {
-    -fx-background-color: #d93025;
-    -fx-text-fill: white;
-}
-
-/* --- PREMIUM KARTA (Tmavě fialová) --- */
 .premium-card {
-    -fx-background-color: #7A72E0;
+    -fx-background-color: -fx-premium-purple;
     -fx-background-radius: 12px;
     -fx-padding: 20px;
     -fx-effect: dropshadow(three-pass-box, rgba(122,114,224,0.3), 10, 0, 0, 5);
@@ -986,31 +502,49 @@
     -fx-padding: 10px;
     -fx-alignment: center;
 }
-.premium-button:hover {
-    -fx-background-color: #f0f0f0;
+
+.premium-button:hover { -fx-background-color: #f0f0f0; }
+
+.section-title, .section-title-dark {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary-purple;
 }
 
-/* --- TLAČÍTKO ODHLÁSIT (Červené) --- */
-.logout-button {
-    -fx-background-color: #D93F36;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8px;
-    -fx-padding: 8px 16px;
-    -fx-cursor: hand;
+.setting-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #444444;
 }
-.logout-button:hover {
-    -fx-background-color: #c0352d;
-}
+
 .chevron {
     -fx-font-size: 30px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1C1B1F;
+    -fx-text-fill: -fx-dark-purple;
     -fx-min-width: 30px;
     -fx-alignment: center-right;
+    -fx-cursor: hand;
 }
 
-/* --- MODERNÍ PŘEPÍNAČ (Toggle Switch) --- */
+.choice-box {
+    -fx-background-color: white;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-min-width: 120px;
+}
+
+.choice-box:hover { -fx-border-color: -fx-secondary-purple; }
+
+.slider .track {
+    -fx-background-color: -fx-bg-gray;
+    -fx-pref-height: 6px;
+}
+
+.slider .thumb {
+    -fx-background-color: -fx-primary-purple;
+    -fx-background-radius: 50%;
+}
+
 .toggle-switch {
     -fx-background-color: #79747E;
     -fx-background-radius: 20px;
@@ -1033,33 +567,44 @@
     -fx-translate-x: 2px;
 }
 
-/* --- STAV ZAPNUTO --- */
 .toggle-switch:selected {
-    -fx-background-color: #6750A4;
+    -fx-background-color: -fx-accent-purple;
     -fx-alignment: center-right;
 }
+.logout-button:hover { -fx-background-color: #c0352d; }
 
 .toggle-switch:selected .mark {
-    -fx-background-color: #FFFFFF;
     -fx-translate-x: -2px;
 }
 
+.danger-button, .logout-button {
+    -fx-background-color: #ffeded;
+    -fx-text-fill: #d93025;
+    -fx-border-color: #d93025;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
 
-/* ========================================================= */
-/* === DARK MODE OVERRIDES (FINÁLNÍ OPRAVA A VYLEPŠENÍ) === */
-/* ========================================================= */
+.logout-button {
+    -fx-background-color: #D93F36;
+    -fx-text-fill: white;
+    -fx-border-width: 0;
+}
 
-/* Hlavní pozadí celé aplikace */
-.dark-mode .root {
+.danger-button:hover {
+    -fx-background-color: #d93025;
+    -fx-text-fill: white;
+}
+
+/* --- DARK MODE --- */
+.dark-mode .root, .dark-mode .settings-container {
     -fx-background-color: #121212;
 }
 
-/* --- OPRAVA NASTAVENÍ (Aby nebylo bílé) --- */
-.dark-mode .settings-container {
-    -fx-background-color: #121212;
-}
-
-/* Karty v nastavení */
 .dark-mode .settings-card,
 .dark-mode .settings-section-expanded,
 .dark-mode .settings-section-collapsed,
@@ -1068,97 +613,48 @@
     -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
 }
 
-/* --- VYLEPŠENÍ ČASOVAČE (TIMER) PRO DARK MODE --- */
+.dark-mode .settings-card {
+    -fx-border-color: #252528;
+}
 
-/* Hlavní karta časovače - Hlubší "Midnight" gradient */
 .dark-mode .timer-display {
     -fx-background-color: linear-gradient(to bottom right, #4a45a2 0%, #26225d 100%);
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 25, 0, 0, 10); /* Výraznější stín */
-    -fx-border-color: rgba(255,255,255,0.1); /* Jemný lesklý okraj */
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 25, 0, 0, 10);
+    -fx-border-color: rgba(255,255,255,0.1);
     -fx-border-radius: 20px;
     -fx-border-width: 1px;
 }
 
-/* Čísla časovače - Přidání jemné záře (Glow) */
 .dark-mode .timer-label {
-    -fx-text-fill: #ffffff;
     -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.4), 10, 0, 0, 0);
 }
 
-/* Tlačítka pod časovačem (Start/Stop) */
-.dark-mode .play-button {
-    -fx-border-color: #ffffff;
-    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.3), 10, 0, 0, 0);
-}
-
-/* --- ÚKOLY (TASKS) V DARK MODE --- */
-
-/* Hlavní vstupní pole pro úkol */
 .dark-mode .add-task-combo {
     -fx-background-color: #1e1e1e;
     -fx-border-color: #444444;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
 }
 
-/* Jednotlivé úkoly v seznamu */
 .dark-mode .task-item {
-    -fx-background-color: #252525; /* Tmavší šedá */
+    -fx-background-color: #252525;
     -fx-border-color: #3a3a3a;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
 }
 
-/* Texty úkolů */
-.dark-mode .task-label {
-    -fx-text-fill: #e0e0e0;
-}
-
-/* Checkboxy u úkolů */
-.dark-mode .check-box .box {
-    -fx-background-color: #333333;
-    -fx-border-color: #666666;
-}
-.dark-mode .check-box:selected .mark {
-    -fx-background-color: white;
-}
-.dark-mode .check-box:selected .box {
-    -fx-background-color: #4d55cc; /* Fialová aktivní */
-}
-
-
-/* --- OSTATNÍ DARK MODE PRVKY --- */
-
-/* Statistiky - Malé karty */
-.dark-mode .stat-card {
+.dark-mode .stat-card, .dark-mode .chart-card-container {
     -fx-background-color: #1e1e1e;
-    -fx-effect: none;
     -fx-border-color: #333333;
     -fx-border-radius: 12px;
-}
-.dark-mode .stat-card-header {
-    -fx-background-color: #2c2c2c;
-}
-.dark-mode .stat-card-body {
-    -fx-background-color: #1e1e1e;
-}
-
-/* Statistiky - Velký graf */
-.dark-mode .chart-card-container {
-    -fx-background-color: #1e1e1e;
     -fx-effect: none;
-    -fx-border-color: #333333;
-    -fx-border-radius: 12px;
 }
 
-/* Inputy a texty */
-.dark-mode .input-field,
-.dark-mode .outlined-input {
+.dark-mode .stat-card-header { -fx-background-color: #2c2c2c; }
+.dark-mode .stat-card-body { -fx-background-color: #1e1e1e; }
+
+.dark-mode .input-field, .dark-mode .outlined-input {
     -fx-background-color: #2c2c2c;
     -fx-text-fill: white;
     -fx-border-color: #444444;
 }
 
-/* Změna barvy všech textů na bílou */
 .dark-mode .section-title,
 .dark-mode .setting-label,
 .dark-mode .label,
@@ -1169,26 +665,19 @@
 .dark-mode .list-cell,
 .dark-mode .choice-box .label,
 .dark-mode .stat-value-text,
-.dark-mode .period-label {
+.dark-mode .period-label,
+.dark-mode .task-label {
     -fx-text-fill: white;
 }
 
-/* Menu a vyskakovací okna */
 .dark-mode .context-menu {
     -fx-background-color: #252525;
     -fx-border-color: #555555;
-    -fx-background-radius: 5px;
-    -fx-border-radius: 5px;
-}
-
-.dark-mode .menu-item .label,
-.dark-mode .list-cell {
-    -fx-background-color: transparent;
 }
 
 .dark-mode .list-cell:filled:selected,
 .dark-mode .list-cell:filled:hover {
-    -fx-background-color: #4d55cc;
+    -fx-background-color: -fx-primary-purple;
     -fx-text-fill: white;
 }
 
@@ -1196,3 +685,10 @@
     -fx-background-color: #333333;
     -fx-border-color: #555555;
 }
+
+.dark-mode .check-box .box {
+    -fx-background-color: #333333;
+    -fx-border-color: #666666;
+}
+.dark-mode .check-box:selected .mark { -fx-background-color: white; }
+.dark-mode .check-box:selected .box { -fx-background-color: -fx-primary-purple; }
