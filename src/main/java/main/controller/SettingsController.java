@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import logic.PremiumUser;
 import logic.Settings;
 import logic.SoundManager;
+import logic.Timer;
 import logic.User;
 import logic.enums.Language;
 import logic.enums.SoundTheme;
@@ -66,6 +67,20 @@ public class SettingsController {
         if (appearanceContent != null) closeSection(appearanceContent, appearanceChevron);
         if (soundContent != null) closeSection(soundContent, soundChevron);
         if (accountContent != null) closeSection(accountContent, accountChevron);
+
+        // --- NOVÁ OPRAVA: Vypnutí ukázky při odchodu z nastavení ---
+        if (soundSection != null) {
+            soundSection.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                // Pokud newScene je null, znamená to, že Settings view bylo odstraněno z okna (uživatel odešel)
+                if (newScene == null) {
+                    // Pokud ČASOVAČ NEBĚŽÍ, vypneme zvuk (byla to jen ukázka)
+                    // Pokud běží, necháme hudbu hrát dál.
+                    if (!Timer.getInstance().isRunning()) {
+                        SoundManager.getInstance().stop();
+                    }
+                }
+            });
+        }
     }
 
     private void loadUserSettings() {
@@ -82,8 +97,7 @@ public class SettingsController {
         languageChoice.setValue(settings.getLanguage());
         themeChoice.setValue(settings.getVisualTheme());
 
-        // Nastavíme hodnotu ChoiceBoxu, ale Listener zatím neexistuje,
-        // takže se zvuk NESPUSTÍ. (To je to, co chceme)
+        // Nastavíme hodnotu ChoiceBoxu, ale Listener zatím neexistuje
         soundChoice.setValue(settings.getSoundTheme());
 
         syncToggle.setSelected(true);
@@ -91,10 +105,6 @@ public class SettingsController {
         Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
 
         // --- Logika zvuku ---
-
-        // ZDE JSME SMAZALI ŘÁDEK: SoundManager.getInstance().playTheme(...)
-        // Teď se jen načte aktuální hlasitost pro posuvníky, ale přehrávání se nevynutí.
-
         double currentVol = SoundManager.getInstance().getVolume();
         boolean currentMute = SoundManager.getInstance().isMuted();
 
@@ -116,13 +126,11 @@ public class SettingsController {
             });
         }
 
-        // Listener pro změnu tématu zvuku
-        // Tento listener se přidává až TEĎ. Takže se aktivuje jen když
-        // uživatel v menu RUČNĚ změní výběr.
+        // Listener pro změnu tématu zvuku (Aktivuje se až po prvotním načtení)
         soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             if (newV != null && !newV.equals(oldV)) {
                 settings.setSoundTheme(newV);
-                SoundManager.getInstance().playTheme(newV); // Tady chceme náhled
+                SoundManager.getInstance().playTheme(newV); // Spustí ukázku
                 System.out.println("[SettingsController] SoundTheme changed to: " + newV);
             }
         });
