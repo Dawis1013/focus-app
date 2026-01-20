@@ -1,6 +1,8 @@
 package logic;
 
 import jakarta.persistence.*;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 
 import java.util.*;
 
@@ -33,7 +35,7 @@ public class RegisteredUser extends User {
     @Transient
     private final List<FocusMode> focusModes;
     @Transient
-    private FocusMode currentFocusMode;
+    private ObjectProperty<FocusMode> currentFocusMode;
 
 
 
@@ -42,7 +44,7 @@ public class RegisteredUser extends User {
 
         FocusMode generalFocusMode = new FocusMode("Domov");
         this.focusModes = new ArrayList<>(List.of(generalFocusMode));
-        setCurrentFocusMode(generalFocusMode);
+        this.currentFocusMode = new SimpleObjectProperty<>(generalFocusMode);
     }
 
 	public void manageTasks() {
@@ -90,12 +92,16 @@ public class RegisteredUser extends User {
     }
 
     public FocusMode getCurrentFocusMode() {
+        return currentFocusMode.get();
+    }
+
+    public ObjectProperty<FocusMode> currentFocusModeProperty() {
         return currentFocusMode;
     }
 
     public void setCurrentFocusMode(FocusMode currentFocusMode) {
         if (focusModes.contains(currentFocusMode)) {
-            this.currentFocusMode = currentFocusMode;
+            this.currentFocusMode.set(currentFocusMode);
         }
     }
 }

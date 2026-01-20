@@ -4,16 +4,18 @@ import javafx.application.Platform;
 import javafx.css.PseudoClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import logic.Settings;
-import logic.SoundManager;
-import logic.Timer;
-import logic.SysTrayHandler;
-import logic.User;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import logic.*;
 import logic.datahandling.AccountSession;
 import logic.enums.TimerMode;
 
@@ -30,6 +32,8 @@ public class TimerController {
     @FXML private Button playPauseButton;
     @FXML private ImageView playPauseIcon;
     @FXML private Button stopButton;
+
+    @FXML private VBox taskListContainer;
 
     private static final PseudoClass ACTIVE_MODE = PseudoClass.getPseudoClass("active-mode");
     private Map<TimerMode, Button> modeButtons;
@@ -50,6 +54,12 @@ public class TimerController {
                 TimerMode.LONG_BREAK, longBreakButton
         );
 
+        AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
+            user.currentFocusModeProperty().addListener((obs, oldMode, newMode) -> {
+                Platform.runLater(this::refreshTaskList);
+            });
+        });
+
         // Whenever the model ticks, this code runs automatically.
         timer.getSecondsRemainingProperty().addListener((obs, oldVal, newVal) -> {
             updateTimeDisplay(newVal.intValue());
@@ -65,12 +75,14 @@ public class TimerController {
 
         timer.getCurrentModeProperty().addListener((obs, oldMode, newMode) -> {
             updateModeButtonStyles(newMode);
+            refreshTaskList();
         });
 
         // Initial setup
         updateTimeDisplay(timer.getSecondsRemainingProperty().get());
         updateVisualState(timer.isRunning());
         updateModeButtonStyles(timer.getCurrentModeProperty().get());
+        refreshTaskList();
     }
 
     /**
@@ -127,8 +139,12 @@ public class TimerController {
     }
 
     @FXML
-    public void handleTasksToggle(ActionEvent actionEvent) {
-        // TODO: Expand/Collapse Task View
+    public void handleAddTask(ActionEvent event) {
+        AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
+            Task task = new Task("Nová úloha", "");
+            user.getCurrentFocusMode().addTask(task);
+            refreshTaskList();
+        });
     }
 
     private void updateTimeDisplay(int totalSeconds) {
@@ -157,6 +173,44 @@ public class TimerController {
         modeButtons.forEach((mode, btn) ->
                 btn.pseudoClassStateChanged(ACTIVE_MODE, mode == activeMode)
         );
+    }
+
+    private void refreshTaskList() {
+        AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
+            taskListContainer.getChildren().removeIf(node -> !(node instanceof Button && ((Button) node).getText().contains("Přidat")));
+
+            user.getCurrentFocusMode().getTasks().stream()
+                    .filter(task -> !task.isCompleted())
+                    .forEach(this::renderTaskRow);
+        });
+    }
+
+    private void renderTaskRow(Task task) {
+        HBox row = new HBox(12);
+        row.getStyleClass().add("task-item");
+        row.setAlignment(Pos.CENTER_LEFT);
+
+        TextField nameInput = new TextField(task.getName());
+        nameInput.getStyleClass().add("task-name-input");
+        HBox.setHgrow(nameInput, Priority.ALWAYS);
+
+        nameInput.focusedProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal) task.rename(nameInput.getText());
+        });
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        CheckBox checkbox = new CheckBox();
+        checkbox.getStyleClass().add("task-checkbox");
+
+        checkbox.setOnAction(e -> {
+            task.setCompleted(checkbox.isSelected());
+            refreshTaskList();
+        });
+
+        row.getChildren().addAll(nameInput, spacer, checkbox);
+        taskListContainer.getChildren().add(taskListContainer.getChildren().size() - 1, row);
     }
 
     private boolean parseAndSetCustomTime() {
