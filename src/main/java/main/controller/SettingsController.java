@@ -6,12 +6,14 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import logic.PremiumUser;
 import logic.Settings;
+import logic.SoundManager;
 import logic.User;
 import logic.enums.Language;
 import logic.enums.SoundTheme;
@@ -24,16 +26,23 @@ import java.util.Arrays;
 public class SettingsController {
 
     @FXML private ToggleButton syncToggle;
+    @FXML private ToggleButton muteToggle;
+    @FXML private Slider volumeSlider;
+    @FXML private Label volumeValueLabel;
+
     @FXML private ChoiceBox<SoundTheme> soundChoice;
     @FXML private ChoiceBox<VisualTheme> themeChoice;
     @FXML private ChoiceBox<Language> languageChoice;
+
     @FXML private VBox soundSection;
     @FXML private VBox soundContent;
     @FXML private Label soundChevron;
     @FXML private Label soundLabel;
+
     @FXML private HBox appearanceHeader;
     @FXML private VBox appearanceContent;
     @FXML private Label appearanceChevron;
+
     @FXML private HBox accountHeader;
     @FXML private VBox accountContent;
     @FXML private Label accountChevron;
@@ -53,21 +62,117 @@ public class SettingsController {
 
         loadUserSettings();
 
-        if (appearanceContent != null) {
-            appearanceContent.setVisible(false);
-            appearanceContent.setManaged(false);
-            appearanceChevron.setText("˅");
+        // Inicializace UI stavů (zavřené sekce)
+        if (appearanceContent != null) closeSection(appearanceContent, appearanceChevron);
+        if (soundContent != null) closeSection(soundContent, soundChevron);
+        if (accountContent != null) closeSection(accountContent, accountChevron);
+    }
+
+    private void loadUserSettings() {
+        Settings settings = AccountSession.getCurrentUser(User.class)
+                .map(User::getSettings)
+                .orElse(null);
+
+        if (settings == null) {
+            System.out.println("[SettingsController] Err: User or settings not found");
+            return;
         }
-        if (soundContent != null) {
-            soundContent.setVisible(false);
-            soundContent.setManaged(false);
-            soundChevron.setText("˅");
+
+        // --- Načtení hodnot ---
+        languageChoice.setValue(settings.getLanguage());
+        themeChoice.setValue(settings.getVisualTheme());
+        soundChoice.setValue(settings.getSoundTheme());
+        syncToggle.setSelected(true);
+
+        Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
+
+        // --- Logika zvuku ---
+
+        // 1. Spustit zvuk (pokud nehraje, SoundManager si poradí)
+        SoundManager.getInstance().playTheme(settings.getSoundTheme());
+
+        // 2. Načíst AKTUÁLNÍ hlasitost a Mute stav ze SoundManageru (OPRAVA)
+        double currentVol = SoundManager.getInstance().getVolume();
+        boolean currentMute = SoundManager.getInstance().isMuted();
+
+        if (volumeSlider != null) {
+            // Nastavíme slider podle aktuální hlasitosti v manageru (0.0 - 1.0 -> 0 - 100)
+            volumeSlider.setValue(currentVol * 100);
+            updateVolumeLabel(currentVol * 100);
+
+            volumeSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
+                double volume = newVal.doubleValue() / 100.0;
+                SoundManager.getInstance().setVolume(volume);
+                updateVolumeLabel(newVal.doubleValue());
+            });
         }
-        if (accountContent != null) {
-            accountContent.setVisible(false);
-            accountContent.setManaged(false);
-            accountChevron.setText("˅");
+
+        if (muteToggle != null) {
+            muteToggle.setSelected(currentMute);
+            muteToggle.selectedProperty().addListener((obs, oldVal, isMuted) -> {
+                SoundManager.getInstance().setMute(isMuted);
+            });
         }
+
+        // Listener pro změnu tématu zvuku
+        soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null && !newV.equals(oldV)) {
+                settings.setSoundTheme(newV);
+                SoundManager.getInstance().playTheme(newV);
+                System.out.println("[SettingsController] SoundTheme changed to: " + newV);
+            }
+        });
+
+        // --- Ostatní Listenery ---
+        themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null && !newV.equals(oldV)) {
+                settings.setVisualTheme(newV);
+                Platform.runLater(() -> applyVisualTheme(newV));
+            }
+        });
+
+        languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
+            if (newV != null && !newV.equals(oldV)) {
+                settings.setLanguage(newV);
+            }
+        });
+    }
+
+    private void updateVolumeLabel(double val) {
+        if (volumeValueLabel != null) {
+            volumeValueLabel.setText(Math.round(val) + "%");
+        }
+    }
+
+    // --- Pomocné metody pro UI ---
+
+    private void closeSection(VBox content, Label chevron) {
+        content.setVisible(false);
+        content.setManaged(false);
+        chevron.setText("˅");
+    }
+
+    private void toggleSection(VBox content, Label chevron) {
+        if (content == null) return;
+        boolean expanded = content.isVisible();
+        content.setVisible(!expanded);
+        content.setManaged(!expanded);
+        chevron.setText(expanded ? "˅" : "˄");
+    }
+
+    @FXML
+    private void handleExpandSound() {
+        toggleSection(soundContent, soundChevron);
+    }
+
+    @FXML
+    private void handleToggleAppearance() {
+        toggleSection(appearanceContent, appearanceChevron);
+    }
+
+    @FXML
+    private void handleToggleAccount() {
+        toggleSection(accountContent, accountChevron);
     }
 
     @FXML
@@ -77,30 +182,14 @@ public class SettingsController {
     }
 
     @FXML
-    private void handleExpandSound() {
-        if (soundContent == null) return;
-        boolean expanded = soundContent.isVisible();
-        soundContent.setVisible(!expanded);
-        soundContent.setManaged(!expanded);
-        soundChevron.setText(expanded ? "˅" : "˄");
-    }
-
-    @FXML
-    private void handleToggleAppearance() {
-        if (appearanceContent == null || appearanceChevron == null) return;
-        boolean expanded = appearanceContent.isVisible();
-        appearanceContent.setVisible(!expanded);
-        appearanceContent.setManaged(!expanded);
-        appearanceChevron.setText(expanded ? "˅" : "˄");
-    }
-
-    @FXML
-    private void handleToggleAccount() {
-        if (accountContent == null || accountChevron == null) return;
-        boolean expanded = accountContent.isVisible();
-        accountContent.setVisible(!expanded);
-        accountContent.setManaged(!expanded);
-        accountChevron.setText(expanded ? "˅" : "˄");
+    private void handleLogOut(MouseEvent mouseEvent) {
+        SoundManager.getInstance().stop();
+        AccountSession.logout();
+        try {
+            Start.showLoginScreen();
+        } catch (Exception e) {
+            System.out.println("[SettingsController] Error on logging out: " + e.getMessage());
+        }
     }
 
     private Scene getRoot() {
@@ -115,72 +204,11 @@ public class SettingsController {
 
     private void applyVisualTheme(VisualTheme choice) {
         Scene scene = getRoot();
-        if (scene == null) {
-            Platform.runLater(() -> {
-                Scene s = getRoot();
-                if (s != null) System.out.println("[SettingsController] Err: No scene found.");
-            });
-        }
+        if (scene == null) return;
 
         switch (choice) {
             case DARK -> scene.getRoot().getStyleClass().add("dark-mode");
             case null, default -> scene.getRoot().getStyleClass().removeAll("dark-mode");
-        }
-    }
-
-    private void loadUserSettings() {
-        Settings settings = AccountSession.getCurrentUser(User.class)
-                .map(User::getSettings)
-                .orElse(null);
-
-        if (settings == null) {
-            System.out.println("[SettingsController] Err: User or settings not found");
-            return;
-        }
-
-        languageChoice.setValue(settings.getLanguage());
-        themeChoice.setValue(settings.getVisualTheme());
-        soundChoice.setValue(settings.getSoundTheme());
-
-        syncToggle.setSelected(true);
-
-        Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
-
-        soundChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null && !newV.equals(oldV)) {
-                settings.setSoundTheme(newV);
-                System.out.println("[SettingsController] SoundTheme changed to: " + newV);
-            }
-        });
-
-        themeChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null && !newV.equals(oldV)) {
-                settings.setVisualTheme(newV);
-                Platform.runLater(() -> applyVisualTheme(newV));
-                System.out.println("[SettingsController] VisualTheme changed to: " + newV);
-            }
-        });
-
-        languageChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
-            if (newV != null && !newV.equals(oldV)) {
-                settings.setLanguage(newV);
-                System.out.println("[SettingsController] Language changed to: " + newV);
-            }
-        });
-
-        syncToggle.selectedProperty().addListener((obs, oldV, newV) -> {
-            System.out.println("[SettingsController] Sync: " + (newV ? "povolena" : "zakázána"));
-        });
-    }
-
-    @FXML
-    private void handleLogOut(MouseEvent mouseEvent) {
-        AccountSession.logout();
-
-        try {
-            Start.showLoginScreen();
-        } catch (Exception e) {
-            System.out.println("[SettingsController] Error on logging out: " + e.getMessage());
         }
     }
 }

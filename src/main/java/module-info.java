@@ -13,6 +13,7 @@ module cz.vse.focusapp {
     requires com.fasterxml.jackson.annotation;
     requires com.fasterxml.jackson.databind;
     requires org.apache.commons.logging;
+    requires javafx.media;
     /* requires java.util.concurrent; */
 
     exports main;
