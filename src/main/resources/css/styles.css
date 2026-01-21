@@ -457,6 +457,8 @@
 .settings-container {
     -fx-background-color: -fx-bg-light;
     -fx-padding: 20px;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
 }
 
 .settings-card, .settings-section-expanded, .settings-section-collapsed {
