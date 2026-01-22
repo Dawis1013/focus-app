@@ -29,7 +29,7 @@
                     <Label fx:id="periodLabel" styleClass="period-label" text="Vše" />
                     <ImageView fitHeight="20" fitWidth="20" preserveRatio="true">
                         <image>
-                            <Image url="@../icon/filter.png" />
+                            <Image url="@../icon/newfilter.png" />
                         </image>
                     </ImageView>
                 </HBox>

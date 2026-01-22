@@ -133,12 +133,14 @@ public class StatisticsController {
         }
 
         updateStatsUI("Vše", totalSeconds, totalCompleted);
+        loadChartData("Vše");
     }
 
     private void showModeStats(FocusMode mode) {
         int seconds = mode.getTimeSpent();
         int completed = (int) mode.getTasks().stream().filter(Task::isCompleted).count();
         updateStatsUI(mode.getName(), seconds, completed);
+        loadChartData(mode.getName());
     }
 
     private void updateStatsUI(String title, long totalSeconds, int completedTasks) {
@@ -166,18 +168,39 @@ public class StatisticsController {
     }
 
     private void loadChartData() {
+        loadChartData(periodLabel != null ? periodLabel.getText() : "Vše");
+    }
+
+    private void loadChartData(String profileName) {
         if (statsChart == null) return;
         statsChart.getData().clear();
 
         XYChart.Series<String, Number> series1 = new XYChart.Series<>();
         series1.setName("FocusTime");
 
-        // Fallback demo data
-        series1.getData().addAll(
-                new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
-                new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
-                new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
-                new XYChart.Data<>("Sun", 1.5));
+        //fallback dáta pre rôzne profily
+        if ("Vše".equals(profileName)) {
+            // Dáta pre Vše: celkový prehľad
+            series1.getData().addAll(
+                    new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
+                    new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
+                    new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
+                    new XYChart.Data<>("Sun", 1.5));
+        } else if ("Domov".equals(profileName)) {
+            // Dáta Domov: vyššie hodnoty cez víkend
+            series1.getData().addAll(
+                    new XYChart.Data<>("Mon", 1.5), new XYChart.Data<>("Tue", 2.0),
+                    new XYChart.Data<>("Wed", 1.0), new XYChart.Data<>("Thu", 2.5),
+                    new XYChart.Data<>("Fri", 3.5), new XYChart.Data<>("Sat", 8.0),
+                    new XYChart.Data<>("Sun", 7.5));
+        } else {
+            // Dáta pre ostatné profily: stredné hodnoty s variáciou
+            series1.getData().addAll(
+                    new XYChart.Data<>("Mon", 5.0), new XYChart.Data<>("Tue", 3.5),
+                    new XYChart.Data<>("Wed", 6.0), new XYChart.Data<>("Thu", 4.0),
+                    new XYChart.Data<>("Fri", 5.5), new XYChart.Data<>("Sat", 2.0),
+                    new XYChart.Data<>("Sun", 3.0));
+        }
 
         statsChart.getData().add(series1);
     }
