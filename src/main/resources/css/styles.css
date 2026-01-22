@@ -603,17 +603,17 @@
 .settings-header{
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-text-fill: #444444;
+    -fx-text-fill: #171717;
 }
 
 .setting-label {
     -fx-font-size: 15px;
-    -fx-text-fill: #444444;
+    -fx-text-fill: #171717;
 }
 
 .setting-value-label {
     -fx-font-size: 14px;
-    -fx-text-fill: #1e1e1e;
+    -fx-text-fill: #171717;
 }
 
 /* Ovládací prvky */
@@ -748,6 +748,10 @@
     -fx-background-color: #f0f0f0;
 }
 
+.settings-container {
+    -fx-background-color: white;
+}
+
 /* --- DARK MODE --- */
 .dark-mode .root, .dark-mode .settings-container {
     -fx-background-color: #121212;
@@ -759,10 +763,6 @@
 .dark-mode .settings-header-box,
 .dark-mode .settings-content-box {
     -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
-}
-
-.dark-mode .settings-card {
-    -fx-border-color: #252528;
 }
 
 .dark-mode .timer-display {
@@ -995,3 +995,6 @@
     -fx-background-color: -fx-primary-purple;
 }
 
+.settings-scroll-pane {
+    -fx-background-color: transparent;
+}
