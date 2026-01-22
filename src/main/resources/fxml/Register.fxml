@@ -30,10 +30,10 @@
       </children>
     </StackPane>
 
-    <!-- Registrační formulář -->
+    <!-- Register formular -->
     <VBox spacing="20">
 
-        <!-- Uživatelské jméno -->
+        <!-- User name -->
         <VBox spacing="8">
             <Label styleClass="input-label" text="Uživatelské jméno" />
             <TextField fx:id="usernameField" promptText="Zadej jméno" styleClass="input-field" />
