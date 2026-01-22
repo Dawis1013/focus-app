@@ -141,7 +141,7 @@ public class TimerController {
     @FXML
     public void handleAddTask(ActionEvent event) {
         AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
-            Task task = new Task("Nová úloha", "");
+            Task task = new Task("", "");
             user.getCurrentFocusMode().addTask(task);
             refreshTaskList();
         });
@@ -192,7 +192,17 @@ public class TimerController {
 
         TextField nameInput = new TextField(task.getName());
         nameInput.getStyleClass().add("task-name-input");
+        nameInput.setPromptText("Nová úloha");
         HBox.setHgrow(nameInput, Priority.ALWAYS);
+
+        if (task.getName().isEmpty()) {
+            Platform.runLater(nameInput::requestFocus);
+        }
+
+        nameInput.setOnAction(e -> {
+            task.rename(nameInput.getText());
+            handleAddTask(null);
+        });
 
         nameInput.focusedProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) task.rename(nameInput.getText());
