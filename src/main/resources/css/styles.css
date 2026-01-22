@@ -995,6 +995,41 @@
     -fx-background-color: -fx-primary-purple;
 }
 
+/* Dark mode Premium card (matching layout of light mode; only colors/effects differ) */
+.dark-mode .premium-card {
+    -fx-background-color: linear-gradient(to bottom right, #4a45a2 0%, #332f73 100%);
+    -fx-background-radius: 12px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 5);
+}
+
+.dark-mode .premium-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.dark-mode .premium-feature {
+    -fx-text-fill: #e8e6ff;
+    -fx-font-size: 13px;
+    -fx-padding: 2px 0;
+}
+
+.dark-mode .premium-button {
+    -fx-background-color: white;
+    -fx-text-fill: #332f73;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-padding: 10px;
+    -fx-alignment: center;
+}
+
+.dark-mode .premium-button:hover {
+    -fx-background-color: #f0f0f0;
+}
+
 .settings-scroll-pane {
     -fx-background-color: transparent;
 }
