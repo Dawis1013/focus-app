@@ -83,20 +83,15 @@ public class Timer {
 		totalSecondsElapsed = 0;
 	}
 
+	/**
+	 * Save time only when using Pomodoro
+	 */
 	private void saveTimeSpent() {
 		AccountSession.getCurrentUser(RegisteredUser.class).ifPresent(user -> {
             if (currentMode.get().equals(TimerMode.POMODORO)) {
                 user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
                 totalSecondsElapsed = 0;
             }
-			if(currentMode.get().equals(TimerMode.LONG_BREAK)) {
-				user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
-				totalSecondsElapsed = 0;
-			}
-			if(currentMode.get().equals(TimerMode.SHORT_BREAK)) {
-				user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
-				totalSecondsElapsed = 0;
-			}
         });
 	}
 
