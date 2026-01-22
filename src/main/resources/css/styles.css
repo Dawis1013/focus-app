@@ -164,7 +164,7 @@
     -fx-cursor: hand;
 }
 
-/* --- ÚKOLY --- */
+/* --- TASKS --- */
 .input-label { -fx-font-size: 24px; -fx-text-fill: -fx-text-main; }
 .input-field, .outlined-input {
     -fx-background-color: -fx-bg-white;
@@ -200,7 +200,7 @@
     -fx-padding: 10;
 }
 
-/* Styl pro text Úlohy */
+
 .section-header-tasks {
     -fx-font-size: 22px;
     -fx-font-weight: bold;
@@ -280,7 +280,7 @@
     -fx-padding: 10px;
 }
 
-/* --- STYLY PRO SCROLLPANE --- */
+/* --- SCROLLPANE --- */
 .task-scroll-pane {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -575,7 +575,6 @@
 
 /* --- SETTINGS --- */
 
-/* Karty a Sekce */
 .settings-card,
 .settings-section-expanded {
     -fx-background-color: #8c86d6;
@@ -592,7 +591,7 @@
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);
 }
 
-/* Texty a Nadpisy */
+
 .section-title,
 .section-title-dark {
     -fx-font-size: 18px;
@@ -616,7 +615,6 @@
     -fx-text-fill: #171717;
 }
 
-/* Ovládací prvky */
 .chevron {
     -fx-font-size: 30px;
     -fx-font-weight: bold;
@@ -680,7 +678,6 @@
     -fx-translate-x: -2px;
 }
 
-/* Tlačítka */
 .danger-button {
     -fx-background-color: #ffeded;
     -fx-text-fill: #d93025;
@@ -713,7 +710,7 @@
     -fx-background-color: #c0352d;
 }
 
-/* Premium Sekce */
+/* --- PREMIUM CARD --- */
 .premium-card {
     -fx-background-color: -fx-premium-purple;
     -fx-background-radius: 12px;
