@@ -22,18 +22,16 @@ public class SoundManager {
     }
 
     public void playTheme(SoundTheme theme) {
-        // 1. OCHRANA PROTI RESETU: Pokud už tento zvuk hraje, nic nedělej.
         if (this.currentTheme == theme && mediaPlayer != null && mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
             return;
         }
 
-        // Pokud je theme null, jen zastavíme hudbu
         if (theme == null) {
             stop();
             return;
         }
 
-        stop(); // Zastav předchozí zvuk (pokud byl jiný)
+        stop();
 
         try {
             String path = "/sounds/" + theme.name() + ".mp3";
@@ -44,10 +42,10 @@ public class SoundManager {
                 mediaPlayer = new MediaPlayer(media);
 
                 mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-                updatePlayerSettings(); // Aplikuj hlasitost a mute
+                updatePlayerSettings();
 
                 mediaPlayer.play();
-                this.currentTheme = theme; // Uložíme si, co hraje
+                this.currentTheme = theme;
                 System.out.println("Hraji: " + path);
             } else {
                 System.err.println("Zvukový soubor nenalezen: " + path);

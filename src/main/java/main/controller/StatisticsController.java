@@ -25,7 +25,6 @@ public class StatisticsController {
     @FXML private Label periodLabel;
     @FXML private Label totalTimeLabel;
     @FXML private Label completedTasksLabel;
-    @FXML private ImageView modeIconView;
     @FXML private HBox filterBox;
 
     private Popup popupFocusModes;
@@ -178,23 +177,19 @@ public class StatisticsController {
         XYChart.Series<String, Number> series1 = new XYChart.Series<>();
         series1.setName("FocusTime");
 
-        //fallback dáta pre rôzne profily
         if ("Vše".equals(profileName)) {
-            // Dáta pre Vše: celkový prehľad
             series1.getData().addAll(
                     new XYChart.Data<>("Mon", 3.0), new XYChart.Data<>("Tue", 4.5),
                     new XYChart.Data<>("Wed", 4.5), new XYChart.Data<>("Thu", 7.0),
                     new XYChart.Data<>("Fri", 1.5), new XYChart.Data<>("Sat", 6.0),
                     new XYChart.Data<>("Sun", 1.5));
         } else if ("Domov".equals(profileName)) {
-            // Dáta Domov: vyššie hodnoty cez víkend
             series1.getData().addAll(
                     new XYChart.Data<>("Mon", 1.5), new XYChart.Data<>("Tue", 2.0),
                     new XYChart.Data<>("Wed", 1.0), new XYChart.Data<>("Thu", 2.5),
                     new XYChart.Data<>("Fri", 3.5), new XYChart.Data<>("Sat", 8.0),
                     new XYChart.Data<>("Sun", 7.5));
         } else {
-            // Dáta pre ostatné profily: stredné hodnoty s variáciou
             series1.getData().addAll(
                     new XYChart.Data<>("Mon", 5.0), new XYChart.Data<>("Tue", 3.5),
                     new XYChart.Data<>("Wed", 6.0), new XYChart.Data<>("Thu", 4.0),

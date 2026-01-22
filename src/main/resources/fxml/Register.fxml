@@ -45,19 +45,18 @@
             <TextField fx:id="emailField" promptText="tvuj@email.com" styleClass="input-field" />
         </VBox>
 
-        <!-- Heslo -->
+        <!-- Password -->
         <VBox spacing="8">
             <Label styleClass="input-label" text="Heslo" />
             <PasswordField fx:id="passwordField" promptText="Minimálně 6 znaků" styleClass="input-field" />
         </VBox>
 
-        <!-- Potvrzení hesla -->
         <VBox spacing="8">
             <Label styleClass="input-label" text="Potvrzení hesla" />
             <PasswordField fx:id="confirmPasswordField" promptText="Znovu zadej heslo" styleClass="input-field" />
         </VBox>
 
-        <!-- Error zpráva -->
+        <!-- Error -->
         <Label fx:id="errorLabel" managed="false" style="-fx-text-fill: #ec221f; -fx-font-size: 14px;" text="" visible="false" />
       <Hyperlink text="Souhlasím se zpracováním osobních údajů">
          <graphic>
@@ -65,10 +64,8 @@
          </graphic>
       </Hyperlink>
 
-        <!-- Tlačítko registrace -->
         <Button maxWidth="1.7976931348623157E308" onAction="#handleRegister" styleClass="primary-button" text="Zaregistrovat se" />
 
-        <!-- Odkaz na přihlášení -->
         <HBox alignment="CENTER" spacing="8">
             <Label text="Již máš účet?" />
             <Hyperlink onAction="#handleBackToLogin" text="Přihlásit se" />

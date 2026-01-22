@@ -70,7 +70,7 @@ public class TimerController {
         // Automatically updates icons, disables text fields AND MANAGES SOUND.
         timer.isRunningProperty().addListener((obs, oldVal, isRunning) -> {
             updateVisualState(isRunning);
-            handleSoundState(isRunning); // <--- TADY SE SPOUŠTÍ/ZASTAVUJE HUDBA
+            handleSoundState(isRunning);
         });
 
         timer.getCurrentModeProperty().addListener((obs, oldMode, newMode) -> {
@@ -85,23 +85,16 @@ public class TimerController {
         refreshTaskList();
     }
 
-    /**
-     * Řídí přehrávání hudby podle stavu časovače.
-     * Načte si aktuální nastavení uživatele (Forest/Rain) a spustí ho.
-     */
     private void handleSoundState(boolean isRunning) {
         if (isRunning) {
-            // Získáme aktuální nastavení uživatele
             Settings settings = AccountSession.getCurrentUser(User.class)
                     .map(User::getSettings)
                     .orElse(null);
 
             if (settings != null) {
-                // Spustíme zvuk definovaný v nastavení
                 SoundManager.getInstance().playTheme(settings.getSoundTheme());
             }
         } else {
-            // Pokud časovač neběží (pauza/stop), zastavíme zvuk
             SoundManager.getInstance().stop();
         }
     }
@@ -120,7 +113,6 @@ public class TimerController {
     @FXML
     private void handleStop() {
         timer.reset();
-        // Zvuk se zastaví automaticky díky listeneru na isRunningProperty
     }
 
     @FXML
