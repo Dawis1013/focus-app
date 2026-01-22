@@ -30,7 +30,7 @@
       </children>
     </StackPane>
 
-    <!-- Register formular -->
+    <!-- Register form -->
     <VBox spacing="20">
 
         <!-- User name -->
