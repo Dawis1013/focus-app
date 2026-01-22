@@ -89,6 +89,14 @@ public class Timer {
                 user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
                 totalSecondsElapsed = 0;
             }
+			if(currentMode.get().equals(TimerMode.LONG_BREAK)) {
+				user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
+				totalSecondsElapsed = 0;
+			}
+			if(currentMode.get().equals(TimerMode.SHORT_BREAK)) {
+				user.getCurrentFocusMode().setTimeSpent(totalSecondsElapsed);
+				totalSecondsElapsed = 0;
+			}
         });
 	}
 
