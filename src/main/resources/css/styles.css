@@ -762,7 +762,7 @@
 .dark-mode .settings-section-collapsed,
 .dark-mode .settings-header-box,
 .dark-mode .settings-content-box {
-    -fx-background-color: linear-gradient(to bottom right, #252528 0%, #17171a 100%);
+    -fx-background-color: #8c86d6;
 }
 
 .dark-mode .timer-display {
@@ -874,8 +874,8 @@
     -fx-effect: none;
 }
 
-.dark-mode .stat-card-header { -fx-background-color: #2c2c2c; }
-.dark-mode .stat-card-body { -fx-background-color: #1e1e1e; }
+.dark-mode .stat-card-header { -fx-background-color: #5554b5; }
+.dark-mode .stat-card-body { -fx-background-color: #7d7cc9; }
 
 .dark-mode .input-field, .dark-mode .outlined-input {
     -fx-background-color: #2c2c2c;
@@ -988,12 +988,9 @@
 }
 
 .dark-mode .slider .thumb {
-    -fx-background-color: #7a73d1;
+    -fx-background-color: -fx-bg-gray;
 }
 
-.dark-mode .slider:hover .thumb {
-    -fx-background-color: -fx-primary-purple;
-}
 
 /* Dark mode Premium card (matching layout of light mode; only colors/effects differ) */
 .dark-mode .premium-card {
@@ -1024,10 +1021,6 @@
     -fx-cursor: hand;
     -fx-padding: 10px;
     -fx-alignment: center;
-}
-
-.dark-mode .premium-button:hover {
-    -fx-background-color: #f0f0f0;
 }
 
 .settings-scroll-pane {
