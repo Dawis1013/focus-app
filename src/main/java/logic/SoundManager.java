@@ -7,8 +7,9 @@ import java.net.URL;
 
 public class SoundManager {
     private static SoundManager instance;
+
     private MediaPlayer mediaPlayer;
-    private SoundTheme currentTheme; // Pamatujeme si, co právě hraje
+    private SoundTheme currentTheme;
     private double currentVolume = 0.5;
     private boolean isMuted = false;
 
@@ -74,10 +75,8 @@ public class SoundManager {
     }
 
     private void updatePlayerSettings() {
-        if (mediaPlayer != null) {
-            mediaPlayer.setVolume(currentVolume);
-            mediaPlayer.setMute(isMuted);
-        }
+        mediaPlayer.setVolume(currentVolume);
+        mediaPlayer.setMute(isMuted);
     }
 
     public void stop() {

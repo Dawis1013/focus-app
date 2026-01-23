@@ -96,17 +96,17 @@ public class SettingsController {
 
         Platform.runLater(() -> applyVisualTheme(settings.getVisualTheme()));
 
-        double currentVol = SoundManager.getInstance().getVolume();
         boolean currentMute = SoundManager.getInstance().isMuted();
 
         if (volumeSlider != null) {
-            volumeSlider.setValue(currentVol * 100);
-            updateVolumeLabel(currentVol * 100);
+            volumeSlider.setValue(settings.getVolume() * 100);
+            updateVolumeLabel(settings.getVolume() * 100);
 
             volumeSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
                 double volume = newVal.doubleValue() / 100.0;
                 SoundManager.getInstance().setVolume(volume);
                 updateVolumeLabel(newVal.doubleValue());
+                settings.setVolume(volume);
             });
         }
 
@@ -114,6 +114,7 @@ public class SettingsController {
             muteToggle.setSelected(currentMute);
             muteToggle.selectedProperty().addListener((obs, oldVal, isMuted) -> {
                 SoundManager.getInstance().setMute(isMuted);
+                volumeSlider.setDisable(isMuted);
             });
         }
 
