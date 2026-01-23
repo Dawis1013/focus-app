@@ -1,6 +1,5 @@
 /* --- PROMĚNNÉ --- */
 .root {
-    /* Barvy */
     -fx-primary-purple: #4d55cc;
     -fx-primary-hover: #3e47b8;
     -fx-secondary-purple: #7a73d1;
@@ -147,7 +146,6 @@
 }
 
 /* Custom pseudo-class 'active-mode' is defined in TimerController.java using PseudoClass.getPseudoClass() */
-/* noinspection CssInvalidPseudoSelector */
 .session-type-button:active-mode {
     -fx-background-color: -fx-text-white;
     -fx-text-fill: -fx-secondary-purple;
@@ -565,6 +563,9 @@
 }
 
 /* --- SETTINGS --- */
+.settings-container {
+    -fx-background-color: white;
+}
 
 .settings-card,
 .settings-section-expanded {
@@ -734,10 +735,6 @@
 
 .premium-button:hover {
     -fx-background-color: #f0f0f0;
-}
-
-.settings-container {
-    -fx-background-color: white;
 }
 
 /* --- DARK MODE --- */
