@@ -57,7 +57,7 @@
         </VBox>
 
         <!-- Error -->
-        <Label fx:id="errorLabel" managed="false" style="-fx-text-fill: #ec221f; -fx-font-size: 14px;" text="" visible="false" />
+        <Label fx:id="errorLabel" managed="false" style="-fx-text-fill: #ec221f; -fx-font-size: 14px;" visible="false" />
       <Hyperlink text="Souhlasím se zpracováním osobních údajů">
          <graphic>
             <CheckBox mnemonicParsing="false" />
