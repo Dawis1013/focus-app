@@ -1,54 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="main.controller.TimerController"
-      spacing="20" alignment="TOP_CENTER" styleClass="timer-container">
-    
-    <!-- Timer Display -->
+<VBox alignment="TOP_CENTER" spacing="20" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.TimerController">
+
     <VBox alignment="CENTER" spacing="16" styleClass="timer-display">
         <VBox.margin>
-            <Insets top="40"/>
+            <Insets top="40" />
         </VBox.margin>
-        
-        <!-- Session Type Buttons -->
-        <HBox spacing="16" alignment="CENTER">
-            <Button text="Short Break" styleClass="session-type-button" onAction="#handleShortBreak"/>
-            <Button text="Focus Time" styleClass="session-type-button-active" onAction="#handleFocusTime"/>
-            <Button text="Long Break" styleClass="session-type-button" onAction="#handleLongBreak"/>
+
+        <HBox alignment="CENTER" spacing="16">
+            <Button fx:id="shortBreakButton" onAction="#handleShortBreak" styleClass="session-type-button" text="Dlouhá pauza" />
+            <Button fx:id="pomodoroButton" onAction="#handleFocusTime" styleClass="session-type-button" text="Pomodoro" />
+            <Button fx:id="longBreakButton" onAction="#handleLongBreak" styleClass="session-type-button" text="Krátká pauza" />
         </HBox>
-        
-        <!-- Timer -->
-        <Label fx:id="timerLabel" text="42:00" styleClass="timer-label"/>
-        
-        <!-- Play/Pause Button -->
-        <Button fx:id="playPauseButton" styleClass="play-button" onAction="#handlePlayPause">
-            <graphic>
-                <StackPane styleClass="play-icon"/>
-            </graphic>
-        </Button>
+
+        <HBox alignment="CENTER">
+            <TextField fx:id="minutesField" alignment="CENTER_RIGHT" styleClass="timer-label" text="00" />
+            <Label styleClass="timer-label" text=":" />
+            <TextField fx:id="secondsField" styleClass="timer-label" text="00" />
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="24.0">
+
+            <Button fx:id="playPauseButton" onAction="#handlePlayPause" styleClass="play-button">
+                <graphic>
+                    <StackPane>
+                        <children>
+                            <ImageView fx:id="playPauseIcon" blendMode="OVERLAY" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../icon/play_button.png" />
+                                </image>
+                                <effect>
+                                    <ColorAdjust brightness="1.0" />
+                                </effect>
+                            </ImageView>
+                        </children>
+                    </StackPane>
+                </graphic>
+            </Button>
+
+            <Button fx:id="stopButton" onAction="#handleStop" styleClass="play-button">
+                <graphic>
+                    <StackPane>
+                  <children>
+                      <ImageView blendMode="OVERLAY" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                          <image>
+                              <Image url="@../icon/reset_button.png" />
+                          </image>
+                          <effect>
+                              <ColorAdjust brightness="1.0" />
+                          </effect>
+                      </ImageView>
+                  </children></StackPane>
+                </graphic>
+            </Button>
+
+        </HBox>
     </VBox>
-    
-    <!-- Tasks Section -->
-    <Button text="ÚLOHY" maxWidth="Infinity" styleClass="tasks-button"/>
-    
-    <!-- Task List -->
-    <VBox spacing="8" styleClass="task-list">
-        <!-- Task Item -->
-        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="task-item">
-            <Label text="Ahoj" styleClass="task-text" HBox.hgrow="ALWAYS"/>
-            <CheckBox styleClass="task-checkbox"/>
-        </HBox>
-        
-        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="task-item">
-            <Label text="Lol" styleClass="task-text" HBox.hgrow="ALWAYS"/>
-            <CheckBox styleClass="task-checkbox"/>
-        </HBox>
-        
-        <!-- Add Task Button -->
-        <ComboBox fx:id="priorityCombo" promptText="Přidat úlohu..." styleClass="add-task-combo" maxWidth="Infinity"/>
-    </VBox>
+   <Label styleClass="section-header-tasks" prefHeight="17.0" prefWidth="31.0" text="Úlohy" textAlignment="CENTER" />
+
+    <ScrollPane fitToWidth="true"
+                hbarPolicy="NEVER"
+                styleClass="task-scroll-pane"
+                VBox.vgrow="ALWAYS">
+        <content>
+            <VBox fx:id="taskListContainer" spacing="8">
+                <Button maxWidth="Infinity"
+                        onAction="#handleAddTask"
+                        styleClass="add-task-button"
+                        text="+ Přidat úlohu" />
+            </VBox>
+        </content>
+    </ScrollPane>
 </VBox>

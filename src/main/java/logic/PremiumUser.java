@@ -1,19 +1,8 @@
 package logic;
 
-public class PremiumUser extends RegisteredUser {
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
-	private boolean subscription;
-
-	public void customizeAppearance() {
-
-	}
-
-	public void customizeSounds() {
-
-	}
-
-	public void removeAds() {
-
-	}
-
-}
+@Entity
+@DiscriminatorValue("PREMIUM")
+public class PremiumUser extends RegisteredUser {}

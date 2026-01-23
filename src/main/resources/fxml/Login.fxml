@@ -1,58 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-           fx:controller="main.controller.LoginController"
-           styleClass="root" stylesheets="@../css/styles.css">
-    
-    <VBox alignment="CENTER" spacing="20" styleClass="container">
-        <!-- Logo -->
-        <StackPane styleClass="logo-container">
-            <Label text="P" styleClass="logo-text"/>
-        </StackPane>
-        
-        <!-- Login Form -->
-        <VBox spacing="24" styleClass="login-form">
+<StackPane styleClass="root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.controller.LoginController">
+
+    <VBox alignment="CENTER" spacing="20">
+        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../icon/logo.png" />
+            </image>
             <VBox.margin>
-                <Insets top="40"/>
+                <Insets top="45.0" />
             </VBox.margin>
-            
-            <!-- Email Field -->
+        </ImageView>
+
+        <VBox spacing="24">
+            <VBox.margin>
+                <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
+            </VBox.margin>
+
             <VBox spacing="8">
-                <Label text="Email" styleClass="input-label"/>
-                <TextField fx:id="emailField" promptText="Email" styleClass="input-field"/>
+                <Label styleClass="input-label" text="Email" />
+                <TextField fx:id="emailField" promptText="Email" styleClass="input-field" />
             </VBox>
-            
-            <!-- Password Field -->
+
             <VBox spacing="8">
-                <Label text="Heslo" styleClass="input-label"/>
-                <PasswordField fx:id="passwordField" promptText="Heslo" styleClass="input-field"/>
+                <Label styleClass="input-label" text="Heslo" />
+                <PasswordField fx:id="passwordField" promptText="Heslo" styleClass="input-field" />
+                <HBox alignment="CENTER_RIGHT">
+                    <Hyperlink onAction="#handleForgotPassword" text="Zapomenuté heslo?" />
+                </HBox>
             </VBox>
-            
-            <!-- Forgot Password Link -->
-            <HBox alignment="CENTER_RIGHT">
-                <Hyperlink text="Zapomenuté heslo" styleClass="text-link" onAction="#handleForgotPassword"/>
-            </HBox>
-            
-            <!-- Login Button -->
-            <Button text="PŘIHLÁSIT SE" styleClass="primary-button" onAction="#handleLogin"/>
-            
-            <!-- Remember Me Checkbox -->
-            <CheckBox text="Přihlásit se na tomto zařízení" styleClass="checkbox-field"/>
-            
-            <!-- Register Link -->
+
+            <Button maxWidth="1.7976931348623157E308" onAction="#handleLogin" styleClass="primary-button" text="PŘIHLÁSIT SE" />
+
+            <CheckBox text="Pamatuj si mě " />
+
             <HBox alignment="CENTER">
-                <Hyperlink text="Účet" styleClass="text-link" onAction="#handleRegister"/>
+                <Label text="NEBO" />
             </HBox>
-            
-            <!-- Alternative Login -->
-            <VBox spacing="16" alignment="CENTER">
-                <Label text="NEBO" styleClass="separator-text"/>
-                <Button text="REGISTROVAT" styleClass="secondary-button" onAction="#handleRegister"/>
-                <Button text="Pokračovat bez přihlášení" styleClass="tertiary-button" onAction="#handleSkipLogin"/>
+
+            <VBox alignment="CENTER" spacing="16">
+                <Button maxWidth="1.7976931348623157E308" onAction="#handleRegister" styleClass="secondary-button" text="REGISTROVAT" />
+                <Button maxWidth="1.7976931348623157E308" onAction="#handleSkipLogin" styleClass="tertiary-button" text="POKRAČOVAT BEZ PŘIHLÁŠENÍ" textAlignment="CENTER" wrapText="true" />
             </VBox>
         </VBox>
     </VBox>

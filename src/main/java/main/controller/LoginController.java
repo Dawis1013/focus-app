@@ -3,51 +3,68 @@ package main.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import logic.User;
+import logic.datahandling.AccountSession;
 import main.Start;
 
 public class LoginController {
-    
-    @FXML
-    private TextField emailField;
-    
-    @FXML
-    private PasswordField passwordField;
-    
+
+    @FXML private TextField emailField;
+    @FXML private PasswordField passwordField;
+
     @FXML
     private void handleLogin() {
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
         String password = passwordField.getText();
-        
-        // Simple validation
+
         if (email.isEmpty() || password.isEmpty()) {
-            System.out.println("Please fill in all fields");
+            System.out.println("[LoginController] Please fill out all form");
             return;
         }
-        
+
+        if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$")) {
+            System.out.println("[LoginController] Incorrect e-mail format");
+            return;
+        }
+
+        User user = new User();
         try {
-            // Navigate to main screen
-            Start.showMainScreen();
+            if (user.login(email, password) != null) {
+                Start.showMainScreen();
+            } else {
+                System.out.println("[LoginController] Incorrect e-mail or password");
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    
+
     @FXML
     private void handleForgotPassword() {
-        System.out.println("Forgot password clicked");
+        try {
+            Start.showForgotPasswordScreen();
+        } catch (Exception e) {
+            System.out.println("[LoginController] Error fetching password recover screen: " + e.getMessage());
+        }
     }
-    
+
     @FXML
     private void handleRegister() {
-        System.out.println("Register clicked");
+        try {
+            Start.showRegisterScreen();
+        } catch (Exception e) {
+            System.out.println("[LoginController] Error fetching registration screen: " + e.getMessage());
+        }
     }
-    
+
     @FXML
     private void handleSkipLogin() {
         try {
+            User user = new User();
+            AccountSession.setCurrentUser(user);
             Start.showMainScreen();
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("[LoginController] Error skipping login: " + e.getMessage());
         }
     }
 }
