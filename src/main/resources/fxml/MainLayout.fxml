@@ -19,7 +19,7 @@
             </padding>
             <HBox styleClass="header">
                 <StackPane styleClass="header-logo-container">
-                    <ImageView fx:id="headerLogo" fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true" styleClass="header-logo">
+                    <ImageView fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true" styleClass="header-logo">
                         <image>
                             <Image url="@../icon/logo.png" />
                         </image>
